@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Check, Cpu, Pencil, Plus, Trash2 } from 'lucide-react';
 import type { Machine } from '../../types/lasercalc';
 import { toPersianDigits } from '../../utils/formatters';
@@ -20,6 +20,7 @@ export function MachinesView({
   onSetDefault,
   onDeleteMachine,
 }: MachinesViewProps) {
+  const fieldId = useId();
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Machine | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Machine | null>(null);
@@ -178,7 +179,7 @@ export function MachinesView({
                     onClick={() => openEdit(machine)}
                     className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-[#8b96aa] dark:hover:text-white dark:hover:bg-[#232b38] cursor-pointer"
                     title="ویرایش دستگاه"
-                    aria-label="ویرایش دستگاه"
+                    aria-label={`ویرایش دستگاه ${machine.name}`}
                   >
                     <Pencil className="w-4 h-4" />
                   </button>
@@ -188,7 +189,7 @@ export function MachinesView({
                     onClick={() => setDeleteTarget(machine)}
                     className="p-1.5 rounded-md text-slate-500 hover:text-rose-600 hover:bg-rose-500/10 dark:text-[#8b96aa] dark:hover:text-rose-400 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
                     title="حذف دستگاه"
-                    aria-label="حذف دستگاه"
+                    aria-label={`حذف دستگاه ${machine.name}`}
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -207,11 +208,11 @@ export function MachinesView({
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
-              نام دستگاه
-            </label>
+            <label htmlFor={`${fieldId}-name`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">نام دستگاه</label>
             <input
+              id={`${fieldId}-name`}
               type="text"
+              maxLength={100}
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -220,12 +221,11 @@ export function MachinesView({
             />
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
-                عرض میز کار (cm)
-              </label>
+              <label htmlFor={`${fieldId}-width`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">عرض میز کار (cm)</label>
               <input
+                id={`${fieldId}-width`}
                 type="number"
                 min={10}
                 value={workWidthCm}
@@ -235,10 +235,9 @@ export function MachinesView({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
-                طول میز کار (cm)
-              </label>
+              <label htmlFor={`${fieldId}-height`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">طول میز کار (cm)</label>
               <input
+                id={`${fieldId}-height`}
                 type="number"
                 min={10}
                 value={workHeightCm}
@@ -249,12 +248,11 @@ export function MachinesView({
             </div>
             <div>
               <div className="flex items-center gap-1 mb-1.5">
-                <label className="text-xs font-medium text-slate-700 dark:text-[#c5cede]">
-                  توان لیزر (W)
-                </label>
+                <label htmlFor={`${fieldId}-power`} className="text-xs font-medium text-slate-700 dark:text-[#c5cede]">توان لیزر (W)</label>
                 <Tooltip text="توان نامی تیوب لیزر CO2 بر حسب وات." />
               </div>
               <input
+                id={`${fieldId}-power`}
                 type="number"
                 min={10}
                 value={powerWatts}
@@ -265,15 +263,14 @@ export function MachinesView({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <div className="flex items-center gap-1 mb-1.5">
-                <label className="text-xs font-medium text-slate-700 dark:text-[#c5cede]">
-                  سرعت برش (mm/s)
-                </label>
+                <label htmlFor={`${fieldId}-cut-speed`} className="text-xs font-medium text-slate-700 dark:text-[#c5cede]">سرعت برش (mm/s)</label>
                 <Tooltip text="سرعت پیش‌فرض حرکت در خطوط برش برای تخمین زمان کار." />
               </div>
               <input
+                id={`${fieldId}-cut-speed`}
                 type="number"
                 min={1}
                 value={cutSpeedMmPerSec}
@@ -284,12 +281,11 @@ export function MachinesView({
             </div>
             <div>
               <div className="flex items-center gap-1 mb-1.5">
-                <label className="text-xs font-medium text-slate-700 dark:text-[#c5cede]">
-                  سرعت حکاکی (mm/s)
-                </label>
+                <label htmlFor={`${fieldId}-engrave-speed`} className="text-xs font-medium text-slate-700 dark:text-[#c5cede]">سرعت حکاکی (mm/s)</label>
                 <Tooltip text="سرعت پیش‌فرض در مسیرهای حکاکی سطحی یا خطی." />
               </div>
               <input
+                id={`${fieldId}-engrave-speed`}
                 type="number"
                 min={10}
                 value={engraveSpeedMmPerSec}
@@ -301,11 +297,11 @@ export function MachinesView({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
-              یادداشت کوتاه (اختیاری)
-            </label>
+            <label htmlFor={`${fieldId}-notes`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">یادداشت کوتاه (اختیاری)</label>
             <input
+              id={`${fieldId}-notes`}
               type="text"
+              maxLength={300}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="مثلاً: مناسب برش MDF تا ۶ میل"
