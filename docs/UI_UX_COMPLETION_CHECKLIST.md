@@ -12,7 +12,8 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Seven routed-by-state views exist: dashboard, DXF, orders, machines, customers, inventory, finance.
 - [x] Mock domain data and shared domain types exist.
 - [x] Shared layout (Sidebar, Header) and common UI primitives exist.
-- [ ] Verify dependency installation, TypeScript, production build, and desktop-sized runtime.
+- [x] Verify dependency installation, TypeScript, and production build through the repository CI workflow.
+- [ ] Verify desktop-sized runtime in the actual Tauri application.
 - [ ] Confirm the Tauri host integration boundary and avoid browser-only assumptions where Tauri APIs are required.
 - [x] Document screen ownership, shared props, and mock-to-backend adapter contracts.
 
@@ -106,8 +107,8 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [ ] Verify page transition behavior and mobile-menu close behavior on a real narrow viewport.
 
 ## E. Quality assurance
-- [ ] Run `npm run lint` (TypeScript check) and resolve all errors.
-- [ ] Run `npm run build` and resolve all production-build errors.
+- [x] Run `npm run lint` (TypeScript check) and resolve all errors; verified by successful CI runs.
+- [x] Run `npm run build` and resolve all production-build errors; verified by successful CI runs.
 - [ ] Add/run focused component and interaction tests where feasible.
 - [ ] Manually exercise every screen and primary action with mock data.
 - [ ] Test dark/light themes, RTL, empty data, long content, and validation failures.
@@ -231,3 +232,5 @@ Reviewed every Dashboard button/action and confirmed its target section matches 
 - Finance/shared primitive UI follow-up (2026-12-29): the required transaction title now uses native non-whitespace pattern validation with Persian guidance; long toast messages wrap within the toast surface; and long modal headings wrap rather than widening the dialog. No transaction/accounting behavior or modal interaction contract was changed. Browser validation, narrow-window and keyboard checks remain manual acceptance items.
 
 - Shared UI component follow-up (2026-12-29): drawer headings and the main section heading now expose their full text when visually truncated; confirmation messages wrap long unbroken content instead of pushing the dialog wider. The modal, drawer, and mobile sidebar focus-management source was also reviewed; keyboard focus trapping/restoration remains subject to manual desktop verification.
+
+- CI acceptance clarification (2026-12-29): repository CI installs dependencies, runs the TypeScript check (`npm run lint`), and runs the production build (`npm run build`). These automated checks are now explicitly separated from desktop runtime acceptance. Repository inspection found no `src-tauri` host configuration and no bundled font assets; therefore native-window sizing, Tauri-specific integration, and fully offline font behavior cannot be accepted from this UI repository alone and require the host/integration stage.
