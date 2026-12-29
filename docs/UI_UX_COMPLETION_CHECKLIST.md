@@ -67,7 +67,8 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] All transaction form labels are associated with their inputs/selects; text fields have practical length limits.
 - [x] Transaction delete actions identify the transaction by title for assistive technology.
 - [x] Transaction and profitability views distinguish first-use empty states from filtered or unavailable data.
-- [ ] Verify tab navigation, filters, empty states, date/amount formatting, and dialogs through manual runtime QA.
+- [x] Static review and CI verify Finance navigation states, filters, conditional empty states, and form label associations.
+- [ ] Manually verify Finance dialogs, keyboard interactions, Persian date/amount display, and visual layout at runtime.
 - [ ] Confirm all finance UI uses supplied data and callbacks only; no backend/accounting logic is added here.
 
 ### Machines
