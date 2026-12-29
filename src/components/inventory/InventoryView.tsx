@@ -667,7 +667,7 @@ export function InventoryView({
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label htmlFor={`${fieldId}-consume-width`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                   عرض مصرفی (cm)
