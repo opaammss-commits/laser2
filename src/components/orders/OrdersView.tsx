@@ -261,8 +261,12 @@ export function OrdersView({
         {filteredOrders.length === 0 ? (
           <EmptyState
             icon={<ClipboardList className="w-5 h-5" />}
-            title="سفارشی مطابق فیلتر پیدا نشد"
-            description="فیلتر وضعیت یا عبارت جستجو را تغییر دهید یا یک سفارش جدید ثبت کنید."
+            title={orders.length === 0 ? 'هنوز سفارشی ثبت نشده است' : 'سفارشی مطابق فیلتر پیدا نشد'}
+            description={
+              orders.length === 0
+                ? 'برای شروع، اولین سفارش کارگاه را ثبت کنید.'
+                : 'فیلتر وضعیت یا عبارت جستجو را تغییر دهید یا یک سفارش جدید ثبت کنید.'
+            }
             actionLabel="ثبت سفارش جدید"
             onAction={openNewForm}
           />
