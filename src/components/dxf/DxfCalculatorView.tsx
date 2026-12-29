@@ -228,7 +228,11 @@ export function DxfCalculatorView({
             type="file"
             accept=".dxf"
             className="hidden"
-            onChange={(e) => handleFileImport(e.target.files?.[0])}
+            onChange={(e) => {
+              handleFileImport(e.target.files?.[0]);
+              // Allow selecting the same file again after a previous attempt.
+              e.currentTarget.value = '';
+            }}
           />
           <button
             type="button"
@@ -239,6 +243,19 @@ export function DxfCalculatorView({
             <span>انتخاب فایل DXF</span>
           </button>
         </div>
+
+        {uploadedFileName && (
+          <div
+            role="status"
+            className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-xs leading-5 text-amber-800 dark:text-amber-200"
+          >
+            <span className="mt-0.5 shrink-0" aria-hidden="true">ⓘ</span>
+            <p>
+              فایل انتخاب شده است، اما پیش‌نمایش و اعداد فعلی از داده نمونه هستند و محتوای واقعی DXF هنوز پردازش نشده است.
+              پس از اتصال موتور DXF، هندسه و محاسبات واقعی جایگزین این داده‌ها می‌شوند.
+            </p>
+          </div>
+        )}
 
         {/* Quick Sample Switcher */}
         <div className="flex items-center gap-2 flex-wrap">
