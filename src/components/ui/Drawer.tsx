@@ -89,13 +89,18 @@ export function Drawer({ open, onClose, title, subtitle, children }: DrawerProps
   if (!open) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-[1px]"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-[1px]">
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden="true"
+        data-testid="drawer-backdrop"
+        className="absolute inset-0 w-full h-full cursor-default"
+        onClick={onClose}
+      />
       <div
         ref={drawerRef}
-        className="w-full max-w-xl h-full flex flex-col border-s border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] text-slate-900 dark:text-[#edf0f5] shadow-2xl shadow-black/35"
+        className="relative z-10 w-full max-w-xl h-full flex flex-col border-s border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] text-slate-900 dark:text-[#edf0f5] shadow-2xl shadow-black/35"
         onClick={(event) => event.stopPropagation()}
         role="dialog"
         aria-modal="true"
