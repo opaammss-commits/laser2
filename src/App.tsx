@@ -36,8 +36,13 @@ const THEME_STORAGE_KEY = 'lasercalc_theme';
 export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window === 'undefined') return 'dark';
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return saved === 'light' ? 'light' : 'dark';
+    try {
+      const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      return saved === 'light' ? 'light' : 'dark';
+    } catch {
+      // Storage can be unavailable in restricted desktop/webview contexts.
+      return 'dark';
+    }
   });
 
   const [activeSection, setActiveSection] = useState<NavSection>('dashboard');
