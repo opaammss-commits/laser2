@@ -116,10 +116,10 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [ ] Record known limitations and QA evidence.
 
 ## F. Integration handoff
-- [ ] Define screen-level props/contracts and expected data shapes.
-- [ ] Define UI callback contracts for navigation, notifications, file selection, and DXF result display.
-- [ ] Specify where the real Tauri file-picker/DXF adapter replaces sample fixtures.
-- [ ] Specify theme preference integration and desktop window sizing expectations.
+- [x] Define screen-level props/contracts and expected data shapes in `UI_SCREEN_OWNERSHIP_AND_ADAPTER_CONTRACTS.md` and the TypeScript interfaces.
+- [x] Define UI callback contracts for navigation, notifications, file selection, and DXF result display in the screen ownership/adapter contract.
+- [x] Specify where the real Tauri file-picker/DXF adapter replaces sample fixtures; native implementation remains a host/integration task.
+- [x] Specify theme preference integration and desktop window sizing expectations in the adapter contract; actual host configuration remains pending.
 - [ ] Produce integration notes and a final screen-by-screen acceptance report.
 
 ## Explicit exclusions
@@ -234,3 +234,5 @@ Reviewed every Dashboard button/action and confirmed its target section matches 
 - Shared UI component follow-up (2026-12-29): drawer headings and the main section heading now expose their full text when visually truncated; confirmation messages wrap long unbroken content instead of pushing the dialog wider. The modal, drawer, and mobile sidebar focus-management source was also reviewed; keyboard focus trapping/restoration remains subject to manual desktop verification.
 
 - CI acceptance clarification (2026-12-29): repository CI installs dependencies, runs the TypeScript check (`npm run lint`), and runs the production build (`npm run build`). These automated checks are now explicitly separated from desktop runtime acceptance. Repository inspection found no `src-tauri` host configuration and no bundled font assets; therefore native-window sizing, Tauri-specific integration, and fully offline font behavior cannot be accepted from this UI repository alone and require the host/integration stage.
+
+- Contract-document cross-check (2026-12-29): verified that `UI_SCREEN_OWNERSHIP_AND_ADAPTER_CONTRACTS.md` already defines all seven screen ownership boundaries, screen props/callbacks, mock-to-backend replacement strategy, native file-picker/DXF adapter boundary, theme preference integration, and Tauri window-sizing expectations. Corresponding checklist items are now marked complete as documentation deliverables only; actual host integration and runtime verification remain open.
