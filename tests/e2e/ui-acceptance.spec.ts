@@ -165,7 +165,8 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await dialog.getByLabel('نام و نام خانوادگی / مجموعه').fill(longName);
     await dialog.getByLabel('شماره تماس').fill(phone);
     await dialog.getByRole('button', { name: 'ذخیره' }).click();
-    const customerButton = page.getByRole('button', { name: longName, exact: true });
+    await expect(dialog).toHaveCount(0);
+    const customerButton = page.getByText(longName, { exact: true });
     await expect(customerButton).toBeVisible();
     await expect(page.locator('td[dir="ltr"]').filter({ hasText: phone })).toBeVisible();
     await customerButton.click();
