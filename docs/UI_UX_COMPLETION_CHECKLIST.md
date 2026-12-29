@@ -38,6 +38,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Status filters, order form, edit/delete, payment entry, and DXF prefill handoff exist.
 - [x] Order form labels are programmatically associated with their fields, and the search/status filters have accessible names and pressed states.
 - [x] Payment amount input exposes the current outstanding balance as its maximum and uses native required/minimum validation.
+- [x] The Orders view distinguishes a genuinely empty order list from a search/filter result with no matches.
 - [ ] Verify form validation, status transitions presentation, filters, and destructive confirmations.
 - [ ] Verify no-orders and no-search-results states.
 
@@ -125,3 +126,5 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - Added a clear dashboard empty state when there are no recent workshop activities.
 
 - Orders UI review: associated form labels with controls, added an accessible name to order search, exposed status filters as a named group with `aria-pressed`, and constrained payment entry to the current outstanding balance using native input validation. No order calculation or persistence logic was changed. Runtime interaction testing remains pending.
+
+- Orders empty-state review: the screen now distinguishes a first-use empty order list from a filtered/search result with no matches, with context-appropriate guidance. Runtime interaction testing remains pending.
