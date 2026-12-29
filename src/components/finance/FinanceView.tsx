@@ -188,7 +188,7 @@ export function FinanceView({
             <span>کل درآمد</span>
             <ArrowDownLeft className="w-4 h-4 text-sky-500" />
           </div>
-          <div className="mt-2 text-xl font-bold tabular-nums text-slate-900 dark:text-[#edf0f5]">
+          <div className="mt-2 max-w-full break-words text-xl font-bold tabular-nums text-slate-900 dark:text-[#edf0f5]">
             {formatToman(totalRevenue)}
           </div>
           <div className="mt-1 text-xs text-slate-400 dark:text-[#6e7a90]">مجموع دریافتی‌های ثبت‌شده</div>
@@ -199,7 +199,7 @@ export function FinanceView({
             <span>کل هزینه‌ها</span>
             <ArrowUpRight className="w-4 h-4 text-rose-500" />
           </div>
-          <div className="mt-2 text-xl font-bold tabular-nums text-rose-600 dark:text-rose-400">
+          <div className="mt-2 max-w-full break-words text-xl font-bold tabular-nums text-rose-600 dark:text-rose-400">
             {formatToman(totalExpenses)}
           </div>
           <div className="mt-1 text-xs text-slate-400 dark:text-[#6e7a90]">مواد، برق، نگهداری و کارگاه</div>
@@ -208,7 +208,7 @@ export function FinanceView({
         <div className="p-5 rounded-xl border border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820]">
           <div className="text-xs text-slate-500 dark:text-[#8b96aa]">سود خالص</div>
           <div
-            className={`mt-2 text-xl font-bold tabular-nums ${
+            className={`mt-2 max-w-full break-words text-xl font-bold tabular-nums ${
               netProfit >= 0
                 ? 'text-emerald-600 dark:text-emerald-400'
                 : 'text-rose-600 dark:text-rose-400'
@@ -221,7 +221,7 @@ export function FinanceView({
 
         <div className="p-5 rounded-xl border border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820]">
           <div className="text-xs text-slate-500 dark:text-[#8b96aa]">مطالبات مشتریان</div>
-          <div className="mt-2 text-xl font-bold tabular-nums text-amber-600 dark:text-amber-400">
+          <div className="mt-2 max-w-full break-words text-xl font-bold tabular-nums text-amber-600 dark:text-amber-400">
             {formatToman(customerReceivables)}
           </div>
           <div className="mt-1 text-xs text-slate-400 dark:text-[#6e7a90]">مانده تسویه‌نشده سفارش‌ها</div>
@@ -333,6 +333,11 @@ export function FinanceView({
                       <div
                         key={point.label}
                         className="relative flex-1 flex flex-col items-center justify-end h-full group"
+                        role="group"
+                        tabIndex={0}
+                        aria-label={`${point.label}: درآمد ${formatToman(point.revenue)}، هزینه ${formatToman(point.expenses)}، سود ${formatToman(point.revenue - point.expenses)}`}
+                        onFocus={() => setHoveredBarIndex(idx)}
+                        onBlur={() => setHoveredBarIndex(null)}
                         onMouseEnter={() => setHoveredBarIndex(idx)}
                         onMouseLeave={() => setHoveredBarIndex(null)}
                       >
