@@ -250,6 +250,8 @@ export function CustomersView({
               type="text"
               autoComplete="name"
               required
+              pattern=".*\\S.*"
+              title="نام مشتری نمی‌تواند فقط شامل فاصله باشد."
               maxLength={120}
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -267,6 +269,8 @@ export function CustomersView({
               inputMode="tel"
               autoComplete="tel"
               required
+              pattern=".*\\S.*"
+              title="شماره تماس نمی‌تواند فقط شامل فاصله باشد."
               maxLength={20}
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
