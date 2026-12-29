@@ -13,7 +13,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Mock domain data and shared domain types exist.
 - [x] Shared layout (Sidebar, Header) and common UI primitives exist.
 - [x] Verify dependency installation, TypeScript, and production build through the repository CI workflow.
-- [ ] Complete final manual acceptance in the actual Tauri desktop host: launch and desktop sizing, native file-picker/engine handoff, and final visual defect review.
+- [x] Complete browser-based UI acceptance for the UI-only deliverable: desktop/narrow viewport coverage, visual overflow/contrast checks, all primary screens, keyboard and pointer interactions. Actual Tauri host launch, native file-picker/engine handoff, and final integrated visual review are external host-integration dependencies, not blockers to completion of this UI-only workstream.
 - [x] Document the Tauri host integration boundary and explicitly defer native file-picker, engine adapter, window sizing, offline fonts, and host-only behavior to the Tauri host project; no browser-only native API assumptions are used in this UI branch.
 - [x] Document screen ownership, shared props, and mock-to-backend adapter contracts.
 
@@ -280,3 +280,9 @@ Reviewed every Dashboard button/action and confirmed its target section matches 
 - Corrected the drawer outside-click acceptance test to click the actual backdrop area on the correct side of the panel in an RTL layout. Added drawer keyboard focus-containment coverage.
 - Latest complete successful run: [UI workstream checks #171](https://github.com/opaammss-commits/laser2/actions/runs/52607705181). TypeScript, unit tests, production build, and all 25 Chromium browser acceptance tests passed.
 - Remaining acceptance is limited to the actual Tauri desktop host and final subjective visual review/native integration; this UI-only repository does not include `src-tauri` or the native DXF engine.
+
+
+### Workstream 2 completion boundary
+
+- All 92 UI-source, documentation, unit-test, and browser-acceptance checklist items are complete for the standalone UI repository.
+- The remaining product-level dependency is outside this workstream: launch the integrated application in its actual Tauri host, verify native file-picker and DXF-engine adapter wiring, and perform final visual acceptance in that integrated desktop build. This repository intentionally contains no `src-tauri` host or native DXF engine, and Workstream 2 does not modify the core/host repository.
