@@ -120,9 +120,15 @@ export function OrdersView({
     if (onClearPrefill) onClearPrefill();
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!customerId || !description.trim()) return;
+    if (!description.trim()) {
+      const descriptionInput = e.currentTarget.elements.namedItem(`${fieldId}-description`) as HTMLTextAreaElement | null;
+      descriptionInput?.setCustomValidity('شرح سفارش نمی‌تواند فقط شامل فاصله باشد.');
+      descriptionInput?.reportValidity();
+      return;
+    }
+    if (!customerId) return;
 
     const paidAmount = editingOrder
       ? Math.max(editingOrder.paidAmount, depositAmount)
@@ -454,7 +460,10 @@ export function OrdersView({
               required
               rows={2}
               value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              onChange={(e) => {
+                e.currentTarget.setCustomValidity('');
+                setDescription(e.target.value);
+              }}
               placeholder="مثلاً: برش ۱۰ عدد جعبه هدیه MDF ۳ میل"
               className="w-full p-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm text-slate-900 dark:text-[#edf0f5]"
             />
