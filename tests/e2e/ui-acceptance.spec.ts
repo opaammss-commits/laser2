@@ -140,6 +140,64 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await expect(customerButton).toBeFocused();
   });
 
+  test('validates whitespace-only order descriptions before saving', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت سفارش‌ها/ }).click();
+    await page.getByRole('button', { name: 'ثبت سفارش جدید' }).click();
+    const dialog = page.getByRole('dialog');
+    const description = dialog.getByLabel('شرح سفارش');
+    await description.fill('   ');
+    await dialog.getByRole('button', { name: 'ثبت سفارش' }).click();
+    await expect(dialog).toBeVisible();
+    await expect.poll(() => description.evaluate((element) => (element as HTMLTextAreaElement).validationMessage))
+      .toContain('شرح سفارش نمی‌تواند فقط شامل فاصله باشد.');
+  });
+
+  test('creates a long-named customer, preserves LTR phone display, and shows empty order history', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت مشتریان/ }).click();
+    await page.getByRole('button', { name: 'افزودن مشتری' }).click();
+    const dialog = page.getByRole('dialog');
+    const longName = 'مجموعه تولیدی و طراحی محصولات چوبی و دکوراتیو با نام آزمایشی بسیار طولانی برای تست نمایش صحیح';
+    const phone = '09120000000';
+    await dialog.getByLabel('نام و نام خانوادگی / مجموعه').fill(longName);
+    await dialog.getByLabel('شماره تماس').fill(phone);
+    await dialog.getByRole('button', { name: 'ذخیره' }).click();
+    const customerButton = page.getByRole('button', { name: longName, exact: true });
+    await expect(customerButton).toBeVisible();
+    await expect(page.locator('td[dir="ltr"]').filter({ hasText: phone })).toBeVisible();
+    await customerButton.click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByText('سفارشی برای این مشتری ثبت نشده است.')).toBeVisible();
+  });
+
+  test('keeps customer data when a destructive deletion is cancelled', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت مشتریان/ }).click();
+    const customerButton = page.getByRole('button', { name: 'زهرا کریمی', exact: true });
+    await expect(customerButton).toBeVisible();
+    await page.getByRole('button', { name: 'حذف مشتری زهرا کریمی' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: 'انصراف' }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(customerButton).toBeVisible();
+  });
+
+  test('shows empty remnant and consumption history states for a material without records', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت مواد و انبار/ }).click();
+    await page.getByRole('button', { name: 'تخته سه‌لایی توس ۴ میل', exact: true }).click();
+    const drawer = page.getByRole('dialog');
+    await expect(drawer).toBeVisible();
+    await expect(drawer.getByText('هنوز تکه باقی‌مانده‌ای برای این متریال ثبت نشده است.')).toBeVisible();
+    await expect(drawer.getByText('سابقه‌ای ثبت نشده است.')).toBeVisible();
+  });
+
   test('shows a useful empty state when a customer search has no matches', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
