@@ -200,7 +200,7 @@ export function CustomersView({
                             onClick={() => setSelectedCustomer(customer)}
                             className="p-1.5 rounded-md text-slate-500 hover:text-sky-600 hover:bg-sky-500/10 dark:text-[#8b96aa] dark:hover:text-sky-400 cursor-pointer"
                             title="مشاهده تاریخچه سفارش‌ها"
-                            aria-label="مشاهده تاریخچه سفارش‌ها"
+                            aria-label={`مشاهده تاریخچه سفارش‌های ${customer.name}`}
                           >
                             <History className="w-4 h-4" />
                           </button>
@@ -209,7 +209,7 @@ export function CustomersView({
                             onClick={() => openEdit(customer)}
                             className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-[#8b96aa] dark:hover:text-white dark:hover:bg-[#232b38] cursor-pointer"
                             title="ویرایش مشتری"
-                            aria-label="ویرایش مشتری"
+                            aria-label={`ویرایش مشتری ${customer.name}`}
                           >
                             <Pencil className="w-4 h-4" />
                           </button>
@@ -218,7 +218,7 @@ export function CustomersView({
                             onClick={() => setDeleteTarget(customer)}
                             className="p-1.5 rounded-md text-slate-500 hover:text-rose-600 hover:bg-rose-500/10 dark:text-[#8b96aa] dark:hover:text-rose-400 cursor-pointer"
                             title="حذف مشتری"
-                            aria-label="حذف مشتری"
+                            aria-label={`حذف مشتری ${customer.name}`}
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
