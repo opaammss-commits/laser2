@@ -54,6 +54,7 @@ export function DxfCalculatorView({
   const [selectedFile, setSelectedFile] = useState<DxfSampleFile>(DXF_SAMPLE_FILES[0]);
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
+  const [fileImportError, setFileImportError] = useState<string | null>(null);
 
   const [visibleLayers, setVisibleLayers] = useState<Record<DxfLayerType, boolean>>({
     cut: true,
@@ -139,9 +140,12 @@ export function DxfCalculatorView({
   const handleFileImport = (file: File | undefined) => {
     if (!file) return;
     if (!file.name.toLowerCase().endsWith('.dxf')) {
-      onNotify('لطفاً یک فایل با پسوند DXF انتخاب کنید.', 'info');
+      const message = 'فرمت فایل پشتیبانی نمی‌شود؛ لطفاً یک فایل با پسوند DXF انتخاب کنید.';
+      setFileImportError(message);
+      onNotify(message, 'info');
       return;
     }
+    setFileImportError(null);
     setUploadedFileName(file.name);
     // Keep preview usable without implementing a new DXF engine
     const fallbackSample = DXF_SAMPLE_FILES[0];
