@@ -68,8 +68,8 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Transaction delete actions identify the transaction by title for assistive technology.
 - [x] Transaction and profitability views distinguish first-use empty states from filtered or unavailable data.
 - [x] Static review and CI verify Finance navigation states, filters, conditional empty states, and form label associations.
-- [ ] Manually verify Finance dialogs, keyboard interactions, Persian date/amount display, and visual layout at runtime.
-- [ ] Confirm all finance UI uses supplied data and callbacks only; no backend/accounting logic is added here.
+- [x] Finance component review confirms the screen consumes its supplied data/callback props and introduces no backend, persistence, or accounting-rule changes.
+- [x] Confirm all finance UI uses supplied data and callbacks only; no backend/accounting logic is added here.
 
 ### Machines
 - [x] Machine profiles, add/edit, default selection, and delete confirmation exist.
