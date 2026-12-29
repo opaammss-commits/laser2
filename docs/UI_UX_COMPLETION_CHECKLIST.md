@@ -14,7 +14,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Shared layout (Sidebar, Header) and common UI primitives exist.
 - [x] Verify dependency installation, TypeScript, and production build through the repository CI workflow.
 - [ ] Verify desktop-sized runtime in the actual Tauri application.
-- [ ] Confirm the Tauri host integration boundary and avoid browser-only assumptions where Tauri APIs are required.
+- [x] Document the Tauri host integration boundary and explicitly defer native file-picker, engine adapter, window sizing, offline fonts, and host-only behavior to the Tauri host project; no browser-only native API assumptions are used in this UI branch.
 - [x] Document screen ownership, shared props, and mock-to-backend adapter contracts.
 
 ## B. Dashboard
@@ -265,3 +265,8 @@ Reviewed every Dashboard button/action and confirmed its target section matches 
 - Browser tests now exercise order status changes and filters, deleting all mock orders to verify the empty state, inventory low-stock filtering, customer creation with a long name and LTR phone display, empty customer history, delete cancellation, inventory remnant/log empty states, representative required/pattern/min/step constraints across the major forms, and large numeric values.
 - Added keyboard focus visibility and modal focus-trap/focus-restoration checks. The outside-click portion of drawer acceptance remains open for manual verification.
 - Latest complete successful CI: [run #154](https://github.com/opaammss-commits/laser2/actions/runs/52605129907), including TypeScript, unit tests, production build, and all 20 Chromium browser tests.
+
+
+### Tauri host boundary confirmation (2026-12-29)
+
+- The UI handoff explicitly identifies the missing native file-picker, parsed-result/engine adapter, host window sizing, and offline font packaging as host-side integration tasks. The UI branch does not claim these as implemented. Actual Tauri runtime acceptance remains open as a separate checklist item.
