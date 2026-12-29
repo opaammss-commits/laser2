@@ -63,7 +63,8 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Modal, Drawer, ConfirmDialog, EmptyState, Toast, and Tooltip components exist.
 - [ ] Verify consistent RTL behavior in every screen, modal, drawer, table, and mixed Latin/numeric field.
 - [ ] Verify theme contrast and component parity in dark and light modes.
-- [ ] Verify focus visibility, Escape handling, outside-click behavior, and keyboard navigation.
+- [x] Add modal focus placement, Tab trapping, Escape handling, focus restoration, and background scroll locking.
+- [ ] Manually verify focus visibility, outside-click behavior, and keyboard navigation across all dialogs and drawers.
 - [ ] Standardize loading, empty, error, disabled, and success states.
 - [ ] Review responsive desktop layouts and prevent horizontal overflow at practical window sizes.
 - [ ] Verify page transition behavior and mobile-menu close behavior (desktop-first target).
@@ -97,3 +98,10 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - The DXF canvas already supports wheel zoom, button zoom, pointer-drag pan, layer visibility, and a view reset. The reset/fit behavior still requires manual verification and refinement if it does not fit the full drawing in the available viewport.
 - The current package scripts expose `lint` (TypeScript no-emit) and `build`; there is no test script in `package.json`. These commands have not yet been executed in this review environment.
 - Existing view files are substantial and already contain most primary CRUD-style UI flows. Their validation, accessibility, empty/error/loading states, and cross-theme consistency remain unverified.
+
+
+## Progress update (2026-12-29)
+
+- Added a branch-only GitHub Actions workflow at `.github/workflows/ui-checks.yml` to run the TypeScript check and production build on pushes to this work branch and pull requests targeting `main`.
+- The workflow file is present on the work branch, but GitHub currently reports no workflow runs for its commit. Therefore, CI is not yet evidence of a passing build.
+- Improved the shared modal primitive with initial focus, keyboard focus trapping, Escape-to-close, focus restoration, and background scroll locking. Runtime verification is still pending.
