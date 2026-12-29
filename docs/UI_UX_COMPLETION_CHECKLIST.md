@@ -40,6 +40,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Order form labels are programmatically associated with their fields, and the search/status filters have accessible names and pressed states.
 - [x] Payment amount input exposes the current outstanding balance as its maximum and uses native required/minimum validation.
 - [x] The Orders view distinguishes a genuinely empty order list from a search/filter result with no matches.
+- [x] Order row payment, edit, and delete icon controls expose accessible names that include the specific order number; source review confirms their actions remain wired to the existing callbacks.
 - [ ] Verify form validation, status transitions presentation, filters, and destructive confirmations.
 - [ ] Verify no-orders and no-search-results states.
 
