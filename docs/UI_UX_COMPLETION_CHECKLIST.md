@@ -32,6 +32,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [ ] Verify zoom bounds, pointer capture/release, wheel behavior, and fit behavior.
 - [x] Clarify that the viewer control restores the initial fitted view; add keyboard pan, zoom, and reset shortcuts, and expose layer toggle states.
 - [x] Add explicit no-machine/no-material guidance and disable material consumption when no material exists; uploaded-file sample-data warning remains visible. Manual empty/loading/error runtime verification is still pending.
+- [x] Show a persistent accessible error when a non-DXF file is selected, and constrain long selected filenames so they do not break the import layout. Runtime verification remains pending.
 - [x] Keep file parsing, path measurement, time estimation, and pricing engine out of this workstream; use UI fixtures/adapters only.
 
 ### Orders
