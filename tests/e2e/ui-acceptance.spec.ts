@@ -169,6 +169,37 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await expect(customerButton).toBeFocused();
   });
 
+  test('dismisses the customer history drawer when clicking outside its panel', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت مشتریان/ }).click();
+    await page.getByRole('button', { name: 'مهدی رضایی', exact: true }).click();
+    const drawer = page.getByRole('dialog');
+    await expect(drawer).toBeVisible();
+    const panel = await drawer.boundingBox();
+    if (!panel) throw new Error('Customer history drawer has no visible bounds');
+    await page.mouse.click(40, 300);
+    await expect(drawer).toHaveCount(0);
+  });
+
+  test('keeps keyboard focus inside the customer history drawer', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت مشتریان/ }).click();
+    const trigger = page.getByRole('button', { name: 'مهدی رضایی', exact: true });
+    await trigger.click();
+    const drawer = page.getByRole('dialog');
+    const closeButton = drawer.getByRole('button', { name: 'بستن' });
+    await expect(closeButton).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(closeButton).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(closeButton).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(drawer).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
+
   test('validates whitespace-only order descriptions before saving', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
