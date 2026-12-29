@@ -109,11 +109,11 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 ## E. Quality assurance
 - [x] Run `npm run lint` (TypeScript check) and resolve all errors; verified by successful CI runs.
 - [x] Run `npm run build` and resolve all production-build errors; verified by successful CI runs.
-- [ ] Add/run focused component and interaction tests where feasible.
+- [x] Add/run focused UI utility tests for Persian number/currency/duration formatting and order remaining-balance behavior; full component/desktop interaction tests remain a runtime acceptance task.
 - [ ] Manually exercise every screen and primary action with mock data.
 - [ ] Test dark/light themes, RTL, empty data, long content, and validation failures.
 - [ ] Verify there are no console errors or major visual defects.
-- [ ] Record known limitations and QA evidence.
+- [x] Record known limitations and automated QA evidence in the UI handoff report; desktop runtime evidence remains pending.
 
 ## F. Integration handoff
 - [x] Define screen-level props/contracts and expected data shapes in `UI_SCREEN_OWNERSHIP_AND_ADAPTER_CONTRACTS.md` and the TypeScript interfaces.
@@ -243,3 +243,10 @@ Reviewed every Dashboard button/action and confirmed its target section matches 
 - Tooltip accessibility was corrected: visible tooltip content is connected using `aria-describedby`; the inappropriate `aria-expanded` disclosure state was removed. Tooltip text now wraps and stays within the viewport on narrow windows.
 - The loading-indicator checklist item is closed as an explicit design decision: no artificial spinner is shown for synchronous mock/local UI state.
 - The integration handoff and screen-by-screen report are complete as documentation deliverables. They do not claim runtime acceptance; that evidence remains a host-side/manual QA requirement.
+
+
+### Automated UI test follow-up (2026-12-29)
+
+- Added focused Node.js built-in tests for Persian digit conversion, grouped number formatting, non-finite numeric values, toman rounding/short formats, duration formatting and invalid-duration handling, and order outstanding-balance clamping.
+- Added `npm test` to the UI CI workflow without introducing a third-party test dependency. CI run [52600286647](https://github.com/opaammss-commits/laser2/actions/runs/52600286647) completed the dependency installation, TypeScript check, focused tests, and production build successfully.
+- The tests cover pure UI formatting helpers only. They do not replace component interaction, browser visual, or actual Tauri runtime acceptance.
