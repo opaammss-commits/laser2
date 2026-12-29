@@ -95,6 +95,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [ ] Manually verify focus visibility, outside-click behavior, and keyboard navigation across all dialogs and drawers.
 - [ ] Standardize loading, empty, error, disabled, and success states.
 - [ ] Review responsive desktop layouts and prevent horizontal overflow at practical window sizes.
+- [x] Respect the operating system reduced-motion preference by disabling smooth scrolling and minimizing UI animation/transition duration.
 - [x] Add Escape handling, focus trapping/restoration, and background scroll locking to the mobile navigation drawer.
 - [x] Keep keyboard focus inside open dialogs and the mobile navigation drawer, including when focus is moved outside programmatically.
 - [ ] Verify page transition behavior and mobile-menu close behavior on a real narrow viewport.
@@ -168,3 +169,6 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - Machines CI verification passed on commit `64973d22ace7370916ba6a93e8fdf12c3b37fe8a`: dependency installation, TypeScript check, and production build. Runtime-only checks (real form interactions, modal keyboard behavior, and confirmation flow) remain open because CI is not a substitute for running the desktop UI.
 
 - DXF UI source review: added keyboard pan (arrow keys, Shift for larger movement), keyboard zoom (+/-), Home reset, keyboard focus/region instructions, pressed states for layer toggles, zoom-bound disabled states, and clearer reset-view wording. Added no-machine/no-material guidance and disabled inventory consumption when no material exists. Associated all quick-consumption dialog labels with fields and added native required/length constraints. No DXF parsing, geometry, path-length, time-estimation, or pricing logic was changed. Runtime verification remains pending.
+
+
+- Shared accessibility follow-up: improved focus containment so Tab/Shift+Tab returns focus to an open modal, drawer, or mobile navigation when focus has moved outside it. Added global reduced-motion support for users who request less motion in their operating-system settings. Runtime and visual verification remain pending.
