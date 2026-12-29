@@ -20,7 +20,8 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] KPI/summary and workshop activity surfaces exist.
 - [x] Quick navigation and active-order/low-stock summaries exist.
 - [ ] Verify all dashboard actions navigate to the correct section.
-- [ ] Check empty, zero, long-number, and narrow-window layouts.
+- [x] Add an explicit empty state for recent dashboard activity.
+- [ ] Check zero, long-number, and narrow-window layouts.
 - [ ] Verify Persian dates/digits and Toman formatting throughout.
 
 ## C. Six operational sections
@@ -118,3 +119,5 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - Connected help tooltip text to its trigger using `aria-describedby`, so assistive technology can associate the explanation with the help control.
 
 - Dashboard finance KPI captions now say `مجموع درآمد ثبت‌شده` and `سود خالص ثبت‌شده` rather than implying a monthly filter that the current supplied totals do not apply. No financial calculation logic was changed.
+
+- Added a clear dashboard empty state when there are no recent workshop activities.
