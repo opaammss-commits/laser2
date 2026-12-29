@@ -215,3 +215,5 @@ Reviewed every Dashboard button/action and confirmed its target section matches 
 ### Dashboard large-value layout source follow-up (2026-12-29)
 
 - Added safe wrapping to dashboard revenue/profit KPI values and constrained active-order total amounts so unusually long monetary values do not force their cards/rows wider than the available layout. This is a source-level layout safeguard only; the zero/large-number and narrow-window visual checks remain open until manually exercised in the desktop UI.
+
+- Dashboard KPI follow-up: added `min-w-0` to all five KPI buttons so CSS grid items can actually shrink below their content's intrinsic width; combined with the previous amount wrapping, this reduces overflow risk from large monetary values. This remains source-level verification, not a substitute for checking the running desktop window at narrow widths.
