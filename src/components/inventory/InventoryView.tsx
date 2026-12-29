@@ -430,6 +430,8 @@ export function InventoryView({
                 id={`${fieldId}-name`}
                 type="text"
                 required
+                pattern=".*\\S.*"
+                title="نام متریال نمی‌تواند فقط شامل فاصله باشد."
                 maxLength={120}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
