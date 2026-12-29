@@ -280,7 +280,7 @@ test.describe('LaserCalc UI browser acceptance', () => {
 
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: /مدیریت دستگاه‌ها/ }).click();
-    await page.getByRole('button', { name: /افزودن دستگاه جدید/ }).click();
+    await page.getByRole('button', { name: /افزودن دستگاه/ }).click();
     const machineDialog = page.getByRole('dialog');
     const machineWidth = machineDialog.getByLabel('عرض میز کار (cm)');
     await machineWidth.fill('0');
