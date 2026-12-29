@@ -122,6 +122,13 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
     dragStartRef.current = null;
   };
 
+  // Pointer capture can be lost when the window loses focus or the host
+  // interrupts an interaction. Always leave the canvas in a usable state.
+  const handleLostPointerCapture = () => {
+    setIsDragging(false);
+    dragStartRef.current = null;
+  };
+
   const pad = 28;
   const viewBox = `${-pad} ${-pad} ${file.widthMm + pad * 2} ${file.heightMm + pad * 2}`;
 
@@ -211,6 +218,7 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
+        onLostPointerCapture={handleLostPointerCapture}
         onKeyDown={handleCanvasKeyDown}
         tabIndex={0}
         role="region"
