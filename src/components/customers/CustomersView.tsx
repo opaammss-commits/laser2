@@ -316,7 +316,7 @@ export function CustomersView({
       >
         {selectedCustomer && (
           <div className="space-y-6">
-            <div className="grid grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div className="p-4 rounded-xl border border-slate-200 dark:border-[#252c38] bg-slate-50 dark:bg-[#0f131a]">
                 <div className="text-xs text-slate-500 dark:text-[#8b96aa]">مجموع خریدها</div>
                 <div className="mt-1.5 text-base font-bold tabular-nums text-slate-900 dark:text-[#edf0f5]">
