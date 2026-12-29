@@ -112,3 +112,5 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - A later small accessibility change to toast announcements is awaiting its own CI run.
 
 - Added accessible keyboard behavior to the mobile navigation drawer and `aria-current="page"` to the active navigation item. CI verification for this change is pending.
+
+- Added a global keyboard focus indicator so buttons, links, inputs, and selects without custom focus styling remain visibly focused. Visual contrast still needs manual verification in both themes.
