@@ -14,6 +14,28 @@ test.describe('LaserCalc UI browser acceptance', () => {
     }
   });
 
+  test('renders every primary screen without uncaught browser errors', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const pageErrors: string[] = [];
+    page.on('pageerror', (error) => pageErrors.push(error.message));
+    await page.goto('/');
+
+    const sections = [
+      ['محاسبه و نمایش DXF', 'محاسبه و نمایش DXF'],
+      ['مدیریت سفارش‌ها', 'مدیریت سفارش‌ها'],
+      ['مدیریت دستگاه‌ها', 'مدیریت دستگاه‌ها'],
+      ['مدیریت مشتریان', 'مدیریت مشتریان'],
+      ['مدیریت مواد و انبار', 'مدیریت مواد و انبار'],
+      ['مدیریت مالی', 'مدیریت مالی'],
+    ] as const;
+
+    for (const [navigationLabel, heading] of sections) {
+      await page.getByRole('button', { name: new RegExp(navigationLabel) }).click();
+      await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+    }
+    expect(pageErrors).toEqual([]);
+  });
+
   test('opens and closes the mobile navigation with Escape and selection', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
