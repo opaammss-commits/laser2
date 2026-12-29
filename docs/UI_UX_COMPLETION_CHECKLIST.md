@@ -173,6 +173,8 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 
 - DXF UI source review: added keyboard pan (arrow keys, Shift for larger movement), keyboard zoom (+/-), Home reset, keyboard focus/region instructions, pressed states for layer toggles, zoom-bound disabled states, and clearer reset-view wording. Added no-machine/no-material guidance and disabled inventory consumption when no material exists. Associated all quick-consumption dialog labels with fields and added native required/length constraints. No DXF parsing, geometry, path-length, time-estimation, or pricing logic was changed. Runtime verification remains pending.
 
+- DXF calculator UI follow-up (2026-12-29): source audit confirmed the upload control clearly warns that selected-file geometry and figures remain sample data until the external DXF engine is integrated; the no-machine/no-material states are explicit; layer toggles expose pressed state; and the canvas exposes keyboard and pointer controls. Tightened the speed field's UI input handling to keep values within its displayed 1–500 mm/s range. This is a UI constraint only; no calculation formula, DXF parsing, or pricing behavior was changed. Runtime zoom/pan, upload, and form interaction checks remain pending.
+
 
 - Shared accessibility follow-up: improved focus containment so Tab/Shift+Tab returns focus to an open modal, drawer, or mobile navigation when focus has moved outside it. Added global reduced-motion support for users who request less motion in their operating-system settings. Runtime and visual verification remain pending.
 
