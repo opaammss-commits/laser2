@@ -454,7 +454,7 @@ export function FinanceView({
             </div>
 
             <div className="relative sm:w-64">
-              <Search className="w-4 h-4 text-slate-400 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-slate-400 dark:text-[#768298] absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 aria-label="جستجو در عنوان و توضیحات تراکنش‌ها"
