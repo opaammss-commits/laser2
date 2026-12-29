@@ -52,6 +52,43 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
   const handleZoomIn = () => setZoom((z) => Math.min(6, Number((z * 1.25).toFixed(2))));
   const handleZoomOut = () => setZoom((z) => Math.max(0.35, Number((z / 1.25).toFixed(2))));
 
+  const handleCanvasKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const step = e.shiftKey ? 60 : 24;
+    switch (e.key) {
+      case 'ArrowLeft':
+        e.preventDefault();
+        setPan((p) => ({ ...p, x: p.x - step }));
+        break;
+      case 'ArrowRight':
+        e.preventDefault();
+        setPan((p) => ({ ...p, x: p.x + step }));
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        setPan((p) => ({ ...p, y: p.y - step }));
+        break;
+      case 'ArrowDown':
+        e.preventDefault();
+        setPan((p) => ({ ...p, y: p.y + step }));
+        break;
+      case '+':
+      case '=':
+        e.preventDefault();
+        handleZoomIn();
+        break;
+      case '-':
+        e.preventDefault();
+        handleZoomOut();
+        break;
+      case 'Home':
+        e.preventDefault();
+        fitToScreen();
+        break;
+      default:
+        break;
+    }
+  };
+
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     e.preventDefault();
     const factor = e.deltaY < 0 ? 1.12 : 0.89;
@@ -102,6 +139,7 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
                 key={layer}
                 type="button"
                 onClick={() => onToggleLayer(layer)}
+                aria-pressed={active}
                 className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
                   active
                     ? 'bg-[#1a212e] border-[#313b4e] text-slate-100'
@@ -126,6 +164,7 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
           <button
             type="button"
             onClick={handleZoomOut}
+            disabled={zoom <= 0.35}
             className="p-1.5 rounded-md text-slate-300 hover:bg-[#1e2633] hover:text-white transition-colors cursor-pointer"
             aria-label="کوچک‌نمایی"
             title="کوچک‌نمایی"
@@ -133,6 +172,8 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
             <ZoomOut className="w-4 h-4" />
           </button>
           <span
+            aria-live="polite"
+            aria-label="درصد بزرگ‌نمایی"
             className="px-2 text-xs font-mono tabular-nums text-slate-300 min-w-[50px] text-center"
             dir="ltr"
           >
@@ -141,6 +182,7 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
           <button
             type="button"
             onClick={handleZoomIn}
+            disabled={zoom >= 6}
             className="p-1.5 rounded-md text-slate-300 hover:bg-[#1e2633] hover:text-white transition-colors cursor-pointer"
             aria-label="بزرگ‌نمایی"
             title="بزرگ‌نمایی"
@@ -151,11 +193,12 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
           <button
             type="button"
             onClick={fitToScreen}
+            aria-label="بازنشانی نما به حالت اولیه"
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:bg-[#1e2633] hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            title="تطبیق با کادر نمایش"
+            title="بازنشانی بزرگ‌نمایی و جابه‌جایی به حالت اولیه"
           >
             <Maximize2 className="w-3.5 h-3.5" />
-            <span>تطبیق با کادر</span>
+            <span>بازنشانی نما</span>
           </button>
         </div>
       </div>
@@ -168,6 +211,10 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
+        onKeyDown={handleCanvasKeyDown}
+        tabIndex={0}
+        role="region"
+        aria-label="پیش‌نمایش DXF؛ با کلیدهای جهت‌نما جابه‌جا کنید، با مثبت و منفی بزرگ‌نمایی کنید و با Home نما را بازنشانی کنید. با ماوس نیز می‌توانید بکشید و با چرخ ماوس بزرگ‌نمایی کنید."
         className={`relative flex-1 overflow-hidden select-none touch-none ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
