@@ -210,3 +210,8 @@ Reviewed every Dashboard button/action and confirmed its target section matches 
 
 
 - Shared RTL/theme source audit follow-up (2026-12-29): confirmed the document root declares `lang="fa"` and `dir="rtl"`; the shared shell, navigation, toast placement, and modal/drawer borders use logical start/end positioning; Latin identifiers and numeric fields explicitly opt into LTR where reviewed; and light/dark semantic surface tokens are defined centrally. This is a static source review only, not proof of visual parity or contrast. Open integration concern: `index.html` still loads Vazirmatn and IBM Plex Mono from Google Fonts, so offline desktop behavior depends on local font availability/fallback and needs resolution before acceptance. Full RTL/theme visual verification remains open.
+
+
+### Dashboard large-value layout source follow-up (2026-12-29)
+
+- Added safe wrapping to dashboard revenue/profit KPI values and constrained active-order total amounts so unusually long monetary values do not force their cards/rows wider than the available layout. This is a source-level layout safeguard only; the zero/large-number and narrow-window visual checks remain open until manually exercised in the desktop UI.
