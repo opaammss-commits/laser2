@@ -669,6 +669,8 @@ export function FinanceView({
               type="text"
               maxLength={120}
               required
+              pattern=".*\\S.*"
+              title="عنوان تراکنش نمی‌تواند فقط شامل فاصله باشد."
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder={
