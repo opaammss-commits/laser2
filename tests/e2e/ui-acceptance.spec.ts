@@ -162,9 +162,16 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await page.getByRole('button', { name: /مدیریت مشتریان/ }).click();
     const customerButton = page.getByRole('button', { name: 'مهدی رضایی', exact: true });
     await customerButton.click();
-    await expect(page.getByRole('dialog')).toBeVisible();
+    const drawer = page.getByRole('dialog');
+    await expect(drawer).toBeVisible();
+    const overlay = page.locator('div.fixed.inset-0.z-50.flex.justify-end');
+    await overlay.click({ position: { x: 400, y: 300 }, force: true });
+    await expect(drawer).toHaveCount(0);
+
+    await customerButton.click();
+    await expect(drawer).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(drawer).toHaveCount(0);
     await expect(customerButton).toBeFocused();
   });
 
@@ -318,8 +325,12 @@ test.describe('LaserCalc UI browser acceptance', () => {
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await page.keyboard.press('Tab');
-    const focusInsideDialog = await dialog.evaluate((element) => element.contains(document.activeElement));
-    expect(focusInsideDialog).toBe(true);
+    const focusState = await dialog.evaluate((element) => ({
+      inside: element.contains(document.activeElement),
+      visible: document.activeElement?.matches(':focus-visible') ?? false,
+    }));
+    expect(focusState.inside).toBe(true);
+    expect(focusState.visible).toBe(true);
     await page.keyboard.press('Escape');
     await expect(dialog).toHaveCount(0);
     await expect(trigger).toBeFocused();
