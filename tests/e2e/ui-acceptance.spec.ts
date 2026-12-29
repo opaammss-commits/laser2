@@ -213,6 +213,41 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await expect(drawer.getByText('سابقه‌ای ثبت نشده است.')).toBeVisible();
   });
 
+  test('updates order status and filters the table by the new status', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت سفارش‌ها/ }).click();
+    const status = page.getByLabel('تغییر وضعیت سفارش LC-1405-105');
+    await status.selectOption('completed');
+    await expect(status).toHaveValue('completed');
+    const filters = page.getByRole('group', { name: 'فیلتر وضعیت سفارش‌ها' });
+    await filters.getByRole('button', { name: /تکمیل شده/ }).click();
+    await expect(page.getByText('LC-1405-105')).toBeVisible();
+    await expect(page.getByText('LC-1405-101')).toHaveCount(0);
+  });
+
+  test('shows the no-orders empty state after all mock orders are deleted', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت سفارش‌ها/ }).click();
+    for (let i = 0; i < 6; i++) {
+      await page.getByRole('button', { name: /حذف سفارش/ }).first().click();
+      const confirmation = page.getByRole('dialog');
+      await confirmation.getByRole('button', { name: 'بله، حذف شود' }).click();
+    }
+    await expect(page.getByText('هنوز سفارشی ثبت نشده است')).toBeVisible();
+  });
+
+  test('filters inventory to low-stock materials', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت مواد و انبار/ }).click();
+    const filters = page.getByRole('group', { name: 'فیلتر وضعیت موجودی' });
+    await filters.getByRole('button', { name: /کم‌موجودی/ }).click();
+    await expect(page.getByText('پلکسی‌گلاس مشکی براق ۳ میل')).toBeVisible();
+    await expect(page.getByText('MDF خام ۳ میل')).toHaveCount(0);
+  });
+
   test('shows a useful empty state when a customer search has no matches', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
