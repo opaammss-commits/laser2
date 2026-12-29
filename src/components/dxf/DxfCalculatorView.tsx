@@ -390,7 +390,7 @@ export function DxfCalculatorView({
                   min={1}
                   max={500}
                   value={cutSpeedMmPerSec}
-                  onChange={(e) => setCutSpeedMmPerSec(Number(e.target.value) || 1)}
+                  onChange={(e) => setCutSpeedMmPerSec(Math.min(500, Math.max(1, Number(e.target.value) || 1)))}
                   dir="ltr"
                   className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm font-mono tabular-nums text-slate-900 dark:text-[#edf0f5] focus:outline-none focus:ring-2 focus:ring-amber-500/50"
                 />
