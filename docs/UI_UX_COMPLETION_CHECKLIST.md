@@ -183,3 +183,5 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - Responsive/RTL static audit (2026-12-29): confirmed the app shell uses min-width-safe flex content, the main tables are wrapped in horizontal scroll containers, and numeric/identifier fields explicitly set LTR direction. Narrow modal layouts exposed fixed multi-column groups in inventory forms/details and the finance transaction form; these now collapse to one column below the small-screen breakpoint. Full viewport-by-viewport visual verification remains pending.
 
 - Responsive/RTL follow-up (2026-12-29): extended narrow-screen stacking to the customer order-summary cards, inventory consumption dimensions, and inventory material-detail summary cards. Static source audit only; viewport visual verification remains pending.
+
+- Responsive/RTL audit follow-up (2026-12-29): completed narrow-screen stacking for the DXF material-consumption form, inventory material-detail cards, and machine speed summaries. Static source review only; runtime viewport verification remains pending.
