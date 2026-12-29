@@ -226,6 +226,26 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await expect(page.getByText('LC-1405-101')).toHaveCount(0);
   });
 
+  test('rejects whitespace-only material names and finance transaction titles', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت مواد و انبار/ }).click();
+    await page.getByRole('button', { name: /افزودن متریال جدید/ }).click();
+    const materialDialog = page.getByRole('dialog');
+    const materialName = materialDialog.getByLabel('نام متریال');
+    await materialName.fill('   ');
+    expect(await materialName.evaluate((element) => (element as HTMLInputElement).checkValidity())).toBe(false);
+    await page.keyboard.press('Escape');
+    await expect(materialDialog).toHaveCount(0);
+
+    await page.getByRole('button', { name: /مدیریت مالی/ }).click();
+    await page.getByRole('button', { name: /ثبت هزینه/ }).click();
+    const financeDialog = page.getByRole('dialog');
+    const transactionTitle = financeDialog.getByLabel('عنوان تراکنش');
+    await transactionTitle.fill('   ');
+    expect(await transactionTitle.evaluate((element) => (element as HTMLInputElement).checkValidity())).toBe(false);
+  });
+
   test('shows the no-orders empty state after all mock orders are deleted', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
