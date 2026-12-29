@@ -250,7 +250,7 @@ export function CustomersView({
               type="text"
               autoComplete="name"
               required
-              pattern=".*\\S.*"
+              pattern=".*\S.*"
               title="نام مشتری نمی‌تواند فقط شامل فاصله باشد."
               maxLength={120}
               value={name}
@@ -269,7 +269,7 @@ export function CustomersView({
               inputMode="tel"
               autoComplete="tel"
               required
-              pattern=".*\\S.*"
+              pattern=".*\S.*"
               title="شماره تماس نمی‌تواند فقط شامل فاصله باشد."
               maxLength={20}
               value={phone}
