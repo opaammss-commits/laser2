@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import {
   ArrowDownUp,
   ClipboardList,
@@ -56,6 +56,7 @@ export function OrdersView({
   prefillOrder,
   onClearPrefill,
 }: OrdersViewProps) {
+  const fieldId = useId();
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<OrderStatus | 'all'>('all');
   // Oldest-first by default as explicitly required
@@ -177,6 +178,9 @@ export function OrdersView({
   }, [orders, searchQuery, statusFilter, sortOrder, customers]);
 
   const remainingPreview = getOrderRemaining(totalAmount, editingOrder ? Math.max(editingOrder.paidAmount, depositAmount) : depositAmount);
+  const paymentRemaining = paymentTarget
+    ? getOrderRemaining(paymentTarget.totalAmount, paymentTarget.paidAmount)
+    : 0;
 
   return (
     <div className="space-y-5">
@@ -207,6 +211,7 @@ export function OrdersView({
             <Search className="w-4 h-4 text-slate-400 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
+              aria-label="جستجو در سفارش‌ها"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="جستجو در مشتری یا شرح سفارش..."
@@ -226,7 +231,7 @@ export function OrdersView({
       </div>
 
       {/* Status Filter Tabs */}
-      <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-[#11151c] border border-slate-200 dark:border-[#222834] overflow-x-auto">
+      <div role="group" aria-label="فیلتر وضعیت سفارش‌ها" className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-[#11151c] border border-slate-200 dark:border-[#222834] overflow-x-auto">
         {STATUS_FILTER_OPTIONS.map((opt) => {
           const active = statusFilter === opt.value;
           const count =
@@ -237,6 +242,7 @@ export function OrdersView({
             <button
               key={opt.value}
               type="button"
+              aria-pressed={active}
               onClick={() => setStatusFilter(opt.value)}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 active
@@ -396,10 +402,11 @@ export function OrdersView({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor={`${fieldId}-customer`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 مشتری
               </label>
               <select
+                id={`${fieldId}-customer`}
                 required
                 value={customerId}
                 onChange={(e) => setCustomerId(e.target.value)}
@@ -413,10 +420,11 @@ export function OrdersView({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor={`${fieldId}-date`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 تاریخ سفارش
               </label>
               <input
+                id={`${fieldId}-date`}
                 type="date"
                 required
                 value={date}
@@ -428,10 +436,11 @@ export function OrdersView({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+            <label htmlFor={`${fieldId}-description`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
               شرح سفارش
             </label>
             <textarea
+              id={`${fieldId}-description`}
               required
               rows={2}
               value={description}
@@ -443,13 +452,15 @@ export function OrdersView({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor={`${fieldId}-total`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 مبلغ کل (تومان)
               </label>
               <input
+                id={`${fieldId}-total`}
                 type="number"
                 min={0}
                 step={10000}
+                required
                 value={totalAmount}
                 onChange={(e) => setTotalAmount(Number(e.target.value) || 0)}
                 dir="ltr"
@@ -457,10 +468,11 @@ export function OrdersView({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor={`${fieldId}-deposit`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 بیعانه دریافتی (تومان)
               </label>
               <input
+                id={`${fieldId}-deposit`}
                 type="number"
                 min={0}
                 step={10000}
@@ -471,10 +483,11 @@ export function OrdersView({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor={`${fieldId}-status`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 وضعیت سفارش
               </label>
               <select
+                id={`${fieldId}-status`}
                 value={status}
                 onChange={(e) => setStatus(e.target.value as OrderStatus)}
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm text-slate-900 dark:text-[#edf0f5]"
@@ -502,10 +515,11 @@ export function OrdersView({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-[#8b96aa] mb-1">
+                <label htmlFor={`${fieldId}-material`} className="block text-[11px] text-slate-500 dark:text-[#8b96aa] mb-1">
                   هزینه مواد (تومان)
                 </label>
                 <input
+                  id={`${fieldId}-material`}
                   type="number"
                   min={0}
                   step={10000}
@@ -516,10 +530,11 @@ export function OrdersView({
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-[#8b96aa] mb-1">
+                <label htmlFor={`${fieldId}-laser`} className="block text-[11px] text-slate-500 dark:text-[#8b96aa] mb-1">
                   هزینه خدمات لیزر
                 </label>
                 <input
+                  id={`${fieldId}-laser`}
                   type="number"
                   min={0}
                   step={10000}
@@ -530,10 +545,11 @@ export function OrdersView({
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-[#8b96aa] mb-1">
+                <label htmlFor={`${fieldId}-other`} className="block text-[11px] text-slate-500 dark:text-[#8b96aa] mb-1">
                   سایر هزینه‌ها
                 </label>
                 <input
+                  id={`${fieldId}-other`}
                   type="number"
                   min={0}
                   step={10000}
@@ -606,12 +622,15 @@ export function OrdersView({
       >
         <form onSubmit={handleConfirmPayment} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+            <label htmlFor={`${fieldId}-payment-amount`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
               مبلغ دریافتی (تومان)
             </label>
             <input
+              id={`${fieldId}-payment-amount`}
               type="number"
               min={1000}
+              max={paymentRemaining}
+              required
               value={paymentAmount}
               onChange={(e) => setPaymentAmount(Number(e.target.value) || 0)}
               dir="ltr"
@@ -619,10 +638,11 @@ export function OrdersView({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+            <label htmlFor={`${fieldId}-payment-note`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
               توضیح پرداخت
             </label>
             <input
+              id={`${fieldId}-payment-note`}
               type="text"
               value={paymentNote}
               onChange={(e) => setPaymentNote(e.target.value)}
