@@ -148,6 +148,17 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await expect(page.getByText('35%', { exact: true })).toBeVisible();
   });
 
+  test('uses the clearly marked default machine in the DXF calculator', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت دستگاه‌ها/ }).click();
+    const defaultMachine = page.getByRole('heading', { name: 'لیزر CO2 مدل 1390 (اصلی)' });
+    await expect(defaultMachine).toBeVisible();
+    await expect(page.getByText('دستگاه پیش‌فرض', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'محاسبه فایل DXF' }).click();
+    await expect(page.getByLabel('دستگاه لیزر')).toHaveValue('m-1');
+  });
+
   test('handles a DXF screen with no machines or materials and keeps sample selection available', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/tests/fixtures/no-machines.html');
