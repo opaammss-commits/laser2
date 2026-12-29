@@ -62,7 +62,12 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 
 ### Finance
 - [x] Overview, transaction list, profitability, reporting, and transaction form surfaces exist.
-- [ ] Verify tab navigation, filters, empty states, date/amount formatting, and dialogs.
+- [x] Finance section navigation, report-period controls, and transaction-type filters expose named groups and selected states.
+- [x] Transaction search and expense-category filter have accessible names.
+- [x] All transaction form labels are associated with their inputs/selects; text fields have practical length limits.
+- [x] Transaction delete actions identify the transaction by title for assistive technology.
+- [x] Transaction and profitability views distinguish first-use empty states from filtered or unavailable data.
+- [ ] Verify tab navigation, filters, empty states, date/amount formatting, and dialogs through manual runtime QA.
 - [ ] Confirm all finance UI uses supplied data and callbacks only; no backend/accounting logic is added here.
 
 ### Machines
@@ -140,3 +145,6 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - Customers UI review: improved form label associations, phone keyboard/autocomplete hints, bounded text lengths, search naming, contextual names for icon-only actions, and first-use empty-state copy. No customer persistence or domain logic changed. Manual keyboard, validation, drawer, and delete-confirmation QA remains open.
 
 - Inventory UI review: added accessible names/states for filters and search, explicit label associations and native input constraints across material, stock-entry, and consumption forms, contextual names for row actions, keyboard access to material details, and a first-use empty state distinct from filter misses. No inventory accounting or persistence logic was changed. Runtime validation, low-stock, remnant/log, and responsive-table QA remain open.
+
+
+- Finance UI review: added accessible group names and selected states for section navigation, reporting period, and transaction filters; named search/category controls; associated all transaction form labels with fields; added contextual delete labels and distinct empty states for transactions and order profitability. No financial calculations, accounting rules, or persistence logic were changed. Manual runtime QA remains pending.
