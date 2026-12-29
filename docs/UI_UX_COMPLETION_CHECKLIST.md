@@ -207,3 +207,6 @@ Reviewed every Dashboard button/action and confirmed its target section matches 
 
 
 - Inventory form validation source follow-up (2026-12-29): the required material-name field now rejects whitespace-only input with native pattern validation and a clear Persian validation message. The existing submit guard remains a defensive UI check; no inventory or stock business logic was changed. Browser validation and inventory drawer/table runtime checks remain pending.
+
+
+- Shared RTL/theme source audit follow-up (2026-12-29): confirmed the document root declares `lang="fa"` and `dir="rtl"`; the shared shell, navigation, toast placement, and modal/drawer borders use logical start/end positioning; Latin identifiers and numeric fields explicitly opt into LTR where reviewed; and light/dark semantic surface tokens are defined centrally. This is a static source review only, not proof of visual parity or contrast. Open integration concern: `index.html` still loads Vazirmatn and IBM Plex Mono from Google Fonts, so offline desktop behavior depends on local font availability/fallback and needs resolution before acceptance. Full RTL/theme visual verification remains open.
