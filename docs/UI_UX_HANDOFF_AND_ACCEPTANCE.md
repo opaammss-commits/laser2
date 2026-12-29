@@ -26,7 +26,7 @@ Status: Source implementation and automated type/build checks are available; des
 
 ## Automated verification
 
-The repository CI workflow runs dependency installation, TypeScript checking (`npm run lint`), focused Node.js tests (`npm test`), and production build (`npm run build`). Focused tests cover Persian digit/number/currency/duration formatting and order outstanding-balance behavior. Latest successful run: [UI checks #120](https://github.com/opaammss-commits/laser2/actions/runs/52600286647). These checks do not replace browser/Tauri interaction testing.
+The repository CI workflow runs dependency installation, TypeScript checking (`npm run lint`), focused Node.js tests (`npm test`), production build (`npm run build`), and Playwright/Chromium browser acceptance (`npm run test:e2e`). Browser coverage includes five viewport widths, all primary navigation screens, mobile menu behavior, RTL/theme semantics, DXF zoom/pan controls and bounds, search empty states, and customer drawer Escape/focus restoration. Latest complete successful run: [UI checks #140](https://github.com/opaammss-commits/laser2/actions/runs/52602442676).
 
 ## Integration boundary and limitations
 
@@ -40,8 +40,8 @@ The repository CI workflow runs dependency installation, TypeScript checking (`n
 ## Known limitations and QA evidence
 
 - No actual Tauri host or native runtime is included in this repository; native file picker, host window sizing, offline font packaging, and desktop acceptance remain unverified.
-- No browser-level component/e2e runner is configured. Current automated tests are focused unit tests for pure UI helpers; screen interaction and visual checks remain manual host-side acceptance tasks.
-- CI evidence is available in [run #120](https://github.com/opaammss-commits/laser2/actions/runs/52600286647): dependency installation, TypeScript check, focused tests, and production build all passed.
+- Browser-level acceptance is now configured with Playwright/Chromium. It exercises the primary navigation, responsive overflow, mobile menu, theme/RTL basics, DXF controls, search empty states, and customer drawer keyboard close/focus restoration. It does not cover every form/confirmation or visual detail.
+- CI evidence is available in [run #140](https://github.com/opaammss-commits/laser2/actions/runs/52602442676): dependency installation, TypeScript check, focused tests, production build, and all 10 browser acceptance tests passed.
 
 ## Acceptance still required
 
