@@ -52,6 +52,18 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await expect(page.getByRole('heading', { name: 'مدیریت سفارش‌ها' })).toBeVisible();
   });
 
+  test('keeps Persian RTL document semantics and changes the application surface in both themes', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    const appSurface = page.locator('#root > div');
+    const darkSurface = await appSurface.evaluate((element) => getComputedStyle(element).backgroundColor);
+    await page.getByRole('button', { name: /حالت روشن/ }).click();
+    const lightSurface = await appSurface.evaluate((element) => getComputedStyle(element).backgroundColor);
+    expect(lightSurface).not.toBe(darkSurface);
+  });
+
   test('switches between dark and light themes', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
