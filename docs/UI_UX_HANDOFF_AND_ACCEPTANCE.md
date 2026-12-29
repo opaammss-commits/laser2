@@ -62,3 +62,11 @@ This handoff covers Workstream 2 — UI/UX only. It does not certify or modify t
 - Added long-content, numeric-boundary, status/filter, no-orders, low-stock, empty history/remnant/log, and keyboard focus checks.
 - Latest successful run [#154](https://github.com/opaammss-commits/laser2/actions/runs/52605129907) passed TypeScript, unit tests, production build, and all 20 Chromium tests.
 - Remaining acceptance is limited to actual Tauri host/runtime, host integration, no-machine runtime state, full manual primary-action walkthrough, outside-click behavior across every overlay, and full visual review.
+
+
+## Expanded browser acceptance evidence (2026-12-29)
+
+- The browser suite now contains 25 Chromium tests covering all primary screens, five viewport widths, RTL semantics, theme switching and a contrast check, overflow, DXF keyboard/wheel zoom and pointer pan bounds, empty-machine/material DXF states, default machine selection, sample selector changes, form constraints, empty search/list states, destructive confirmation cancellation, order status/filter behavior, long customer/material content, modal/drawer focus containment and restoration, Escape close, and backdrop dismissal.
+- Latest complete successful CI: [run #171](https://github.com/opaammss-commits/laser2/actions/runs/52607705181). Dependency installation, TypeScript, utility tests, production build, and all 25 browser tests passed.
+- The mobile quick-DXF action now also closes the mobile navigation. DXF canvas pointer tracking ignores non-primary pointers, explicitly releases capture, and resets safely after lost capture or cancellation.
+- Browser tests do not replace the final actual Tauri host launch, native file picker/engine adapter validation, or subjective visual inspection at practical desktop sizes. Those are the only remaining acceptance activities.
