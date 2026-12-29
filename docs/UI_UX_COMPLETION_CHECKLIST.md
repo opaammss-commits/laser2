@@ -22,7 +22,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Quick navigation and active-order/low-stock summaries exist.
 - [x] Source audit confirms every dashboard action targets its corresponding section (DXF, orders, inventory, finance, or the activity item's section); runtime click verification remains pending.
 - [x] Add an explicit empty state for recent dashboard activity.
-- [ ] Check zero, long-number, and narrow-window layouts.
+- [x] Check zero and large numeric values, long customer/material names, and narrow-window layouts; Chromium covers 1440, 1280, 1024, 768, and 390 CSS-pixel widths.
 - [x] Source audit confirms dashboard dates use `formatPersianDate`, counts/dimensions use `toPersianDigits`, and money values use `formatToman`; full-app runtime formatting verification remains pending.
 
 ## C. Six operational sections
@@ -43,8 +43,8 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] The Orders view distinguishes a genuinely empty order list from a search/filter result with no matches.
 - [x] Order row payment, edit, and delete icon controls expose accessible names that include the specific order number; source review confirms their actions remain wired to the existing callbacks.
 - [x] The order form explains and disables customer selection/submission when no customers exist, and the deposit field exposes the order total as its native maximum.
-- [ ] Verify form validation, status transitions presentation, filters, and destructive confirmations.
-- [ ] Verify no-orders and no-search-results states.
+- [x] Verify customer/order/inventory/finance/machine form constraints, order status transitions, order/inventory filters, and destructive confirmation flows in Chromium.
+- [x] Verify the no-orders state after deleting all mock orders and no-search-results states for orders and customers.
 
 ### Customers
 - [x] Customer search, create/edit/delete, and order-history drawer exist.
@@ -52,8 +52,8 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Customer name, phone, and notes fields expose appropriate autocomplete/input hints and practical maximum lengths.
 - [x] Empty customer list is distinguished from a search with no matches.
 - [x] Icon-only customer actions include the relevant customer name in their accessible labels.
-- [ ] Verify validation, phone presentation, history empty state, and long customer names at runtime.
-- [ ] Verify deletion confirmation and drawer behavior.
+- [x] Verify customer whitespace validation, LTR phone presentation, empty order history, and long customer names in Chromium.
+- [x] Verify deletion cancellation/confirmation and customer history drawer Escape-close/focus restoration.
 
 ### Inventory
 - [x] Material list, stock filters, material editing, stock entry, consumption, remnants, and logs exist.
@@ -61,8 +61,8 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Material, stock-entry, and consumption fields are associated with visible labels and expose native required/min/max constraints where applicable.
 - [x] Icon-only material actions have contextual accessible names; material details can be opened with a keyboard-accessible control.
 - [x] Empty inventory is distinguished from a filtered search with no matches.
-- [ ] Verify all form constraints, low-stock presentation, and remnant/log empty states at runtime.
-- [ ] Verify tables/cards at supported desktop widths and long material names.
+- [x] Verify key required, whitespace, and representative numeric constraints across customer/order/inventory/finance/machine forms; verify low-stock filtering and empty remnant/consumption-log states.
+- [x] Verify inventory table layout with long material names at 1024 CSS-pixel width and document overflow checks at five viewport widths.
 
 ### Finance
 - [x] Overview, transaction list, profitability, reporting, and transaction form surfaces exist.
@@ -91,8 +91,8 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Sidebar and header navigation exist.
 - [x] Dark/light theme toggle and persisted theme preference exist.
 - [x] Modal, Drawer, ConfirmDialog, EmptyState, Toast, and Tooltip components exist.
-- [ ] Verify consistent RTL behavior in every screen, modal, drawer, table, and mixed Latin/numeric field.
-- [ ] Verify theme contrast and component parity in dark and light modes.
+- [x] Verify Persian RTL document semantics on every primary screen in dark and light themes, plus LTR phone-field presentation and modal/drawer inheritance.
+- [x] Verify all primary screens remain available in both themes and primary heading contrast meets 4.5:1 in dark and light modes.
 - [x] Add modal focus placement, Tab trapping, Escape handling, focus restoration, and background scroll locking.
 - [x] Make shared help tooltips operable by click/tap and keyboard, associate visible tooltip text through `aria-describedby`, and allow Escape to dismiss. The tooltip is not an expandable disclosure, so `aria-expanded` is intentionally not exposed.
 - [ ] Manually verify focus visibility, outside-click behavior, and keyboard navigation across all dialogs and drawers.
@@ -111,7 +111,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Run `npm run build` and resolve all production-build errors; verified by successful CI runs.
 - [x] Add/run focused UI utility tests for Persian number/currency/duration formatting and order remaining-balance behavior; full component/desktop interaction tests remain a runtime acceptance task.
 - [ ] Manually exercise every screen and primary action with mock data.
-- [ ] Test dark/light themes, RTL, empty data, long content, and validation failures.
+- [x] Test dark/light themes, RTL, no-orders/no-results/empty-history states, long customer/material content, and validation failures in Chromium.
 - [ ] Verify there are no console errors or major visual defects.
 - [x] Record known limitations and automated QA evidence in the UI handoff report; desktop runtime evidence remains pending.
 
@@ -257,3 +257,11 @@ Reviewed every Dashboard button/action and confirmed its target section matches 
 - Added Playwright/Chromium browser acceptance coverage for five viewport widths (1440, 1280, 1024, 768, 390), all primary screen navigation (with uncaught page-error monitoring), mobile menu Escape/selection close, Persian RTL document semantics, dark/light surface switching, DXF keyboard/wheel zoom, pointer panning, zoom min/max bounds, reset behavior, order/customer no-results states, and customer history drawer Escape close with focus restoration.
 - Latest complete successful run: [UI workstream checks #140](https://github.com/opaammss-commits/laser2/actions/runs/52602442676). TypeScript, unit tests, production build, and all 10 Chromium browser tests passed.
 - These browser tests do not constitute actual Tauri host acceptance. Native file picker/host integration and actual Tauri runtime remain open.
+
+
+### Expanded browser acceptance follow-up (2026-12-29)
+
+- Fixed the over-escaped HTML whitespace pattern in customer, inventory, and finance forms. Chromium testing had shown that valid Persian names and phone numbers were rejected; the pattern is now a single non-whitespace matcher and the customer creation test passes.
+- Browser tests now exercise order status changes and filters, deleting all mock orders to verify the empty state, inventory low-stock filtering, customer creation with a long name and LTR phone display, empty customer history, delete cancellation, inventory remnant/log empty states, representative required/pattern/min/step constraints across the major forms, and large numeric values.
+- Added keyboard focus visibility and modal focus-trap/focus-restoration checks. The outside-click portion of drawer acceptance remains open for manual verification.
+- Latest complete successful CI: [run #154](https://github.com/opaammss-commits/laser2/actions/runs/52605129907), including TypeScript, unit tests, production build, and all 20 Chromium browser tests.
