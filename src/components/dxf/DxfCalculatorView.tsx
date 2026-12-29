@@ -507,7 +507,7 @@ export function DxfCalculatorView({
       >
         <form onSubmit={handleConfirmConsumption} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+            <label htmlFor="dxf-consume-material" className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
               متریال
             </label>
             <select
