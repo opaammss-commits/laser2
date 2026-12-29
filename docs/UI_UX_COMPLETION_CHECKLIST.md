@@ -223,3 +223,5 @@ Reviewed every Dashboard button/action and confirmed its target section matches 
 - Customers long-name layout follow-up (2026-12-29): constrained the customer-name button in the customer table to a readable maximum width with word wrapping, preventing unusually long names from stretching the row/table content. This source-level safeguard does not replace checking the table and history drawer with long sample names in the running desktop UI.
 
 - Orders description validation follow-up (2026-12-29): the required order-description textarea now rejects whitespace-only content with a native custom validity message and clears that message as the user edits. The existing trimmed description and order callback payload are preserved; no order business rules were changed. Browser interaction verification remains open.
+
+- Machine/dashboard truncated-text accessibility follow-up (2026-12-29): machine-card titles and active-order descriptions now expose their complete text through the native title tooltip while preserving the existing compact single-line layout. This is a source-level affordance; keyboard/screen-reader and desktop visual verification remain pending.
