@@ -49,6 +49,8 @@ export function Sidebar({
   lowStockCount,
 }: SidebarProps) {
   const mobileMenuRef = useRef<HTMLElement>(null);
+  const onCloseMobileRef = useRef(onCloseMobile);
+  onCloseMobileRef.current = onCloseMobile;
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -67,7 +69,7 @@ export function Sidebar({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onCloseMobile();
+        onCloseMobileRef.current();
         return;
       }
       if (event.key !== 'Tab' || !mobileMenuRef.current) return;
@@ -102,7 +104,7 @@ export function Sidebar({
       document.body.style.overflow = previousOverflow;
       previousFocus?.focus();
     };
-  }, [mobileOpen, onCloseMobile]);
+  }, [mobileOpen]);
 
   const handleSelect = (section: NavSection) => {
     onSelect(section);
