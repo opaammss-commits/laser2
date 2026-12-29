@@ -116,3 +116,5 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - Added a global keyboard focus indicator so buttons, links, inputs, and selects without custom focus styling remain visibly focused. Visual contrast still needs manual verification in both themes.
 
 - Connected help tooltip text to its trigger using `aria-describedby`, so assistive technology can associate the explanation with the help control.
+
+- Dashboard finance KPI captions now say `مجموع درآمد ثبت‌شده` and `سود خالص ثبت‌شده` rather than implying a monthly filter that the current supplied totals do not apply. No financial calculation logic was changed.
