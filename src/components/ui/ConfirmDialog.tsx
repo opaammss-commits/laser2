@@ -26,7 +26,7 @@ export function ConfirmDialog({
         <div className="p-2 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 shrink-0">
           <AlertTriangle className="w-5 h-5" />
         </div>
-        <p className="text-sm leading-6 text-slate-600 dark:text-[#b4bece] pt-0.5">
+        <p className="min-w-0 break-words text-sm leading-6 text-slate-600 dark:text-[#b4bece] pt-0.5">
           {message}
         </p>
       </div>
