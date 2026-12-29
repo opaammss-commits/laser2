@@ -163,7 +163,7 @@ export function CustomersView({
                         <button
                           type="button"
                           onClick={() => setSelectedCustomer(customer)}
-                          className="text-start font-medium text-slate-900 dark:text-[#edf0f5] hover:text-amber-700 dark:hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+                          className="inline-block max-w-[220px] whitespace-normal break-words text-start font-medium text-slate-900 dark:text-[#edf0f5] hover:text-amber-700 dark:hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
                         >
                           {customer.name}
                         </button>
