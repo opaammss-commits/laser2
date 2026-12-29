@@ -60,6 +60,6 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await page.getByRole('button', { name: /مدیریت مشتریان/ }).click();
     const search = page.getByRole('textbox', { name: /جستجو/ });
     await search.fill('مشتری‌ای که وجود ندارد');
-    await expect(page.getByText('مشتری‌ای مطابق جستجو پیدا نشد')).toBeVisible();
+    await expect(page.getByText('مشتری پیدا نشد')).toBeVisible();
   });
 });
