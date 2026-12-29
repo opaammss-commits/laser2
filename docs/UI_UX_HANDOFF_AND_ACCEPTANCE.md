@@ -26,7 +26,7 @@ Status: Source implementation and automated type/build checks are available; des
 
 ## Automated verification
 
-The repository CI workflow runs dependency installation, TypeScript checking (`npm run lint`), and production build (`npm run build`). Successful CI runs are linked from the project progress report. These checks do not replace browser/Tauri interaction testing.
+The repository CI workflow runs dependency installation, TypeScript checking (`npm run lint`), focused Node.js tests (`npm test`), and production build (`npm run build`). Focused tests cover Persian digit/number/currency/duration formatting and order outstanding-balance behavior. Latest successful run: [UI checks #120](https://github.com/opaammss-commits/laser2/actions/runs/52600286647). These checks do not replace browser/Tauri interaction testing.
 
 ## Integration boundary and limitations
 
@@ -36,6 +36,12 @@ The repository CI workflow runs dependency installation, TypeScript checking (`n
 - Theme persistence currently uses browser local storage; a host adapter may replace it.
 - Fonts are referenced remotely in `index.html`; offline font packaging must be handled and verified in the final desktop host.
 - No manual Tauri runtime, narrow-window visual, or end-to-end screen acceptance is claimed here.
+
+## Known limitations and QA evidence
+
+- No actual Tauri host or native runtime is included in this repository; native file picker, host window sizing, offline font packaging, and desktop acceptance remain unverified.
+- No browser-level component/e2e runner is configured. Current automated tests are focused unit tests for pure UI helpers; screen interaction and visual checks remain manual host-side acceptance tasks.
+- CI evidence is available in [run #120](https://github.com/opaammss-commits/laser2/actions/runs/52600286647): dependency installation, TypeScript check, focused tests, and production build all passed.
 
 ## Acceptance still required
 
