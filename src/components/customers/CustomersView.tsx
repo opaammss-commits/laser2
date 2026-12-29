@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { History, Pencil, Plus, Search, Trash2, Users } from 'lucide-react';
 import type { Customer, Order } from '../../types/lasercalc';
 import {
@@ -26,6 +26,7 @@ export function CustomersView({
   onSaveCustomer,
   onDeleteCustomer,
 }: CustomersViewProps) {
+  const fieldId = useId();
   const [searchQuery, setSearchQuery] = useState('');
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Customer | null>(null);
@@ -120,6 +121,7 @@ export function CustomersView({
           <Search className="w-4 h-4 text-slate-400 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
+            aria-label="جستجو در مشتریان بر اساس نام یا شماره تماس"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="جستجو بر اساس نام یا شماره تماس..."
@@ -132,8 +134,8 @@ export function CustomersView({
         {customerSummaries.length === 0 ? (
           <EmptyState
             icon={<Users className="w-5 h-5" />}
-            title="مشتری پیدا نشد"
-            description="عبارت جستجو را تغییر دهید یا مشتری جدیدی به فهرست اضافه کنید."
+            title={customers.length === 0 ? 'هنوز مشتری‌ای ثبت نشده است' : 'مشتری پیدا نشد'}
+            description={customers.length === 0 ? 'برای شروع، اولین مشتری را به فهرست اضافه کنید.' : 'عبارت جستجو را تغییر دهید یا مشتری جدیدی به فهرست اضافه کنید.'}
             actionLabel="افزودن مشتری"
             onAction={openNew}
           />
@@ -240,12 +242,15 @@ export function CustomersView({
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+            <label htmlFor={`${fieldId}-name`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
               نام و نام خانوادگی / مجموعه
             </label>
             <input
+              id={`${fieldId}-name`}
               type="text"
+              autoComplete="name"
               required
+              maxLength={120}
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="مثلاً: مهدی رضایی"
@@ -253,12 +258,16 @@ export function CustomersView({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+            <label htmlFor={`${fieldId}-phone`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
               شماره تماس
             </label>
             <input
+              id={`${fieldId}-phone`}
               type="tel"
+              inputMode="tel"
+              autoComplete="tel"
               required
+              maxLength={20}
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="09120000000"
@@ -267,11 +276,13 @@ export function CustomersView({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+            <label htmlFor={`${fieldId}-notes`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
               یادداشت (اختیاری)
             </label>
             <textarea
+              id={`${fieldId}-notes`}
               rows={2}
+              maxLength={1000}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="مثلاً: سفارش تیراژ ماهانه"
