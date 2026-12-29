@@ -100,7 +100,8 @@ export function Drawer({ open, onClose, title, subtitle, children }: DrawerProps
       />
       <div
         ref={drawerRef}
-        className="relative z-10 w-full max-w-xl h-full flex flex-col border-s border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] text-slate-900 dark:text-[#edf0f5] shadow-2xl shadow-black/35"
+        className="relative z-10 w-full h-full flex flex-col border-s border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] text-slate-900 dark:text-[#edf0f5] shadow-2xl shadow-black/35"
+        style={{ maxWidth: '36rem' }}
         onClick={(event) => event.stopPropagation()}
         role="dialog"
         aria-modal="true"
