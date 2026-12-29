@@ -77,6 +77,10 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Machine edit/delete actions expose contextual accessible names including the machine name.
 - [x] Machine form field grids adapt to narrow modal widths.
 - [x] Static review confirms the existing no-machine state and default-machine indicator remain present.
+- [x] The Machines screen explains which profile is used for DXF calculations and labels the active default profile clearly.
+- [x] The final remaining machine cannot be deleted, and the disabled action explains why.
+- [x] Whitespace-only machine names receive an explicit native validation message; numeric fields expose appropriate minimums and step behavior.
+- [x] The add/edit dialog includes concise field guidance without changing machine data contracts.
 - [ ] Manually verify validation, no-machine flow, default-state clarity, and DXF selector integration at runtime.
 
 ## D. Navigation, shared UI, and themes
