@@ -93,7 +93,10 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Add modal focus placement, Tab trapping, Escape handling, focus restoration, and background scroll locking.
 - [x] Make shared help tooltips operable by click/tap and keyboard, expose expanded state, and allow Escape to dismiss.
 - [ ] Manually verify focus visibility, outside-click behavior, and keyboard navigation across all dialogs and drawers.
-- [ ] Standardize loading, empty, error, disabled, and success states.
+- [x] Use the shared EmptyState primitive for first-use and no-results states across operational views; dashboard activity has its own explicit empty state.
+- [x] Standardize transient success, informational, and error notifications in the shared Toast; errors use an assertive alert announcement and distinct visual treatment.
+- [x] Preserve disabled-state explanations and native disabled semantics on controls where actions are unavailable.
+- [ ] Add loading indicators only when real asynchronous data/file operations are integrated; current view data and callbacks are synchronous mock/local state, so a spinner would be misleading.
 - [ ] Review responsive desktop layouts and prevent horizontal overflow at practical window sizes.
 - [x] Respect the operating system reduced-motion preference by disabling smooth scrolling and minimizing UI animation/transition duration.
 - [x] Add Escape handling, focus trapping/restoration, and background scroll locking to the mobile navigation drawer.
@@ -172,3 +175,6 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 
 
 - Shared accessibility follow-up: improved focus containment so Tab/Shift+Tab returns focus to an open modal, drawer, or mobile navigation when focus has moved outside it. Added global reduced-motion support for users who request less motion in their operating-system settings. Runtime and visual verification remain pending.
+
+
+- Loading/error-state audit (2026-12-29): reviewed Dashboard, DXF, Orders, Customers, Inventory, Finance, Machines, and App-level notifications. The current UI has no asynchronous data-loading contract, so no artificial loading state was added. Shared Toast now supports success/info/error, with assertive announcement for errors. Runtime verification remains pending.
