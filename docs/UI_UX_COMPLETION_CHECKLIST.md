@@ -105,3 +105,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - Added a branch-only GitHub Actions workflow at `.github/workflows/ui-checks.yml` to run the TypeScript check and production build on pushes to this work branch and pull requests targeting `main`.
 - The workflow file is present on the work branch, but GitHub currently reports no workflow runs for its commit. Therefore, CI is not yet evidence of a passing build.
 - Improved the shared modal primitive with initial focus, keyboard focus trapping, Escape-to-close, focus restoration, and background scroll locking. Runtime verification is still pending.
+
+- Follow-up CI verification passed on commits `c332bb06` and `296b4236`: dependency installation, TypeScript check, and production build all succeeded.
+- The initial CI failure exposed a real peer-dependency mismatch: Vite 8 required a newer esbuild range than the project declared. Updated the esbuild development dependency to `^0.28.0`; subsequent CI runs passed.
+- A later small accessibility change to toast announcements is awaiting its own CI run.
