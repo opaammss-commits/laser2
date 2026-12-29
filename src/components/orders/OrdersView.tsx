@@ -409,9 +409,15 @@ export function OrdersView({
               <label htmlFor={`${fieldId}-customer`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 مشتری
               </label>
+              {customers.length === 0 && (
+                <p className="mb-2 text-xs text-amber-700 dark:text-amber-300" role="status">
+                  هنوز مشتری‌ای ثبت نشده است؛ ابتدا از بخش مشتریان یک مشتری اضافه کنید.
+                </p>
+              )}
               <select
                 id={`${fieldId}-customer`}
                 required
+                disabled={customers.length === 0}
                 value={customerId}
                 onChange={(e) => setCustomerId(e.target.value)}
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm text-slate-900 dark:text-[#edf0f5]"
@@ -479,6 +485,7 @@ export function OrdersView({
                 id={`${fieldId}-deposit`}
                 type="number"
                 min={0}
+                max={totalAmount}
                 step={10000}
                 value={depositAmount}
                 onChange={(e) => setDepositAmount(Number(e.target.value) || 0)}
@@ -576,7 +583,8 @@ export function OrdersView({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-lg text-sm font-medium bg-amber-600 hover:bg-amber-700 text-white cursor-pointer"
+              disabled={customers.length === 0}
+              className="px-5 py-2 rounded-lg text-sm font-medium bg-amber-600 hover:bg-amber-700 disabled:opacity-50 disabled:cursor-not-allowed text-white cursor-pointer"
             >
               {editingOrder ? 'ذخیره تغییرات' : 'ثبت سفارش'}
             </button>
