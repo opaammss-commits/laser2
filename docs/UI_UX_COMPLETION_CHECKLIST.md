@@ -91,6 +91,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [ ] Verify consistent RTL behavior in every screen, modal, drawer, table, and mixed Latin/numeric field.
 - [ ] Verify theme contrast and component parity in dark and light modes.
 - [x] Add modal focus placement, Tab trapping, Escape handling, focus restoration, and background scroll locking.
+- [x] Make shared help tooltips operable by click/tap and keyboard, expose expanded state, and allow Escape to dismiss.
 - [ ] Manually verify focus visibility, outside-click behavior, and keyboard navigation across all dialogs and drawers.
 - [ ] Standardize loading, empty, error, disabled, and success states.
 - [ ] Review responsive desktop layouts and prevent horizontal overflow at practical window sizes.
