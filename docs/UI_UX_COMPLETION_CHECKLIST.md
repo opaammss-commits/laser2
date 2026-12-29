@@ -185,3 +185,5 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - Responsive/RTL follow-up (2026-12-29): extended narrow-screen stacking to the customer order-summary cards, inventory consumption dimensions, and inventory material-detail summary cards. Static source audit only; viewport visual verification remains pending.
 
 - Responsive/RTL audit follow-up (2026-12-29): completed narrow-screen stacking for the DXF material-consumption form, inventory material-detail cards, and machine speed summaries. Static source review only; runtime viewport verification remains pending.
+
+- Theme consistency static audit (2026-12-29): reviewed the shared shell, dialogs, drawer, toast, and all seven screens for light/dark class parity. Search-field icons in Orders, Customers, Inventory, and Finance now use a muted dark-theme color token rather than inheriting the light-theme slate shade. Dark/light visual contrast and component parity still require manual runtime verification.
