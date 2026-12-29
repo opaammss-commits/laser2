@@ -89,3 +89,11 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - No database, persistence layer, API, authentication, inventory accounting, or financial business logic.
 - No changes or merges into `laser1` without explicit authorization.
 - No merge of this branch into `laser2/main` until the user approves final integration.
+
+## Initial audit findings (2026-12-29)
+
+- The DXF upload control currently accepts a file name but deliberately displays the first bundled sample geometry and sample-derived figures. A visible warning has now been added in the UI so the selected file is not misrepresented as parsed geometry.
+- The DXF file input is reset after selection so the same file can be selected again and trigger the UI handler.
+- The DXF canvas already supports wheel zoom, button zoom, pointer-drag pan, layer visibility, and a view reset. The reset/fit behavior still requires manual verification and refinement if it does not fit the full drawing in the available viewport.
+- The current package scripts expose `lint` (TypeScript no-emit) and `build`; there is no test script in `package.json`. These commands have not yet been executed in this review environment.
+- Existing view files are substantial and already contain most primary CRUD-style UI flows. Their validation, accessibility, empty/error/loading states, and cross-theme consistency remain unverified.
