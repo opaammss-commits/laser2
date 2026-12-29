@@ -246,9 +246,14 @@ export function DashboardView({
                 فعالیت‌های اخیر کارگاه
               </h3>
             </div>
-            <div className="divide-y divide-slate-100 dark:divide-[#202632]">
-              {activities.slice(0, 4).map((act) => (
-                <button
+            {activities.length === 0 ? (
+              <div className="px-5 py-8 text-center text-xs text-slate-500 dark:text-[#8b96aa]">
+                هنوز فعالیتی ثبت نشده است.
+              </div>
+            ) : (
+              <div className="divide-y divide-slate-100 dark:divide-[#202632]">
+                {activities.slice(0, 4).map((act) => (
+                  <button
                   key={act.id}
                   type="button"
                   onClick={() => onNavigate(act.section)}
@@ -265,9 +270,10 @@ export function DashboardView({
                   <p className="mt-0.5 text-xs text-slate-500 dark:text-[#8b96aa] truncate">
                     {act.detail}
                   </p>
-                </button>
-              ))}
-            </div>
+                  </button>
+                ))}
+              </div>
+            )}
           </section>
         </div>
       </div>
