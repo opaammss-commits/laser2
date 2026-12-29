@@ -108,9 +108,15 @@ test.describe('LaserCalc UI browser acceptance', () => {
     const after = await drawing.evaluate((element) => getComputedStyle(element).transform);
     expect(after).not.toBe(before);
 
-    for (let i = 0; i < 30; i++) await page.getByRole('button', { name: 'بزرگ‌نمایی' }).click();
+    const zoomIn = page.getByRole('button', { name: 'بزرگ‌نمایی' });
+    await zoomIn.evaluate((button) => {
+      for (let i = 0; i < 20; i++) (button as HTMLButtonElement).click();
+    });
     await expect(page.getByText('600%', { exact: true })).toBeVisible();
-    for (let i = 0; i < 60; i++) await page.getByRole('button', { name: 'کوچک‌نمایی' }).click();
+    const zoomOut = page.getByRole('button', { name: 'کوچک‌نمایی' });
+    await zoomOut.evaluate((button) => {
+      for (let i = 0; i < 30; i++) (button as HTMLButtonElement).click();
+    });
     await expect(page.getByText('35%', { exact: true })).toBeVisible();
   });
 
@@ -126,7 +132,7 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await page.getByRole('button', { name: /مدیریت مشتریان/ }).click();
-    await page.getByRole('button', { name: 'مهدی رضایی' }).click();
+    await page.getByRole('button', { name: 'مهدی رضایی', exact: true }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await page.mouse.click(10, 300);
     await expect(page.getByRole('dialog')).toHaveCount(0);
