@@ -160,3 +160,6 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 
 
 - Machines UI review: added stable IDs and explicit label associations for all seven profile fields, contextual accessible names for edit/delete actions, and responsive single-column form layouts at narrow widths. Existing no-machine and default-machine states are preserved. No machine-selection or calculation logic was changed. Manual runtime QA remains pending.
+
+- Machines final source review: confirmed add/edit submission preserves the existing `Machine` callback contract, default selection remains callback-driven, deletion remains behind the shared confirmation dialog, and the final-profile delete control is disabled in the UI. The whitespace-only name guard uses the existing form's native validity feedback. No DXF selector, machine-selection, or calculation implementation was changed.
+- Machines CI verification passed on commit `64973d22ace7370916ba6a93e8fdf12c3b37fe8a`: dependency installation, TypeScript check, and production build. Runtime-only checks (real form interactions, modal keyboard behavior, and confirmation flow) remain open because CI is not a substitute for running the desktop UI.
