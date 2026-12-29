@@ -117,7 +117,7 @@ export function DashboardView({
           className="text-start p-5 rounded-xl border border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] hover:border-slate-300 dark:hover:border-[#343e50] transition-colors cursor-pointer"
         >
           <div className="text-xs text-slate-500 dark:text-[#8b96aa]">مجموع درآمد ثبت‌شده</div>
-          <div className="mt-2 text-lg font-bold tabular-nums text-slate-900 dark:text-[#edf0f5]">
+          <div className="mt-2 max-w-full break-words text-lg font-bold tabular-nums text-slate-900 dark:text-[#edf0f5]">
             {formatToman(monthlyRevenue)}
           </div>
           <div className="mt-1 text-xs text-slate-400 dark:text-[#6e7a90]">مجموع دریافتی ثبت‌شده</div>
@@ -132,7 +132,7 @@ export function DashboardView({
             <span>سود خالص ثبت‌شده</span>
             <TrendingUp className="w-3.5 h-3.5 text-emerald-500" />
           </div>
-          <div className="mt-2 text-lg font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
+          <div className="mt-2 max-w-full break-words text-lg font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
             {formatToman(monthlyProfit)}
           </div>
           <div className="mt-1 text-xs text-slate-400 dark:text-[#6e7a90]">پس از کسر هزینه‌ها</div>
@@ -184,7 +184,7 @@ export function DashboardView({
                         <span className={`font-medium ${status.colorClass}`}>{status.label}</span>
                       </div>
                     </div>
-                    <div className="text-sm font-semibold tabular-nums text-slate-900 dark:text-[#edf0f5] shrink-0">
+                    <div className="text-sm font-semibold tabular-nums text-slate-900 dark:text-[#edf0f5] shrink-0 max-w-full sm:max-w-[45%] text-end whitespace-normal break-words">
                       {formatToman(order.totalAmount)}
                     </div>
                   </div>
