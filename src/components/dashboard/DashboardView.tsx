@@ -78,7 +78,7 @@ export function DashboardView({
         <button
           type="button"
           onClick={() => onNavigate('orders')}
-          className="text-start p-5 rounded-xl border border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] hover:border-slate-300 dark:hover:border-[#343e50] transition-colors cursor-pointer"
+          className="min-w-0 text-start p-5 rounded-xl border border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] hover:border-slate-300 dark:hover:border-[#343e50] transition-colors cursor-pointer"
         >
           <div className="text-xs text-slate-500 dark:text-[#8b96aa]">سفارش‌های جدید</div>
           <div className="mt-2 text-2xl font-bold tabular-nums text-sky-600 dark:text-sky-400">
@@ -90,7 +90,7 @@ export function DashboardView({
         <button
           type="button"
           onClick={() => onNavigate('orders')}
-          className="text-start p-5 rounded-xl border border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] hover:border-slate-300 dark:hover:border-[#343e50] transition-colors cursor-pointer"
+          className="min-w-0 text-start p-5 rounded-xl border border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] hover:border-slate-300 dark:hover:border-[#343e50] transition-colors cursor-pointer"
         >
           <div className="text-xs text-slate-500 dark:text-[#8b96aa]">در حال انجام</div>
           <div className="mt-2 text-2xl font-bold tabular-nums text-amber-600 dark:text-amber-400">
@@ -102,7 +102,7 @@ export function DashboardView({
         <button
           type="button"
           onClick={() => onNavigate('inventory')}
-          className="text-start p-5 rounded-xl border border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] hover:border-slate-300 dark:hover:border-[#343e50] transition-colors cursor-pointer"
+          className="min-w-0 text-start p-5 rounded-xl border border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] hover:border-slate-300 dark:hover:border-[#343e50] transition-colors cursor-pointer"
         >
           <div className="text-xs text-slate-500 dark:text-[#8b96aa]">مواد کم‌موجودی</div>
           <div className="mt-2 text-2xl font-bold tabular-nums text-rose-600 dark:text-rose-400">
@@ -114,7 +114,7 @@ export function DashboardView({
         <button
           type="button"
           onClick={() => onNavigate('finance')}
-          className="text-start p-5 rounded-xl border border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] hover:border-slate-300 dark:hover:border-[#343e50] transition-colors cursor-pointer"
+          className="min-w-0 text-start p-5 rounded-xl border border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] hover:border-slate-300 dark:hover:border-[#343e50] transition-colors cursor-pointer"
         >
           <div className="text-xs text-slate-500 dark:text-[#8b96aa]">مجموع درآمد ثبت‌شده</div>
           <div className="mt-2 max-w-full break-words text-lg font-bold tabular-nums text-slate-900 dark:text-[#edf0f5]">
@@ -126,7 +126,7 @@ export function DashboardView({
         <button
           type="button"
           onClick={() => onNavigate('finance')}
-          className="text-start p-5 rounded-xl border border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] hover:border-slate-300 dark:hover:border-[#343e50] transition-colors cursor-pointer"
+          className="min-w-0 text-start p-5 rounded-xl border border-slate-200 dark:border-[#252c38] bg-white dark:bg-[#141820] hover:border-slate-300 dark:hover:border-[#343e50] transition-colors cursor-pointer"
         >
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-[#8b96aa]">
             <span>سود خالص ثبت‌شده</span>
