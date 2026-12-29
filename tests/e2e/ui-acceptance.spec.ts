@@ -201,7 +201,10 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await expect(drawer).toBeVisible();
     const panel = await drawer.boundingBox();
     if (!panel) throw new Error('Customer history drawer has no visible bounds');
-    await page.mouse.click(40, 300);
+    const viewport = page.viewportSize();
+    if (!viewport) throw new Error('Browser viewport size is unavailable');
+    const outsideX = panel.x > viewport.width / 2 ? 40 : viewport.width - 40;
+    await page.mouse.click(outsideX, 300);
     await expect(drawer).toHaveCount(0);
   });
 
