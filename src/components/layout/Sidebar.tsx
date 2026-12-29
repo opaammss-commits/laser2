@@ -103,10 +103,21 @@ export function Sidebar({
       }
     };
 
+    const handleFocusIn = (event: FocusEvent) => {
+      if (!(event.target instanceof Node) || !mobileMenuRef.current?.contains(event.target)) {
+        const first = mobileMenuRef.current?.querySelector<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        (first ?? mobileMenuRef.current)?.focus();
+      }
+    };
+
     window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('focusin', handleFocusIn);
     return () => {
       window.cancelAnimationFrame(focusFrame);
       window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('focusin', handleFocusIn);
       document.body.style.overflow = previousOverflow;
       previousFocus?.focus();
     };
