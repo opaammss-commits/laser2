@@ -22,7 +22,12 @@ export function Tooltip({ text, children }: TooltipProps) {
         type="button"
         className="inline-flex items-center text-slate-400 hover:text-amber-600 dark:text-[#768298] dark:hover:text-amber-400 transition-colors cursor-help focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
         aria-label={text}
+        aria-expanded={visible}
         aria-describedby={visible ? tooltipId : undefined}
+        onClick={() => setVisible((current) => !current)}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') setVisible(false);
+        }}
       >
         {children ?? <HelpCircle className="w-3.5 h-3.5" />}
       </button>
