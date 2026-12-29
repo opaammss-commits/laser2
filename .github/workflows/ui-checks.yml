@@ -30,6 +30,6 @@ jobs:
       - name: Production build
         run: npm run build
       - name: Install Chromium for browser acceptance
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
       - name: Browser acceptance tests
         run: npm run test:e2e
