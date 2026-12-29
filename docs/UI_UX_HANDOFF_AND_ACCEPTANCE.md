@@ -26,7 +26,7 @@ Status: Source implementation and automated type/build checks are available; des
 
 ## Automated verification
 
-The repository CI workflow runs dependency installation, TypeScript checking (`npm run lint`), focused Node.js tests (`npm test`), production build (`npm run build`), and Playwright/Chromium browser acceptance (`npm run test:e2e`). Browser coverage includes five viewport widths, all primary navigation screens, mobile menu behavior, RTL/theme semantics, DXF zoom/pan controls and bounds, search empty states, and customer drawer Escape/focus restoration. Latest complete successful run: [UI checks #140](https://github.com/opaammss-commits/laser2/actions/runs/52602442676).
+The repository CI workflow runs dependency installation, TypeScript checking (`npm run lint`), focused Node.js tests (`npm test`), production build (`npm run build`), and Playwright/Chromium browser acceptance (`npm run test:e2e`). Browser coverage includes five viewport widths, all primary screens in both themes, RTL semantics, heading contrast, mobile menu and modal keyboard behavior, DXF zoom/pan controls and bounds, order status/filter/no-orders flows, customer create/delete/empty-history flows, LTR phone display, inventory low-stock/remnant/log states, and representative validation constraints across the major forms. Latest complete successful run: [UI checks #154](https://github.com/opaammss-commits/laser2/actions/runs/52605129907) with all 20 Chromium tests passing.
 
 ## Integration boundary and limitations
 
@@ -40,7 +40,7 @@ The repository CI workflow runs dependency installation, TypeScript checking (`n
 ## Known limitations and QA evidence
 
 - No actual Tauri host or native runtime is included in this repository; native file picker, host window sizing, offline font packaging, and desktop acceptance remain unverified.
-- Browser-level acceptance is now configured with Playwright/Chromium. It exercises the primary navigation, responsive overflow, mobile menu, theme/RTL basics, DXF controls, search empty states, and customer drawer keyboard close/focus restoration. It does not cover every form/confirmation or visual detail.
+- Browser-level acceptance is configured with Playwright/Chromium. It covers the primary screens in both themes, five viewport widths, DXF controls, form validation, filters, empty states, deletion confirmation, customer history, keyboard focus, and LTR/RTL field presentation. Drawer outside-click behavior and full visual regression remain manual acceptance items.
 - CI evidence is available in [run #140](https://github.com/opaammss-commits/laser2/actions/runs/52602442676): dependency installation, TypeScript check, focused tests, production build, and all 10 browser acceptance tests passed.
 
 ## Acceptance still required
@@ -54,3 +54,11 @@ The repository CI workflow runs dependency installation, TypeScript checking (`n
 ## Ownership
 
 This handoff covers Workstream 2 — UI/UX only. It does not certify or modify the DXF engine, management/finance domain logic, security, or Windows release pipeline.
+
+
+### Expanded browser acceptance evidence (2026-12-29)
+
+- Corrected over-escaped whitespace patterns in customer, inventory, and finance forms after browser testing revealed valid non-empty values were rejected.
+- Added long-content, numeric-boundary, status/filter, no-orders, low-stock, empty history/remnant/log, and keyboard focus checks.
+- Latest successful run [#154](https://github.com/opaammss-commits/laser2/actions/runs/52605129907) passed TypeScript, unit tests, production build, and all 20 Chromium tests.
+- Remaining acceptance is limited to actual Tauri host/runtime, host integration, no-machine runtime state, full manual primary-action walkthrough, outside-click behavior across every overlay, and full visual review.
