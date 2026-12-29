@@ -148,6 +148,19 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await expect(page.getByText('35%', { exact: true })).toBeVisible();
   });
 
+  test('handles a DXF screen with no machines or materials and keeps sample selection available', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/tests/fixtures/no-machines.html');
+    await expect(page.getByText('هنوز دستگاهی تعریف نشده است؛ می‌توانید پیش‌نمایش را ببینید، اما انتخاب دستگاه در دسترس نیست.')).toBeVisible();
+    await expect(page.getByLabel('دستگاه لیزر')).toBeDisabled();
+    await expect(page.getByLabel('نوع متریال')).toBeDisabled();
+    await expect(page.getByText('متریالی در انبار ثبت نشده است؛ ابتدا از بخش انبار یک متریال اضافه کنید.')).toBeVisible();
+    const sampleButtons = page.getByRole('button', { name: /نمونه/ });
+    await expect(page.getByText('نمونه‌های آماده:')).toBeVisible();
+    await page.getByRole('button', { name: /جعبه/ }).click();
+    await expect(page.getByText('فایل:', { exact: false })).toBeVisible();
+  });
+
   test('shows the no-results state for an order search', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
