@@ -97,13 +97,18 @@ export function Modal({
   if (!open) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]">
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden="true"
+        data-testid="modal-backdrop"
+        className="absolute inset-0 w-full h-full cursor-default"
+        onClick={onClose}
+      />
       <div
         ref={dialogRef}
-        className={`w-full ${maxWidthClass} max-h-[90vh] flex flex-col rounded-xl border border-slate-200 dark:border-[#2a3240] bg-white dark:bg-[#141820] text-slate-900 dark:text-[#edf0f5] shadow-2xl shadow-black/30`}
+        className={`relative z-10 w-full ${maxWidthClass} max-h-[90vh] flex flex-col rounded-xl border border-slate-200 dark:border-[#2a3240] bg-white dark:bg-[#141820] text-slate-900 dark:text-[#edf0f5] shadow-2xl shadow-black/30`}
         onClick={(event) => event.stopPropagation()}
         role="dialog"
         aria-modal="true"
