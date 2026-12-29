@@ -165,7 +165,7 @@ test.describe('LaserCalc UI browser acceptance', () => {
     const drawer = page.getByRole('dialog');
     await expect(drawer).toBeVisible();
     const overlay = page.getByTestId('drawer-backdrop');
-    await overlay.click({ position: { x: 400, y: 300 } });
+    await overlay.click({ position: { x: 10, y: 300 } });
     await expect(drawer).toHaveCount(0);
 
     await customerButton.click();
