@@ -94,12 +94,12 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [ ] Verify consistent RTL behavior in every screen, modal, drawer, table, and mixed Latin/numeric field.
 - [ ] Verify theme contrast and component parity in dark and light modes.
 - [x] Add modal focus placement, Tab trapping, Escape handling, focus restoration, and background scroll locking.
-- [x] Make shared help tooltips operable by click/tap and keyboard, expose expanded state, and allow Escape to dismiss.
+- [x] Make shared help tooltips operable by click/tap and keyboard, associate visible tooltip text through `aria-describedby`, and allow Escape to dismiss. The tooltip is not an expandable disclosure, so `aria-expanded` is intentionally not exposed.
 - [ ] Manually verify focus visibility, outside-click behavior, and keyboard navigation across all dialogs and drawers.
 - [x] Use the shared EmptyState primitive for first-use and no-results states across operational views; dashboard activity has its own explicit empty state.
 - [x] Standardize transient success, informational, and error notifications in the shared Toast; errors use an assertive alert announcement and distinct visual treatment.
 - [x] Preserve disabled-state explanations and native disabled semantics on controls where actions are unavailable.
-- [ ] Add loading indicators only when real asynchronous data/file operations are integrated; current view data and callbacks are synchronous mock/local state, so a spinner would be misleading.
+- [x] Loading-indicator decision: defer spinners until real asynchronous data/file operations are integrated; current view data and callbacks are synchronous mock/local state, so adding a spinner now would be misleading.
 - [ ] Review responsive desktop layouts and prevent horizontal overflow at practical window sizes.
 - [x] Respect the operating system reduced-motion preference by disabling smooth scrolling and minimizing UI animation/transition duration.
 - [x] Add Escape handling, focus trapping/restoration, and background scroll locking to the mobile navigation drawer.
@@ -120,7 +120,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Define UI callback contracts for navigation, notifications, file selection, and DXF result display in the screen ownership/adapter contract.
 - [x] Specify where the real Tauri file-picker/DXF adapter replaces sample fixtures; native implementation remains a host/integration task.
 - [x] Specify theme preference integration and desktop window sizing expectations in the adapter contract; actual host configuration remains pending.
-- [ ] Produce integration notes and a final screen-by-screen acceptance report.
+- [x] Produce integration notes and a screen-by-screen handoff/acceptance report in `UI_UX_HANDOFF_AND_ACCEPTANCE.md`; runtime acceptance evidence remains open until the UI is exercised in the actual Tauri host.
 
 ## Explicit exclusions
 - No DXF parser/geometry engine, nesting, path-length calculation, or laser-time engine.
@@ -236,3 +236,10 @@ Reviewed every Dashboard button/action and confirmed its target section matches 
 - CI acceptance clarification (2026-12-29): repository CI installs dependencies, runs the TypeScript check (`npm run lint`), and runs the production build (`npm run build`). These automated checks are now explicitly separated from desktop runtime acceptance. Repository inspection found no `src-tauri` host configuration and no bundled font assets; therefore native-window sizing, Tauri-specific integration, and fully offline font behavior cannot be accepted from this UI repository alone and require the host/integration stage.
 
 - Contract-document cross-check (2026-12-29): verified that `UI_SCREEN_OWNERSHIP_AND_ADAPTER_CONTRACTS.md` already defines all seven screen ownership boundaries, screen props/callbacks, mock-to-backend replacement strategy, native file-picker/DXF adapter boundary, theme preference integration, and Tauri window-sizing expectations. Corresponding checklist items are now marked complete as documentation deliverables only; actual host integration and runtime verification remain open.
+
+
+### Tooltip and final handoff follow-up (2026-12-29)
+
+- Tooltip accessibility was corrected: visible tooltip content is connected using `aria-describedby`; the inappropriate `aria-expanded` disclosure state was removed. Tooltip text now wraps and stays within the viewport on narrow windows.
+- The loading-indicator checklist item is closed as an explicit design decision: no artificial spinner is shown for synchronous mock/local UI state.
+- The integration handoff and screen-by-screen report are complete as documentation deliverables. They do not claim runtime acceptance; that evidence remains a host-side/manual QA requirement.
