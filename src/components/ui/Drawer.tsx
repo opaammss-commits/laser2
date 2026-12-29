@@ -96,7 +96,7 @@ export function Drawer({ open, onClose, title, subtitle, children }: DrawerProps
       >
         <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-slate-200 dark:border-[#252c38] shrink-0">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-base font-semibold text-slate-900 dark:text-[#edf0f5] truncate">
+            <h2 id={titleId} title={title} className="text-base font-semibold text-slate-900 dark:text-[#edf0f5] truncate">
               {title}
             </h2>
             {subtitle && (
