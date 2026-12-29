@@ -164,8 +164,9 @@ test.describe('LaserCalc UI browser acceptance', () => {
     const phone = '09120000000';
     await dialog.getByLabel('نام و نام خانوادگی / مجموعه').fill(longName);
     await dialog.getByLabel('شماره تماس').fill(phone);
-    const invalidFields = await dialog.locator('form').evaluate((form) =>
-      Array.from(form.elements)
+    const invalidFields = await dialog.locator('form').evaluate((element) => {
+      const form = element as HTMLFormElement;
+      return Array.from(form.elements)
         .filter((element) => element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement)
         .filter((element) => !element.checkValidity())
         .map((element) => ({
@@ -174,8 +175,8 @@ test.describe('LaserCalc UI browser acceptance', () => {
           validationMessage: element.validationMessage,
           pattern: element.getAttribute('pattern'),
           maxLength: element.getAttribute('maxlength'),
-        })),
-    );
+        }));
+    });
     expect(invalidFields).toEqual([]);
     await dialog.getByRole('button', { name: 'ذخیره' }).click();
     await expect(dialog).toHaveCount(0);
