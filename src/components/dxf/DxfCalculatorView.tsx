@@ -320,8 +320,14 @@ export function DxfCalculatorView({
               >
                 دستگاه لیزر
               </label>
+              {machines.length === 0 && (
+                <p className="mb-2 text-xs text-amber-700 dark:text-amber-300" role="status">
+                  هنوز دستگاهی تعریف نشده است؛ می‌توانید پیش‌نمایش را ببینید، اما انتخاب دستگاه در دسترس نیست.
+                </p>
+              )}
               <select
                 id="dxf-machine"
+                disabled={machines.length === 0}
                 value={selectedMachineId}
                 onChange={(e) => handleMachineChange(e.target.value)}
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm text-slate-900 dark:text-[#edf0f5] focus:outline-none focus:ring-2 focus:ring-amber-500/50"
@@ -342,8 +348,14 @@ export function DxfCalculatorView({
               >
                 نوع متریال
               </label>
+              {materials.length === 0 && (
+                <p className="mb-2 text-xs text-amber-700 dark:text-amber-300" role="status">
+                  متریالی در انبار ثبت نشده است؛ ابتدا از بخش انبار یک متریال اضافه کنید.
+                </p>
+              )}
               <select
                 id="dxf-material"
+                disabled={materials.length === 0}
                 value={selectedMaterialId}
                 onChange={(e) => setSelectedMaterialId(e.target.value)}
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm text-slate-900 dark:text-[#edf0f5] focus:outline-none focus:ring-2 focus:ring-amber-500/50"
@@ -471,6 +483,8 @@ export function DxfCalculatorView({
             <button
               type="button"
               onClick={handleOpenConsumeModal}
+              disabled={materials.length === 0}
+              title={materials.length === 0 ? 'برای ثبت مصرف، ابتدا یک متریال در انبار ثبت کنید.' : undefined}
               className="w-full h-10 inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium border border-slate-200 dark:border-[#2d3646] text-slate-800 dark:text-[#dce2ec] hover:bg-slate-50 dark:hover:bg-[#1c2330] transition-colors cursor-pointer"
             >
               <Layers className="w-4 h-4" />
@@ -497,6 +511,7 @@ export function DxfCalculatorView({
               متریال
             </label>
             <select
+              id="dxf-consume-material"
               value={selectedMaterialId}
               onChange={(e) => setSelectedMaterialId(e.target.value)}
               className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm text-slate-900 dark:text-[#edf0f5]"
@@ -511,12 +526,14 @@ export function DxfCalculatorView({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor="dxf-consume-width" className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 عرض قطعه مصرفی (cm)
               </label>
               <input
+                id="dxf-consume-width"
                 type="number"
                 min={1}
+                required
                 value={consumeWidthCm}
                 onChange={(e) => setConsumeWidthCm(Number(e.target.value) || 0)}
                 dir="ltr"
@@ -524,12 +541,14 @@ export function DxfCalculatorView({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor="dxf-consume-height" className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 طول قطعه مصرفی (cm)
               </label>
               <input
+                id="dxf-consume-height"
                 type="number"
                 min={1}
+                required
                 value={consumeHeightCm}
                 onChange={(e) => setConsumeHeightCm(Number(e.target.value) || 0)}
                 dir="ltr"
@@ -539,13 +558,15 @@ export function DxfCalculatorView({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+            <label htmlFor="dxf-consume-waste" className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
               درصد تقریبی پرتی برش
             </label>
             <input
+              id="dxf-consume-waste"
               type="number"
               min={0}
               max={60}
+              required
               value={consumeWastePct}
               onChange={(e) => setConsumeWastePct(Number(e.target.value) || 0)}
               dir="ltr"
@@ -554,11 +575,13 @@ export function DxfCalculatorView({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+            <label htmlFor="dxf-consume-note" className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
               توضیح (اختیاری)
             </label>
             <input
+              id="dxf-consume-note"
               type="text"
+              maxLength={300}
               value={consumeNote}
               onChange={(e) => setConsumeNote(e.target.value)}
               placeholder="مثلاً: سفارش جعبه هدیه"
