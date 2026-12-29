@@ -19,10 +19,10 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 ## B. Dashboard
 - [x] KPI/summary and workshop activity surfaces exist.
 - [x] Quick navigation and active-order/low-stock summaries exist.
-- [ ] Verify all dashboard actions navigate to the correct section.
+- [x] Source audit confirms every dashboard action targets its corresponding section (DXF, orders, inventory, finance, or the activity item's section); runtime click verification remains pending.
 - [x] Add an explicit empty state for recent dashboard activity.
 - [ ] Check zero, long-number, and narrow-window layouts.
-- [ ] Verify Persian dates/digits and Toman formatting throughout.
+- [x] Source audit confirms dashboard dates use `formatPersianDate`, counts/dimensions use `toPersianDigits`, and money values use `formatToman`; full-app runtime formatting verification remains pending.
 
 ## C. Six operational sections
 ### DXF calculator and viewer
@@ -192,3 +192,8 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 ### Screen ownership and adapter contract inventory (2026-12-29)
 
 Added `docs/UI_SCREEN_OWNERSHIP_AND_ADAPTER_CONTRACTS.md` documenting the seven screen owners, App-level state ownership, current callback/data boundaries, mock-to-backend adapter strategy, and the unimplemented Tauri integration boundary. This is a source-based documentation milestone only; it does not mark backend, native file-picker, or runtime integration as complete.
+
+
+### Dashboard navigation and formatting source audit (2026-12-29)
+
+Reviewed every Dashboard button/action and confirmed its target section matches its label/context: DXF quick action, order KPIs/list, inventory KPI/low-stock panel, finance KPIs, and activity items using their recorded section. Confirmed dashboard dates, counts/dimensions, and money use the shared Persian date, Persian digit, and Toman formatters. This is a source audit only; runtime click behavior, zero/very-large values, narrow-window layout, and cross-screen visual formatting remain open.
