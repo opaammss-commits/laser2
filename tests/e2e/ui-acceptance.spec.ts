@@ -155,10 +155,9 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await expect(page.getByLabel('دستگاه لیزر')).toBeDisabled();
     await expect(page.getByLabel('نوع متریال')).toBeDisabled();
     await expect(page.getByText('متریالی در انبار ثبت نشده است؛ ابتدا از بخش انبار یک متریال اضافه کنید.')).toBeVisible();
-    const sampleButtons = page.getByRole('button', { name: /نمونه/ });
     await expect(page.getByText('نمونه‌های آماده:')).toBeVisible();
-    await page.getByRole('button', { name: /جعبه/ }).click();
-    await expect(page.getByText('فایل:', { exact: false })).toBeVisible();
+    await page.getByRole('button', { name: /استند رومیزی/ }).click();
+    await expect(page.getByRole('img', { name: 'پیش‌نمایش فقط‌خواندنی فایل desktop-stand-acrylic-240x180.dxf' })).toBeVisible();
   });
 
   test('shows the no-results state for an order search', async ({ page }) => {
