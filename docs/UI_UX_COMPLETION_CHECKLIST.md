@@ -204,3 +204,6 @@ Reviewed every Dashboard button/action and confirmed its target section matches 
 
 
 - Customers form validation source follow-up (2026-12-29): added native non-whitespace patterns and field guidance to the required customer name and phone inputs, so whitespace-only values are rejected by browser form validation instead of silently returning from submit. This is a UI validation constraint only; customer data contracts and persistence behavior are unchanged. Actual browser validation and drawer/delete interaction checks remain pending.
+
+
+- Inventory form validation source follow-up (2026-12-29): the required material-name field now rejects whitespace-only input with native pattern validation and a clear Persian validation message. The existing submit guard remains a defensive UI check; no inventory or stock business logic was changed. Browser validation and inventory drawer/table runtime checks remain pending.
