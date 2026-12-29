@@ -53,7 +53,11 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 
 ### Inventory
 - [x] Material list, stock filters, material editing, stock entry, consumption, remnants, and logs exist.
-- [ ] Verify all form constraints and empty/low-stock states.
+- [x] Inventory search and category/stock filters have accessible names and selected states.
+- [x] Material, stock-entry, and consumption fields are associated with visible labels and expose native required/min/max constraints where applicable.
+- [x] Icon-only material actions have contextual accessible names; material details can be opened with a keyboard-accessible control.
+- [x] Empty inventory is distinguished from a filtered search with no matches.
+- [ ] Verify all form constraints, low-stock presentation, and remnant/log empty states at runtime.
 - [ ] Verify tables/cards at supported desktop widths and long material names.
 
 ### Finance
@@ -134,3 +138,5 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - Orders empty-state review: the screen now distinguishes a first-use empty order list from a filtered/search result with no matches, with context-appropriate guidance. Runtime interaction testing remains pending.
 
 - Customers UI review: improved form label associations, phone keyboard/autocomplete hints, bounded text lengths, search naming, contextual names for icon-only actions, and first-use empty-state copy. No customer persistence or domain logic changed. Manual keyboard, validation, drawer, and delete-confirmation QA remains open.
+
+- Inventory UI review: added accessible names/states for filters and search, explicit label associations and native input constraints across material, stock-entry, and consumption forms, contextual names for row actions, keyboard access to material details, and a first-use empty state distinct from filter misses. No inventory accounting or persistence logic was changed. Runtime validation, low-stock, remnant/log, and responsive-table QA remain open.
