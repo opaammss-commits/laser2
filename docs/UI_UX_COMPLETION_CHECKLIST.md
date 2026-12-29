@@ -67,7 +67,8 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [ ] Manually verify focus visibility, outside-click behavior, and keyboard navigation across all dialogs and drawers.
 - [ ] Standardize loading, empty, error, disabled, and success states.
 - [ ] Review responsive desktop layouts and prevent horizontal overflow at practical window sizes.
-- [ ] Verify page transition behavior and mobile-menu close behavior (desktop-first target).
+- [x] Add Escape handling, focus trapping/restoration, and background scroll locking to the mobile navigation drawer.
+- [ ] Verify page transition behavior and mobile-menu close behavior on a real narrow viewport.
 
 ## E. Quality assurance
 - [ ] Run `npm run lint` (TypeScript check) and resolve all errors.
@@ -109,3 +110,5 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - Follow-up CI verification passed on commits `c332bb06` and `296b4236`: dependency installation, TypeScript check, and production build all succeeded.
 - The initial CI failure exposed a real peer-dependency mismatch: Vite 8 required a newer esbuild range than the project declared. Updated the esbuild development dependency to `^0.28.0`; subsequent CI runs passed.
 - A later small accessibility change to toast announcements is awaiting its own CI run.
+
+- Added accessible keyboard behavior to the mobile navigation drawer and `aria-current="page"` to the active navigation item. CI verification for this change is pending.
