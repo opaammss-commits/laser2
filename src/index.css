@@ -63,6 +63,12 @@
     font-family: inherit;
   }
 
+  /* Consistent keyboard focus for controls that do not define a custom ring. */
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
   /* Subtle industrial scrollbars */
   ::-webkit-scrollbar {
     width: 8px;
