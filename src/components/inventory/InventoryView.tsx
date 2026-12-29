@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import {
   ArrowDownLeft,
   Layers,
@@ -47,6 +47,7 @@ export function InventoryView({
   onRecordConsumption,
   onDeleteMaterial,
 }: InventoryViewProps) {
+  const fieldId = useId();
   const [searchQuery, setSearchQuery] = useState('');
   const [stockFilter, setStockFilter] = useState<StockFilter>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
@@ -236,7 +237,7 @@ export function InventoryView({
             <span>افزودن متریال جدید</span>
           </button>
 
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-[#11151c] border border-slate-200 dark:border-[#222834]">
+          <div role="group" aria-label="فیلتر وضعیت موجودی" className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-[#11151c] border border-slate-200 dark:border-[#222834]">
             {[
               { id: 'all' as StockFilter, label: 'همه' },
               { id: 'low' as StockFilter, label: 'کم‌موجودی' },
@@ -245,6 +246,7 @@ export function InventoryView({
               <button
                 key={opt.id}
                 type="button"
+                aria-pressed={stockFilter === opt.id}
                 onClick={() => setStockFilter(opt.id)}
                 className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   stockFilter === opt.id
@@ -260,6 +262,7 @@ export function InventoryView({
 
         <div className="flex flex-wrap items-center gap-2.5">
           <select
+            aria-label="فیلتر دسته‌بندی متریال"
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
             className="h-9 px-3 rounded-lg border border-slate-200 dark:border-[#2a3240] bg-white dark:bg-[#141820] text-xs font-medium text-slate-700 dark:text-[#cbd3e1]"
@@ -276,6 +279,7 @@ export function InventoryView({
             <Search className="w-4 h-4 text-slate-400 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
+              aria-label="جستجوی متریال بر اساس نام یا دسته‌بندی"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="جستجوی متریال..."
@@ -290,8 +294,8 @@ export function InventoryView({
         {filteredMaterials.length === 0 ? (
           <EmptyState
             icon={<Layers className="w-5 h-5" />}
-            title="متریالی مطابق فیلتر پیدا نشد"
-            description="فیلتر را تغییر دهید یا یک متریال جدید با ابعاد ورق و قیمت خرید اضافه کنید."
+            title={materials.length === 0 ? 'هنوز متریالی در انبار ثبت نشده است' : 'متریالی مطابق فیلتر پیدا نشد'}
+            description={materials.length === 0 ? 'برای شروع، اولین متریال و مشخصات ورق آن را ثبت کنید.' : 'فیلترها یا عبارت جستجو را تغییر دهید.'}
             actionLabel="افزودن متریال"
             onAction={openNewMaterial}
           />
@@ -316,13 +320,12 @@ export function InventoryView({
                   return (
                     <tr
                       key={item.id}
-                      onClick={() => setDetailTarget(item)}
-                      className="hover:bg-slate-50/80 dark:hover:bg-[#181e28] transition-colors cursor-pointer"
+                      className="hover:bg-slate-50/80 dark:hover:bg-[#181e28] transition-colors"
                     >
                       <td className="py-3.5 px-4">
-                        <div className="font-medium text-slate-900 dark:text-[#edf0f5]">
+                        <button type="button" onClick={() => setDetailTarget(item)} className="font-medium text-start text-slate-900 dark:text-[#edf0f5] hover:text-amber-700 dark:hover:text-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500 rounded-sm">
                           {item.name}
-                        </div>
+                        </button>
                         <div className="text-xs text-slate-400 dark:text-[#768298]">
                           {item.category}
                         </div>
@@ -358,16 +361,13 @@ export function InventoryView({
                       <td className="py-3.5 px-4 tabular-nums text-xs text-slate-500 dark:text-[#8b96aa] whitespace-nowrap">
                         {formatNumber(item.wasteAreaSqCm)} cm²
                       </td>
-                      <td
-                        className="py-3.5 px-4 whitespace-nowrap"
-                        onClick={(e) => e.stopPropagation()}
-                      >
+                      <td className="py-3.5 px-4 whitespace-nowrap">
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             type="button"
                             onClick={() => handleOpenConsume(item)}
                             className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium bg-amber-600/12 text-amber-700 dark:text-amber-400 hover:bg-amber-600/20 transition-colors cursor-pointer"
-                            title="ثبت مصرف بخشی از ورق"
+                            aria-label={`ثبت مصرف از متریال ${item.name}`}
                           >
                             <Scissors className="w-3.5 h-3.5" />
                             <span>ثبت مصرف</span>
@@ -379,7 +379,7 @@ export function InventoryView({
                               setIncomingCount(5);
                             }}
                             className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium border border-slate-200 dark:border-[#2c3545] text-slate-700 dark:text-[#cbd3e1] hover:bg-slate-100 dark:hover:bg-[#1e2633] transition-colors cursor-pointer"
-                            title="ورود موجودی جدید"
+                            aria-label={`ثبت ورود موجودی برای ${item.name}`}
                           >
                             <ArrowDownLeft className="w-3.5 h-3.5" />
                             <span>ورود</span>
@@ -389,7 +389,7 @@ export function InventoryView({
                             onClick={() => openEditMaterial(item)}
                             className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-[#8b96aa] dark:hover:text-white dark:hover:bg-[#232b38] cursor-pointer"
                             title="ویرایش"
-                            aria-label="ویرایش متریال"
+                            aria-label={`ویرایش متریال ${item.name}`}
                           >
                             <Pencil className="w-3.5 h-3.5" />
                           </button>
@@ -398,7 +398,7 @@ export function InventoryView({
                             onClick={() => setDeleteTarget(item)}
                             className="p-1.5 rounded-md text-slate-500 hover:text-rose-600 hover:bg-rose-500/10 dark:text-[#8b96aa] dark:hover:text-rose-400 cursor-pointer"
                             title="حذف"
-                            aria-label="حذف متریال"
+                            aria-label={`حذف متریال ${item.name}`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -423,12 +423,14 @@ export function InventoryView({
         <form onSubmit={handleSaveMaterial} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor={`${fieldId}-name`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 نام متریال
               </label>
               <input
+                id={`${fieldId}-name`}
                 type="text"
                 required
+                maxLength={120}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="مثلاً: MDF خام ۳ میل"
@@ -436,10 +438,11 @@ export function InventoryView({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor={`${fieldId}-category`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 دسته‌بندی
               </label>
               <select
+                id={`${fieldId}-category`}
                 value={category}
                 onChange={(e) => setCategory(e.target.value as MaterialItem['category'])}
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm text-slate-900 dark:text-[#edf0f5]"
@@ -455,13 +458,15 @@ export function InventoryView({
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor={`${fieldId}-thickness`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 ضخامت (mm)
               </label>
               <input
+                id={`${fieldId}-thickness`}
                 type="number"
                 min={0.5}
                 step={0.5}
+                required
                 value={thicknessMm}
                 onChange={(e) => setThicknessMm(Number(e.target.value) || 1)}
                 dir="ltr"
@@ -469,12 +474,14 @@ export function InventoryView({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor={`${fieldId}-sheet-width`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 عرض ورق (cm)
               </label>
               <input
+                id={`${fieldId}-sheet-width`}
                 type="number"
                 min={10}
+                required
                 value={sheetWidthCm}
                 onChange={(e) => setSheetWidthCm(Number(e.target.value) || 10)}
                 dir="ltr"
@@ -482,12 +489,14 @@ export function InventoryView({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor={`${fieldId}-sheet-height`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 طول ورق (cm)
               </label>
               <input
+                id={`${fieldId}-sheet-height`}
                 type="number"
                 min={10}
+                required
                 value={sheetHeightCm}
                 onChange={(e) => setSheetHeightCm(Number(e.target.value) || 10)}
                 dir="ltr"
@@ -498,12 +507,14 @@ export function InventoryView({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor={`${fieldId}-full-sheets`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 تعداد ورق کامل
               </label>
               <input
+                id={`${fieldId}-full-sheets`}
                 type="number"
                 min={0}
+                required
                 value={fullSheets}
                 onChange={(e) => setFullSheets(Number(e.target.value) || 0)}
                 dir="ltr"
@@ -511,13 +522,15 @@ export function InventoryView({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor={`${fieldId}-purchase-price`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 قیمت هر ورق (تومان)
               </label>
               <input
+                id={`${fieldId}-purchase-price`}
                 type="number"
                 min={0}
                 step={5000}
+                required
                 value={purchasePricePerSheet}
                 onChange={(e) => setPurchasePricePerSheet(Number(e.target.value) || 0)}
                 dir="ltr"
@@ -525,12 +538,14 @@ export function InventoryView({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor={`${fieldId}-low-stock`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 حد هشدار کمبود
               </label>
               <input
+                id={`${fieldId}-low-stock`}
                 type="number"
                 min={0}
+                required
                 value={lowStockThreshold}
                 onChange={(e) => setLowStockThreshold(Number(e.target.value) || 0)}
                 dir="ltr"
@@ -571,12 +586,14 @@ export function InventoryView({
       >
         <form onSubmit={handleConfirmStock} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+            <label htmlFor={`${fieldId}-incoming-count`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
               تعداد ورق واردشده
             </label>
             <input
+              id={`${fieldId}-incoming-count`}
               type="number"
               min={1}
+              required
               value={incomingCount}
               onChange={(e) => setIncomingCount(Number(e.target.value) || 1)}
               dir="ltr"
@@ -584,11 +601,13 @@ export function InventoryView({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+            <label htmlFor={`${fieldId}-incoming-note`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
               توضیح (اختیاری)
             </label>
             <input
+              id={`${fieldId}-incoming-note`}
               type="text"
+              maxLength={300}
               value={incomingNote}
               onChange={(e) => setIncomingNote(e.target.value)}
               placeholder="مثلاً: خرید جدید از بازار چوب"
@@ -650,13 +669,15 @@ export function InventoryView({
 
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+                <label htmlFor={`${fieldId}-consume-width`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                   عرض مصرفی (cm)
                 </label>
                 <input
+                  id={`${fieldId}-consume-width`}
                   type="number"
                   min={1}
                   max={consumeTarget.sheetWidthCm}
+                  required
                   value={consumeWidthCm}
                   onChange={(e) => setConsumeWidthCm(Number(e.target.value) || 1)}
                   dir="ltr"
@@ -664,13 +685,15 @@ export function InventoryView({
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+                <label htmlFor={`${fieldId}-consume-height`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                   طول مصرفی (cm)
                 </label>
                 <input
+                  id={`${fieldId}-consume-height`}
                   type="number"
                   min={1}
                   max={consumeTarget.sheetHeightCm}
+                  required
                   value={consumeHeightCm}
                   onChange={(e) => setConsumeHeightCm(Number(e.target.value) || 1)}
                   dir="ltr"
@@ -678,13 +701,15 @@ export function InventoryView({
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+                <label htmlFor={`${fieldId}-consume-waste`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                   پرتی تقریبی (٪)
                 </label>
                 <input
+                  id={`${fieldId}-consume-waste`}
                   type="number"
                   min={0}
                   max={60}
+                  required
                   value={consumeWastePct}
                   onChange={(e) => setConsumeWastePct(Number(e.target.value) || 0)}
                   dir="ltr"
@@ -694,11 +719,13 @@ export function InventoryView({
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
+              <label htmlFor={`${fieldId}-consume-note`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
                 شرح مصرف (اختیاری)
               </label>
               <input
+                id={`${fieldId}-consume-note`}
                 type="text"
+                maxLength={300}
                 value={consumeNote}
                 onChange={(e) => setConsumeNote(e.target.value)}
                 placeholder="مثلاً: برش برای سفارش جعبه هدیه"
