@@ -30,9 +30,9 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Layer visibility controls exist for cut, engrave, and score.
 - [x] Zoom controls, wheel zoom, pointer pan, and reset/fit control exist.
 - [ ] Verify zoom bounds, pointer capture/release, wheel behavior, and fit behavior.
-- [ ] Improve fit-to-screen semantics and make viewer controls keyboard-accessible.
-- [ ] Verify empty/no-file, unsupported-file, loading, and error presentation.
-- [ ] Keep file parsing, path measurement, time estimation, and pricing engine out of this workstream; use UI fixtures/adapters only.
+- [x] Clarify that the viewer control restores the initial fitted view; add keyboard pan, zoom, and reset shortcuts, and expose layer toggle states.
+- [x] Add explicit no-machine/no-material guidance and disable material consumption when no material exists; uploaded-file sample-data warning remains visible. Manual empty/loading/error runtime verification is still pending.
+- [x] Keep file parsing, path measurement, time estimation, and pricing engine out of this workstream; use UI fixtures/adapters only.
 
 ### Orders
 - [x] Status filters, order form, edit/delete, payment entry, and DXF prefill handoff exist.
@@ -163,3 +163,5 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 
 - Machines final source review: confirmed add/edit submission preserves the existing `Machine` callback contract, default selection remains callback-driven, deletion remains behind the shared confirmation dialog, and the final-profile delete control is disabled in the UI. The whitespace-only name guard uses the existing form's native validity feedback. No DXF selector, machine-selection, or calculation implementation was changed.
 - Machines CI verification passed on commit `64973d22ace7370916ba6a93e8fdf12c3b37fe8a`: dependency installation, TypeScript check, and production build. Runtime-only checks (real form interactions, modal keyboard behavior, and confirmation flow) remain open because CI is not a substitute for running the desktop UI.
+
+- DXF UI source review: added keyboard pan (arrow keys, Shift for larger movement), keyboard zoom (+/-), Home reset, keyboard focus/region instructions, pressed states for layer toggles, zoom-bound disabled states, and clearer reset-view wording. Added no-machine/no-material guidance and disabled inventory consumption when no material exists. Associated all quick-consumption dialog labels with fields and added native required/length constraints. No DXF parsing, geometry, path-length, time-estimation, or pricing logic was changed. Runtime verification remains pending.
