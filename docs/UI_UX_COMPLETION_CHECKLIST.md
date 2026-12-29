@@ -1,0 +1,91 @@
+# LaserCalc UI/UX Workstream 2 — Completion Checklist
+
+Scope: independent UI project only. Do not change `laser1`, DXF processing, persistence/database, or financial business logic.
+
+Baseline inspected: `main` at `9b46f5cd6a4f7fd9c358b0fa523e6610f7289cb3` (2026-12-29).
+Working branch: `ui/complete-workstream-2`.
+
+Legend: [x] exists in the current source; [ ] requires completion, verification, or a decision. An [x] does not mean runtime QA has passed.
+
+## A. Baseline and architecture
+- [x] React 19 + TypeScript + Vite + Tailwind CSS 4 project exists.
+- [x] Seven routed-by-state views exist: dashboard, DXF, orders, machines, customers, inventory, finance.
+- [x] Mock domain data and shared domain types exist.
+- [x] Shared layout (Sidebar, Header) and common UI primitives exist.
+- [ ] Verify dependency installation, TypeScript, production build, and desktop-sized runtime.
+- [ ] Confirm the Tauri host integration boundary and avoid browser-only assumptions where Tauri APIs are required.
+- [ ] Document screen ownership, shared props, and mock-to-backend adapter contracts.
+
+## B. Dashboard
+- [x] KPI/summary and workshop activity surfaces exist.
+- [x] Quick navigation and active-order/low-stock summaries exist.
+- [ ] Verify all dashboard actions navigate to the correct section.
+- [ ] Check empty, zero, long-number, and narrow-window layouts.
+- [ ] Verify Persian dates/digits and Toman formatting throughout.
+
+## C. Six operational sections
+### DXF calculator and viewer
+- [x] DXF calculation screen and sample-file viewer exist.
+- [x] Layer visibility controls exist for cut, engrave, and score.
+- [x] Zoom controls, wheel zoom, pointer pan, and reset/fit control exist.
+- [ ] Verify zoom bounds, pointer capture/release, wheel behavior, and fit behavior.
+- [ ] Improve fit-to-screen semantics and make viewer controls keyboard-accessible.
+- [ ] Verify empty/no-file, unsupported-file, loading, and error presentation.
+- [ ] Keep file parsing, path measurement, time estimation, and pricing engine out of this workstream; use UI fixtures/adapters only.
+
+### Orders
+- [x] Status filters, order form, edit/delete, payment entry, and DXF prefill handoff exist.
+- [ ] Verify form validation, status transitions presentation, filters, and destructive confirmations.
+- [ ] Verify no-orders and no-search-results states.
+
+### Customers
+- [x] Customer search, create/edit/delete, and order-history drawer exist.
+- [ ] Verify validation, phone presentation, history empty state, and long customer names.
+- [ ] Verify deletion confirmation and drawer behavior.
+
+### Inventory
+- [x] Material list, stock filters, material editing, stock entry, consumption, remnants, and logs exist.
+- [ ] Verify all form constraints and empty/low-stock states.
+- [ ] Verify tables/cards at supported desktop widths and long material names.
+
+### Finance
+- [x] Overview, transaction list, profitability, reporting, and transaction form surfaces exist.
+- [ ] Verify tab navigation, filters, empty states, date/amount formatting, and dialogs.
+- [ ] Confirm all finance UI uses supplied data and callbacks only; no backend/accounting logic is added here.
+
+### Machines
+- [x] Machine profiles, add/edit, default selection, and delete confirmation exist.
+- [ ] Verify validation, no-machine state, default-state clarity, and DXF selector integration.
+
+## D. Navigation, shared UI, and themes
+- [x] Sidebar and header navigation exist.
+- [x] Dark/light theme toggle and persisted theme preference exist.
+- [x] Modal, Drawer, ConfirmDialog, EmptyState, Toast, and Tooltip components exist.
+- [ ] Verify consistent RTL behavior in every screen, modal, drawer, table, and mixed Latin/numeric field.
+- [ ] Verify theme contrast and component parity in dark and light modes.
+- [ ] Verify focus visibility, Escape handling, outside-click behavior, and keyboard navigation.
+- [ ] Standardize loading, empty, error, disabled, and success states.
+- [ ] Review responsive desktop layouts and prevent horizontal overflow at practical window sizes.
+- [ ] Verify page transition behavior and mobile-menu close behavior (desktop-first target).
+
+## E. Quality assurance
+- [ ] Run `npm run lint` (TypeScript check) and resolve all errors.
+- [ ] Run `npm run build` and resolve all production-build errors.
+- [ ] Add/run focused component and interaction tests where feasible.
+- [ ] Manually exercise every screen and primary action with mock data.
+- [ ] Test dark/light themes, RTL, empty data, long content, and validation failures.
+- [ ] Verify there are no console errors or major visual defects.
+- [ ] Record known limitations and QA evidence.
+
+## F. Integration handoff
+- [ ] Define screen-level props/contracts and expected data shapes.
+- [ ] Define UI callback contracts for navigation, notifications, file selection, and DXF result display.
+- [ ] Specify where the real Tauri file-picker/DXF adapter replaces sample fixtures.
+- [ ] Specify theme preference integration and desktop window sizing expectations.
+- [ ] Produce integration notes and a final screen-by-screen acceptance report.
+
+## Explicit exclusions
+- No DXF parser/geometry engine, nesting, path-length calculation, or laser-time engine.
+- No database, persistence layer, API, authentication, inventory accounting, or financial business logic.
+- No changes or merges into `laser1` without explicit authorization.
+- No merge of this branch into `laser2/main` until the user approves final integration.
