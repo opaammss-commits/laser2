@@ -54,6 +54,50 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await expect(page.getByText('100%', { exact: true })).toBeVisible();
   });
 
+  test('supports wheel zoom, pointer panning, and zoom bounds in the DXF viewer', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'محاسبه فایل DXF' }).click();
+    const canvas = page.getByRole('region', { name: /پیش‌نمایش DXF/ });
+    await canvas.hover();
+    await page.mouse.wheel(0, -120);
+    await expect(page.getByText('112%', { exact: true })).toBeVisible();
+
+    const drawing = canvas.locator('div.w-full.h-full.flex.items-center.justify-center');
+    const before = await drawing.evaluate((element) => getComputedStyle(element).transform);
+    const bounds = await canvas.boundingBox();
+    if (!bounds) throw new Error('DXF canvas has no visible bounds');
+    await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(bounds.x + bounds.width / 2 + 40, bounds.y + bounds.height / 2 + 25);
+    await page.mouse.up();
+    const after = await drawing.evaluate((element) => getComputedStyle(element).transform);
+    expect(after).not.toBe(before);
+
+    for (let i = 0; i < 30; i++) await page.getByRole('button', { name: 'بزرگ‌نمایی' }).click();
+    await expect(page.getByText('600%', { exact: true })).toBeVisible();
+    for (let i = 0; i < 60; i++) await page.getByRole('button', { name: 'کوچک‌نمایی' }).click();
+    await expect(page.getByText('35%', { exact: true })).toBeVisible();
+  });
+
+  test('shows the no-results state for an order search', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت سفارش‌ها/ }).click();
+    await page.getByRole('textbox', { name: 'جستجو در سفارش‌ها' }).fill('سفارش غیرواقعی');
+    await expect(page.getByText('سفارشی مطابق فیلتر پیدا نشد')).toBeVisible();
+  });
+
+  test('opens the customer history drawer and closes it from outside', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت مشتریان/ }).click();
+    await page.getByRole('button', { name: 'مهدی رضایی' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.mouse.click(10, 300);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
+
   test('shows a useful empty state when a customer search has no matches', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
