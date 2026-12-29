@@ -201,3 +201,6 @@ Added `docs/UI_SCREEN_OWNERSHIP_AND_ADAPTER_CONTRACTS.md` documenting the seven 
 ### Dashboard navigation and formatting source audit (2026-12-29)
 
 Reviewed every Dashboard button/action and confirmed its target section matches its label/context: DXF quick action, order KPIs/list, inventory KPI/low-stock panel, finance KPIs, and activity items using their recorded section. Confirmed dashboard dates, counts/dimensions, and money use the shared Persian date, Persian digit, and Toman formatters. This is a source audit only; runtime click behavior, zero/very-large values, narrow-window layout, and cross-screen visual formatting remain open.
+
+
+- Customers form validation source follow-up (2026-12-29): added native non-whitespace patterns and field guidance to the required customer name and phone inputs, so whitespace-only values are rejected by browser form validation instead of silently returning from submit. This is a UI validation constraint only; customer data contracts and persistence behavior are unchanged. Actual browser validation and drawer/delete interaction checks remain pending.
