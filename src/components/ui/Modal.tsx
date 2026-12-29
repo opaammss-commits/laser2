@@ -76,10 +76,19 @@ export function Modal({
       }
     };
 
+    const handleFocusIn = (event: FocusEvent) => {
+      if (!(event.target instanceof Node) || !dialogRef.current?.contains(event.target)) {
+        const firstFocusable = dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
+        (firstFocusable ?? dialogRef.current)?.focus();
+      }
+    };
+
     window.addEventListener('keydown', handleKey);
+    document.addEventListener('focusin', handleFocusIn);
     return () => {
       window.cancelAnimationFrame(focusFrame);
       window.removeEventListener('keydown', handleKey);
+      document.removeEventListener('focusin', handleFocusIn);
       document.body.style.overflow = previousOverflow;
       previousFocus?.focus();
     };
