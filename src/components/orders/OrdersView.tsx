@@ -362,7 +362,7 @@ export function OrdersView({
                               onClick={() => handleOpenPayment(order)}
                               className="p-1.5 rounded-md text-slate-500 hover:text-emerald-600 hover:bg-emerald-500/10 dark:text-[#8b96aa] dark:hover:text-emerald-400 transition-colors cursor-pointer"
                               title="ثبت پرداخت یا تسویه"
-                              aria-label="ثبت پرداخت یا تسویه"
+                              aria-label={`ثبت پرداخت یا تسویه سفارش ${order.orderNumber}`}
                             >
                               <Wallet className="w-4 h-4" />
                             </button>
@@ -372,7 +372,7 @@ export function OrdersView({
                             onClick={() => openEditForm(order)}
                             className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-[#8b96aa] dark:hover:text-white dark:hover:bg-[#232b38] transition-colors cursor-pointer"
                             title="ویرایش سفارش"
-                            aria-label="ویرایش سفارش"
+                            aria-label={`ویرایش سفارش ${order.orderNumber}`}
                           >
                             <Pencil className="w-4 h-4" />
                           </button>
@@ -381,7 +381,7 @@ export function OrdersView({
                             onClick={() => setDeleteTarget(order)}
                             className="p-1.5 rounded-md text-slate-500 hover:text-rose-600 hover:bg-rose-500/10 dark:text-[#8b96aa] dark:hover:text-rose-400 transition-colors cursor-pointer"
                             title="حذف سفارش"
-                            aria-label="حذف سفارش"
+                            aria-label={`حذف سفارش ${order.orderNumber}`}
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
