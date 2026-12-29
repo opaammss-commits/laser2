@@ -104,7 +104,7 @@ export function Modal({
       >
         <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-slate-200 dark:border-[#252c38] shrink-0">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-base font-semibold leading-6 text-slate-900 dark:text-[#edf0f5]">
+            <h2 id={titleId} className="break-words text-base font-semibold leading-6 text-slate-900 dark:text-[#edf0f5]">
               {title}
             </h2>
             {description && (
