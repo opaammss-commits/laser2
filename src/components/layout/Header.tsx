@@ -37,7 +37,7 @@ export function Header({
         >
           <Menu className="w-5 h-5" />
         </button>
-        <h1 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-[#edf0f5] truncate whitespace-nowrap">
+        <h1 title={SECTION_TITLES[activeSection]} className="text-base sm:text-lg font-semibold text-slate-900 dark:text-[#edf0f5] truncate whitespace-nowrap">
           {SECTION_TITLES[activeSection]}
         </h1>
       </div>
