@@ -148,7 +148,7 @@ export function MachinesView({
                   )}
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-3 pt-4 border-t border-slate-100 dark:border-[#202632]">
+                <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-slate-100 dark:border-[#202632]">
                   <div>
                     <div className="text-xs text-slate-500 dark:text-[#8b96aa]">سرعت برش</div>
                     <div className="mt-1 text-sm font-semibold tabular-nums text-slate-900 dark:text-[#edf0f5]" dir="ltr">
