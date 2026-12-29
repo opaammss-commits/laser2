@@ -1,0 +1,6 @@
+{
+  "name": "LaserCalc",
+  "description": "نرم‌افزار دسکتاپ مدیریت کارگاه برش و حکاکی لیزر CO2 با نمایش و محاسبه فایل‌های DXF، مدیریت سفارش‌ها، انبار مواد، مشتریان، دستگاه‌ها و امور مالی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
