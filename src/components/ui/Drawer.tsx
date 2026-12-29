@@ -68,10 +68,19 @@ export function Drawer({ open, onClose, title, subtitle, children }: DrawerProps
       }
     };
 
+    const handleFocusIn = (event: FocusEvent) => {
+      if (!(event.target instanceof Node) || !drawerRef.current?.contains(event.target)) {
+        const firstFocusable = drawerRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
+        (firstFocusable ?? drawerRef.current)?.focus();
+      }
+    };
+
     window.addEventListener('keydown', handleKey);
+    document.addEventListener('focusin', handleFocusIn);
     return () => {
       window.cancelAnimationFrame(focusFrame);
       window.removeEventListener('keydown', handleKey);
+      document.removeEventListener('focusin', handleFocusIn);
       document.body.style.overflow = previousOverflow;
       previousFocus?.focus();
     };
