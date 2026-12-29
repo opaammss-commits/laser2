@@ -164,8 +164,8 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await customerButton.click();
     const drawer = page.getByRole('dialog');
     await expect(drawer).toBeVisible();
-    const overlay = page.locator('div.fixed.inset-0.z-50.flex.justify-end').filter({ has: drawer });
-    await overlay.click({ position: { x: 400, y: 300 }, force: true });
+    const overlay = page.getByTestId('drawer-backdrop');
+    await overlay.click({ position: { x: 400, y: 300 } });
     await expect(drawer).toHaveCount(0);
 
     await customerButton.click();
@@ -314,6 +314,19 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await filters.getByRole('button', { name: /کم‌موجودی/ }).click();
     await expect(page.getByText('پلکسی‌گلاس مشکی براق ۳ میل')).toBeVisible();
     await expect(page.getByText('MDF خام ۳ میل')).toHaveCount(0);
+  });
+
+  test('closes a modal when its backdrop is clicked', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت مشتریان/ }).click();
+    const trigger = page.getByRole('button', { name: 'افزودن مشتری' });
+    await trigger.click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await page.getByTestId('modal-backdrop').click({ position: { x: 10, y: 300 } });
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
   });
 
   test('traps modal keyboard focus, closes with Escape, and restores the trigger focus', async ({ page }) => {
