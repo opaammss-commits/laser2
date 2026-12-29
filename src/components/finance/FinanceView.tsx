@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -44,6 +44,7 @@ export function FinanceView({
   onAddTransaction,
   onDeleteTransaction,
 }: FinanceViewProps) {
+  const fieldId = useId();
   const [activeTab, setActiveTab] = useState<FinanceTab>('overview');
   const [reportPeriod, setReportPeriod] = useState<'monthly' | 'yearly'>('monthly');
   const [hoveredBarIndex, setHoveredBarIndex] = useState<number | null>(null);
@@ -229,7 +230,7 @@ export function FinanceView({
 
       {/* Sub-navigation & Quick Entry Buttons */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-[#11151c] border border-slate-200 dark:border-[#222834] overflow-x-auto">
+        <div role="group" aria-label="بخش‌های امور مالی" className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-[#11151c] border border-slate-200 dark:border-[#222834] overflow-x-auto">
           {[
             { id: 'overview' as FinanceTab, label: 'گزارش‌های ماهانه و سالانه' },
             { id: 'transactions' as FinanceTab, label: 'تراکنش‌های درآمد و هزینه' },
@@ -239,6 +240,7 @@ export function FinanceView({
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
+              aria-pressed={activeTab === tab.id}
               className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 activeTab === tab.id
                   ? 'bg-white dark:bg-[#1e2633] text-slate-900 dark:text-white shadow-sm'
@@ -291,10 +293,11 @@ export function FinanceView({
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#0f131a] border border-slate-200 dark:border-[#222834]">
+              <div role="group" aria-label="بازه گزارش مالی" className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#0f131a] border border-slate-200 dark:border-[#222834]">
                 <button
                   type="button"
                   onClick={() => setReportPeriod('monthly')}
+                  aria-pressed={reportPeriod === 'monthly'}
                   className={`px-3 py-1 rounded-md text-xs font-medium cursor-pointer ${
                     reportPeriod === 'monthly'
                       ? 'bg-white dark:bg-[#1e2633] text-slate-900 dark:text-white shadow-sm'
@@ -306,6 +309,7 @@ export function FinanceView({
                 <button
                   type="button"
                   onClick={() => setReportPeriod('yearly')}
+                  aria-pressed={reportPeriod === 'yearly'}
                   className={`px-3 py-1 rounded-md text-xs font-medium cursor-pointer ${
                     reportPeriod === 'yearly'
                       ? 'bg-white dark:bg-[#1e2633] text-slate-900 dark:text-white shadow-sm'
@@ -410,7 +414,7 @@ export function FinanceView({
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-[#11151c] border border-slate-200 dark:border-[#222834]">
+              <div role="group" aria-label="فیلتر نوع تراکنش" className="flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-[#11151c] border border-slate-200 dark:border-[#222834]">
                 {[
                   { id: 'all' as const, label: 'همه' },
                   { id: 'income' as const, label: 'درآمدها' },
@@ -420,6 +424,7 @@ export function FinanceView({
                     key={opt.id}
                     type="button"
                     onClick={() => setTxFilterType(opt.id)}
+                    aria-pressed={txFilterType === opt.id}
                     className={`px-3 py-1 rounded-md text-xs font-medium cursor-pointer ${
                       txFilterType === opt.id
                         ? 'bg-white dark:bg-[#1e2633] text-slate-900 dark:text-white shadow-sm'
@@ -433,6 +438,7 @@ export function FinanceView({
 
               {txFilterType === 'expense' && (
                 <select
+                  aria-label="فیلتر دسته‌بندی هزینه"
                   value={txCategoryFilter}
                   onChange={(e) => setTxCategoryFilter(e.target.value)}
                   className="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2a3240] bg-white dark:bg-[#141820] text-xs text-slate-700 dark:text-[#cbd3e1]"
@@ -451,6 +457,7 @@ export function FinanceView({
               <Search className="w-4 h-4 text-slate-400 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
+                aria-label="جستجو در عنوان و توضیحات تراکنش‌ها"
                 value={txSearch}
                 onChange={(e) => setTxSearch(e.target.value)}
                 placeholder="جستجو در تراکنش‌ها..."
@@ -463,8 +470,8 @@ export function FinanceView({
             {filteredTransactions.length === 0 ? (
               <EmptyState
                 icon={<ArrowDownLeft className="w-5 h-5" />}
-                title="تراکنشی پیدا نشد"
-                description="فیلتر را تغییر دهید یا یک درآمد یا هزینه جدید ثبت کنید."
+                title={transactions.length === 0 ? "هنوز تراکنشی ثبت نشده است" : "تراکنشی با این فیلتر پیدا نشد"}
+                description={transactions.length === 0 ? "برای شروع، درآمد یا هزینه جدید ثبت کنید." : "عبارت جستجو یا فیلترهای انتخاب‌شده را تغییر دهید."}
               />
             ) : (
               <div className="overflow-x-auto">
@@ -520,7 +527,7 @@ export function FinanceView({
                             type="button"
                             onClick={() => setDeleteTarget(tx)}
                             className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-500/10 dark:hover:text-rose-400 cursor-pointer"
-                            aria-label="حذف تراکنش"
+                            aria-label={`حذف تراکنش ${tx.title}`}
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -546,6 +553,9 @@ export function FinanceView({
               درآمد سفارش − هزینه مواد − هزینه خدمات لیزر − سایر هزینه‌های سفارش = سود واقعی سفارش
             </p>
           </div>
+          {profitabilityRows.length === 0 ? (
+            <EmptyState icon={<ArrowDownLeft className="w-5 h-5" />} title="سفارشی برای نمایش سودآوری وجود ندارد" description="پس از ثبت سفارش، گزارش سودآوری آن در این بخش نمایش داده می‌شود." />
+          ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-start border-collapse min-w-[860px]">
               <thead>
@@ -606,6 +616,7 @@ export function FinanceView({
               </tbody>
             </table>
           </div>
+          )}
         </div>
       )}
 
@@ -619,10 +630,9 @@ export function FinanceView({
         <form onSubmit={handleSubmitTransaction} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
-                مبلغ (تومان)
-              </label>
+              <label htmlFor={`${fieldId}-amount`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">مبلغ (تومان)</label>
               <input
+                id={`${fieldId}-amount`}
                 type="number"
                 required
                 min={1000}
@@ -634,10 +644,9 @@ export function FinanceView({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
-                تاریخ
-              </label>
+              <label htmlFor={`${fieldId}-date`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">تاریخ</label>
               <input
+                id={`${fieldId}-date`}
                 type="date"
                 required
                 value={date}
@@ -649,11 +658,11 @@ export function FinanceView({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
-              عنوان تراکنش
-            </label>
+            <label htmlFor={`${fieldId}-title`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">عنوان تراکنش</label>
             <input
+              id={`${fieldId}-title`}
               type="text"
+              maxLength={120}
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -668,10 +677,9 @@ export function FinanceView({
 
           {modalType === 'expense' ? (
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
-                دسته‌بندی هزینه
-              </label>
+              <label htmlFor={`${fieldId}-expense-category`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">دسته‌بندی هزینه</label>
               <select
+                id={`${fieldId}-expense-category`}
                 value={expenseCategory}
                 onChange={(e) => setExpenseCategory(e.target.value as ExpenseCategory)}
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm text-slate-900 dark:text-[#edf0f5]"
@@ -686,10 +694,9 @@ export function FinanceView({
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
-                  نوع دریافتی
-                </label>
+                <label htmlFor={`${fieldId}-payment-type`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">نوع دریافتی</label>
                 <select
+                  id={`${fieldId}-payment-type`}
                   value={paymentType}
                   onChange={(e) => setPaymentType(e.target.value as PaymentMethodType)}
                   className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm text-slate-900 dark:text-[#edf0f5]"
@@ -702,10 +709,9 @@ export function FinanceView({
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
-                  مشتری (اختیاری)
-                </label>
+                <label htmlFor={`${fieldId}-customer`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">مشتری (اختیاری)</label>
                 <select
+                  id={`${fieldId}-customer`}
                   value={customerId}
                   onChange={(e) => setCustomerId(e.target.value)}
                   className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm text-slate-900 dark:text-[#edf0f5]"
@@ -719,10 +725,9 @@ export function FinanceView({
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
-                  ارتباط با سفارش (اختیاری)
-                </label>
+                <label htmlFor={`${fieldId}-order`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">ارتباط با سفارش (اختیاری)</label>
                 <select
+                  id={`${fieldId}-order`}
                   value={orderId}
                   onChange={(e) => setOrderId(e.target.value)}
                   className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm text-slate-900 dark:text-[#edf0f5]"
@@ -741,11 +746,11 @@ export function FinanceView({
           )}
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
-              توضیحات (اختیاری)
-            </label>
+            <label htmlFor={`${fieldId}-description`} className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">توضیحات (اختیاری)</label>
             <input
+              id={`${fieldId}-description`}
               type="text"
+              maxLength={500}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm text-slate-900 dark:text-[#edf0f5]"
