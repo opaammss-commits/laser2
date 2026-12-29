@@ -14,7 +14,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Shared layout (Sidebar, Header) and common UI primitives exist.
 - [ ] Verify dependency installation, TypeScript, production build, and desktop-sized runtime.
 - [ ] Confirm the Tauri host integration boundary and avoid browser-only assumptions where Tauri APIs are required.
-- [ ] Document screen ownership, shared props, and mock-to-backend adapter contracts.
+- [x] Document screen ownership, shared props, and mock-to-backend adapter contracts.
 
 ## B. Dashboard
 - [x] KPI/summary and workshop activity surfaces exist.
@@ -187,3 +187,8 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - Responsive/RTL audit follow-up (2026-12-29): completed narrow-screen stacking for the DXF material-consumption form, inventory material-detail cards, and machine speed summaries. Static source review only; runtime viewport verification remains pending.
 
 - Theme consistency static audit (2026-12-29): reviewed the shared shell, dialogs, drawer, toast, and all seven screens for light/dark class parity. Search-field icons in Orders, Customers, Inventory, and Finance now use a muted dark-theme color token rather than inheriting the light-theme slate shade. Dark/light visual contrast and component parity still require manual runtime verification.
+
+
+### Screen ownership and adapter contract inventory (2026-12-29)
+
+Added `docs/UI_SCREEN_OWNERSHIP_AND_ADAPTER_CONTRACTS.md` documenting the seven screen owners, App-level state ownership, current callback/data boundaries, mock-to-backend adapter strategy, and the unimplemented Tauri integration boundary. This is a source-based documentation milestone only; it does not mark backend, native file-picker, or runtime integration as complete.
