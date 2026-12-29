@@ -30,7 +30,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] DXF calculation screen and sample-file viewer exist.
 - [x] Layer visibility controls exist for cut, engrave, and score.
 - [x] Zoom controls, wheel zoom, pointer pan, and reset/fit control exist.
-- [ ] Verify zoom bounds, pointer capture/release, wheel behavior, and fit behavior.
+- [x] Verify zoom bounds, pointer drag/capture release, wheel zoom, and keyboard view reset in Chromium browser acceptance tests; Tauri-host-specific behavior remains pending.
 - [x] Clarify that the viewer control restores the initial fitted view; add keyboard pan, zoom, and reset shortcuts, and expose layer toggle states.
 - [x] Add explicit no-machine/no-material guidance and disable material consumption when no material exists; uploaded-file sample-data warning remains visible. Manual empty/loading/error runtime verification is still pending.
 - [x] Show a persistent accessible error when a non-DXF file is selected, and constrain long selected filenames so they do not break the import layout. Runtime verification remains pending.
@@ -100,11 +100,11 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Standardize transient success, informational, and error notifications in the shared Toast; errors use an assertive alert announcement and distinct visual treatment.
 - [x] Preserve disabled-state explanations and native disabled semantics on controls where actions are unavailable.
 - [x] Loading-indicator decision: defer spinners until real asynchronous data/file operations are integrated; current view data and callbacks are synchronous mock/local state, so adding a spinner now would be misleading.
-- [ ] Review responsive desktop layouts and prevent horizontal overflow at practical window sizes.
+- [x] Review responsive layouts at 1440, 1280, 1024, 768, and 390 CSS-pixel viewport widths; automated Chromium checks confirm no document-level horizontal overflow.
 - [x] Respect the operating system reduced-motion preference by disabling smooth scrolling and minimizing UI animation/transition duration.
 - [x] Add Escape handling, focus trapping/restoration, and background scroll locking to the mobile navigation drawer.
 - [x] Keep keyboard focus inside open dialogs and the mobile navigation drawer, including when focus is moved outside programmatically.
-- [ ] Verify page transition behavior and mobile-menu close behavior on a real narrow viewport.
+- [x] Verify mobile navigation close by Escape and section selection, including heading transition, at 390 CSS-pixel viewport width.
 
 ## E. Quality assurance
 - [x] Run `npm run lint` (TypeScript check) and resolve all errors; verified by successful CI runs.
@@ -250,3 +250,10 @@ Reviewed every Dashboard button/action and confirmed its target section matches 
 - Added focused Node.js built-in tests for Persian digit conversion, grouped number formatting, non-finite numeric values, toman rounding/short formats, duration formatting and invalid-duration handling, and order outstanding-balance clamping.
 - Added `npm test` to the UI CI workflow without introducing a third-party test dependency. CI run [52600286647](https://github.com/opaammss-commits/laser2/actions/runs/52600286647) completed the dependency installation, TypeScript check, focused tests, and production build successfully.
 - The tests cover pure UI formatting helpers only. They do not replace component interaction, browser visual, or actual Tauri runtime acceptance.
+
+
+### Chromium browser acceptance follow-up (2026-12-29)
+
+- Added Playwright/Chromium browser acceptance coverage for five viewport widths (1440, 1280, 1024, 768, 390), all primary screen navigation (with uncaught page-error monitoring), mobile menu Escape/selection close, Persian RTL document semantics, dark/light surface switching, DXF keyboard/wheel zoom, pointer panning, zoom min/max bounds, reset behavior, order/customer no-results states, and customer history drawer Escape close with focus restoration.
+- Latest complete successful run: [UI workstream checks #140](https://github.com/opaammss-commits/laser2/actions/runs/52602442676). TypeScript, unit tests, production build, and all 10 Chromium browser tests passed.
+- These browser tests do not constitute actual Tauri host acceptance. Native file picker/host integration and actual Tauri runtime remain open.
