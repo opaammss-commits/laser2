@@ -155,13 +155,16 @@ export function CustomersView({
                   ({ customer, ordersCount, totalPurchases, outstandingBalance }) => (
                     <tr
                       key={customer.id}
-                      onClick={() => setSelectedCustomer(customer)}
-                      className="hover:bg-slate-50/80 dark:hover:bg-[#181e28] transition-colors cursor-pointer"
+                      className="hover:bg-slate-50/80 dark:hover:bg-[#181e28] transition-colors"
                     >
                       <td className="py-3.5 px-4">
-                        <div className="font-medium text-slate-900 dark:text-[#edf0f5]">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedCustomer(customer)}
+                          className="text-start font-medium text-slate-900 dark:text-[#edf0f5] hover:text-amber-700 dark:hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+                        >
                           {customer.name}
-                        </div>
+                        </button>
                         {customer.notes && (
                           <div className="text-xs text-slate-400 dark:text-[#768298] truncate max-w-[260px]">
                             {customer.notes}
@@ -188,7 +191,6 @@ export function CustomersView({
                       </td>
                       <td
                         className="py-3.5 px-4 whitespace-nowrap"
-                        onClick={(e) => e.stopPropagation()}
                       >
                         <div className="flex items-center justify-end gap-1">
                           <button
