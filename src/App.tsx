@@ -84,7 +84,7 @@ export default function App() {
     };
   }, []);
 
-  const notify = useCallback((text: string, tone: 'success' | 'info' = 'success') => {
+  const notify = useCallback((text: string, tone: 'success' | 'info' | 'error' = 'success') => {
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     setToast({ id: Date.now(), text, tone });
     toastTimerRef.current = window.setTimeout(() => {
