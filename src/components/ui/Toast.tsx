@@ -27,7 +27,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
         ) : (
           <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
         )}
-        <span className="text-xs leading-5 font-medium">{toast.text}</span>
+        <span className="min-w-0 break-words text-xs leading-5 font-medium">{toast.text}</span>
         <button
           type="button"
           onClick={onDismiss}
