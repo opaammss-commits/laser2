@@ -17,7 +17,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
   const isInfo = toast.tone === 'info';
 
   return (
-    <div className="fixed bottom-5 start-5 z-[60] max-w-sm">
+    <div className="fixed bottom-5 start-5 z-[60] max-w-sm" role="status" aria-live="polite" aria-atomic="true">
       <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-slate-200 dark:border-[#2e3748] bg-white dark:bg-[#181d27] text-slate-900 dark:text-[#edf0f5] shadow-xl shadow-black/25">
         {isInfo ? (
           <Info className="w-4 h-4 text-sky-500 shrink-0" />
