@@ -16,6 +16,8 @@ export function Drawer({ open, onClose, title, subtitle, children }: DrawerProps
   const drawerRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const subtitleId = useId();
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!open) return;
@@ -34,7 +36,7 @@ export function Drawer({ open, onClose, title, subtitle, children }: DrawerProps
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -67,7 +69,7 @@ export function Drawer({ open, onClose, title, subtitle, children }: DrawerProps
       document.body.style.overflow = previousOverflow;
       previousFocus?.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
