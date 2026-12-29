@@ -62,10 +62,16 @@ export function MachinesView({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return;
+    const trimmedName = name.trim();
+    if (!trimmedName) {
+      const nameInput = e.currentTarget.elements.namedItem(`${fieldId}-name`) as HTMLInputElement | null;
+      nameInput?.setCustomValidity('نام دستگاه را وارد کنید؛ فاصله خالی قابل قبول نیست.');
+      nameInput?.reportValidity();
+      return;
+    }
     onSaveMachine({
       id: editing?.id,
-      name: name.trim(),
+      name: trimmedName,
       workWidthCm: Math.max(10, workWidthCm),
       workHeightCm: Math.max(10, workHeightCm),
       powerWatts: Math.max(10, powerWatts),
@@ -80,9 +86,16 @@ export function MachinesView({
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-slate-500 dark:text-[#8b96aa]">
-          مشخصات ساده دستگاه‌های لیزر کارگاه را برای محاسبه سریع زمان برش ذخیره کنید.
-        </p>
+        <div className="min-w-0">
+          <p className="text-sm text-slate-500 dark:text-[#8b96aa]">
+            مشخصات ساده دستگاه‌های لیزر کارگاه را برای محاسبه سریع زمان برش ذخیره کنید.
+          </p>
+          {machines.length > 0 && (
+            <p className="mt-1 text-xs text-slate-500 dark:text-[#778398]">
+              برای محاسبات DXF، دستگاهی که با نشان «پیش‌فرض» مشخص شده استفاده می‌شود.
+            </p>
+          )}
+        </div>
         <button
           type="button"
           onClick={openNew}
@@ -130,7 +143,7 @@ export function MachinesView({
                   </div>
                   {machine.isDefault && (
                     <span className="text-xs font-medium text-amber-600 dark:text-amber-400 shrink-0 whitespace-nowrap">
-                      پیش‌فرض
+                      دستگاه پیش‌فرض
                     </span>
                   )}
                 </div>
@@ -188,13 +201,18 @@ export function MachinesView({
                     disabled={machines.length <= 1}
                     onClick={() => setDeleteTarget(machine)}
                     className="p-1.5 rounded-md text-slate-500 hover:text-rose-600 hover:bg-rose-500/10 dark:text-[#8b96aa] dark:hover:text-rose-400 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
-                    title="حذف دستگاه"
-                    aria-label={`حذف دستگاه ${machine.name}`}
+                    title={machines.length <= 1 ? 'برای حفظ حداقل یک دستگاه، امکان حذف آخرین دستگاه وجود ندارد.' : 'حذف دستگاه'}
+                    aria-label={machines.length <= 1 ? `حذف دستگاه ${machine.name}؛ حذف آخرین دستگاه مجاز نیست` : `حذف دستگاه ${machine.name}`}
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               </div>
+              {machines.length <= 1 && (
+                <p className="mt-2 text-[11px] text-slate-500 dark:text-[#778398] text-left">
+                  برای حفظ حداقل یک پروفایل، آخرین دستگاه قابل حذف نیست.
+                </p>
+              )}
             </div>
           ))}
         </div>
@@ -205,6 +223,7 @@ export function MachinesView({
         open={formOpen}
         onClose={() => setFormOpen(false)}
         title={editing ? 'ویرایش پروفایل دستگاه' : 'افزودن دستگاه جدید'}
+        description="مقادیر را مطابق مشخصات دستگاه کارگاه وارد کنید. واحد سرعت mm/s است."
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -215,7 +234,10 @@ export function MachinesView({
               maxLength={100}
               required
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                e.currentTarget.setCustomValidity('');
+                setName(e.target.value);
+              }}
               placeholder="مثلاً: لیزر CO2 مدل 1390"
               className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm text-slate-900 dark:text-[#edf0f5]"
             />
@@ -228,6 +250,7 @@ export function MachinesView({
                 id={`${fieldId}-width`}
                 type="number"
                 min={10}
+                step={1}
                 value={workWidthCm}
                 onChange={(e) => setWorkWidthCm(Number(e.target.value) || 10)}
                 dir="ltr"
@@ -240,6 +263,7 @@ export function MachinesView({
                 id={`${fieldId}-height`}
                 type="number"
                 min={10}
+                step={1}
                 value={workHeightCm}
                 onChange={(e) => setWorkHeightCm(Number(e.target.value) || 10)}
                 dir="ltr"
@@ -255,6 +279,7 @@ export function MachinesView({
                 id={`${fieldId}-power`}
                 type="number"
                 min={10}
+                step={1}
                 value={powerWatts}
                 onChange={(e) => setPowerWatts(Number(e.target.value) || 10)}
                 dir="ltr"
@@ -273,6 +298,7 @@ export function MachinesView({
                 id={`${fieldId}-cut-speed`}
                 type="number"
                 min={1}
+                step="any"
                 value={cutSpeedMmPerSec}
                 onChange={(e) => setCutSpeedMmPerSec(Number(e.target.value) || 1)}
                 dir="ltr"
@@ -288,6 +314,7 @@ export function MachinesView({
                 id={`${fieldId}-engrave-speed`}
                 type="number"
                 min={10}
+                step="any"
                 value={engraveSpeedMmPerSec}
                 onChange={(e) => setEngraveSpeedMmPerSec(Number(e.target.value) || 10)}
                 dir="ltr"
@@ -309,7 +336,7 @@ export function MachinesView({
             />
           </div>
 
-          <label className="flex items-center gap-2.5 text-sm text-slate-700 dark:text-[#cbd3e1] cursor-pointer">
+          <label className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-[#cbd3e1] cursor-pointer">
             <input
               type="checkbox"
               checked={isDefault}
