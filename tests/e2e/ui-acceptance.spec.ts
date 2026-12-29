@@ -275,7 +275,7 @@ test.describe('LaserCalc UI browser acceptance', () => {
     const amount = financeDialog.getByLabel('مبلغ (تومان)');
     await amount.fill('0');
     expect(await amount.evaluate((element) => (element as HTMLInputElement).checkValidity())).toBe(false);
-    await amount.fill('999999990000');
+    await amount.fill('999999991000');
     expect(await amount.evaluate((element) => (element as HTMLInputElement).checkValidity())).toBe(true);
 
     await page.keyboard.press('Escape');
