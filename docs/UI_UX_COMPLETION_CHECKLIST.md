@@ -44,7 +44,11 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 
 ### Customers
 - [x] Customer search, create/edit/delete, and order-history drawer exist.
-- [ ] Verify validation, phone presentation, history empty state, and long customer names.
+- [x] Customer search has an accessible name; create/edit fields are explicitly associated with labels.
+- [x] Customer name, phone, and notes fields expose appropriate autocomplete/input hints and practical maximum lengths.
+- [x] Empty customer list is distinguished from a search with no matches.
+- [x] Icon-only customer actions include the relevant customer name in their accessible labels.
+- [ ] Verify validation, phone presentation, history empty state, and long customer names at runtime.
 - [ ] Verify deletion confirmation and drawer behavior.
 
 ### Inventory
@@ -128,3 +132,5 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - Orders UI review: associated form labels with controls, added an accessible name to order search, exposed status filters as a named group with `aria-pressed`, and constrained payment entry to the current outstanding balance using native input validation. No order calculation or persistence logic was changed. Runtime interaction testing remains pending.
 
 - Orders empty-state review: the screen now distinguishes a first-use empty order list from a filtered/search result with no matches, with context-appropriate guidance. Runtime interaction testing remains pending.
+
+- Customers UI review: improved form label associations, phone keyboard/autocomplete hints, bounded text lengths, search naming, contextual names for icon-only actions, and first-use empty-state copy. No customer persistence or domain logic changed. Manual keyboard, validation, drawer, and delete-confirmation QA remains open.
