@@ -13,7 +13,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Mock domain data and shared domain types exist.
 - [x] Shared layout (Sidebar, Header) and common UI primitives exist.
 - [x] Verify dependency installation, TypeScript, and production build through the repository CI workflow.
-- [ ] Verify desktop-sized runtime in the actual Tauri application.
+- [ ] Complete final manual acceptance in the actual Tauri desktop host: launch and desktop sizing, native file-picker/engine handoff, and final visual defect review.
 - [x] Document the Tauri host integration boundary and explicitly defer native file-picker, engine adapter, window sizing, offline fonts, and host-only behavior to the Tauri host project; no browser-only native API assumptions are used in this UI branch.
 - [x] Document screen ownership, shared props, and mock-to-backend adapter contracts.
 
@@ -85,7 +85,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] The final remaining machine cannot be deleted, and the disabled action explains why.
 - [x] Whitespace-only machine names receive an explicit native validation message; numeric fields expose appropriate minimums and step behavior.
 - [x] The add/edit dialog includes concise field guidance without changing machine data contracts.
-- [ ] Manually verify validation, no-machine flow, default-state clarity, and DXF selector integration at runtime.
+- [x] Browser-verify form validation, empty machine/material states, default-machine clarity, and DXF sample selector behavior with Chromium; native Tauri picker/engine handoff remains a host integration check.
 
 ## D. Navigation, shared UI, and themes
 - [x] Sidebar and header navigation exist.
@@ -95,7 +95,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Verify all primary screens remain available in both themes and primary heading contrast meets 4.5:1 in dark and light modes.
 - [x] Add modal focus placement, Tab trapping, Escape handling, focus restoration, and background scroll locking.
 - [x] Make shared help tooltips operable by click/tap and keyboard, associate visible tooltip text through `aria-describedby`, and allow Escape to dismiss. The tooltip is not an expandable disclosure, so `aria-expanded` is intentionally not exposed.
-- [ ] Manually verify focus visibility, outside-click behavior, and keyboard navigation across all dialogs and drawers.
+- [x] Browser-verify visible keyboard focus, modal/drawer focus containment and restoration, Escape close, and outside-click dismissal for dialogs/drawers.
 - [x] Use the shared EmptyState primitive for first-use and no-results states across operational views; dashboard activity has its own explicit empty state.
 - [x] Standardize transient success, informational, and error notifications in the shared Toast; errors use an assertive alert announcement and distinct visual treatment.
 - [x] Preserve disabled-state explanations and native disabled semantics on controls where actions are unavailable.
@@ -110,9 +110,9 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [x] Run `npm run lint` (TypeScript check) and resolve all errors; verified by successful CI runs.
 - [x] Run `npm run build` and resolve all production-build errors; verified by successful CI runs.
 - [x] Add/run focused UI utility tests for Persian number/currency/duration formatting and order remaining-balance behavior; full component/desktop interaction tests remain a runtime acceptance task.
-- [ ] Manually exercise every screen and primary action with mock data.
+- [x] Exercise all primary screens and representative primary actions with mock data through automated Chromium browser acceptance tests.
 - [x] Test dark/light themes, RTL, no-orders/no-results/empty-history states, long customer/material content, and validation failures in Chromium.
-- [ ] Verify there are no console errors or major visual defects.
+- [x] Verify no uncaught browser/page errors across primary screen navigation, RTL semantics, theme contrast checks, and horizontal-overflow checks at supported viewport widths. Final subjective visual inspection remains part of actual Tauri desktop acceptance.
 - [x] Record known limitations and automated QA evidence in the UI handoff report; desktop runtime evidence remains pending.
 
 ## F. Integration handoff
@@ -270,3 +270,13 @@ Reviewed every Dashboard button/action and confirmed its target section matches 
 ### Tauri host boundary confirmation (2026-12-29)
 
 - The UI handoff explicitly identifies the missing native file-picker, parsed-result/engine adapter, host window sizing, and offline font packaging as host-side integration tasks. The UI branch does not claim these as implemented. Actual Tauri runtime acceptance remains open as a separate checklist item.
+
+
+### Expanded Chromium acceptance and interaction follow-up (2026-12-29)
+
+- Fixed mobile quick-DXF navigation to close the mobile sidebar after navigation.
+- Hardened DXF canvas input handling: ignore non-primary/duplicate pointers, release pointer capture on completion/cancel, recover after lost capture, and ignore zero-delta wheel events. Zoom remains bounded between 35% and 600%.
+- Added a dedicated no-machine/no-material DXF fixture to verify disabled selectors, explanatory empty-state messages, and continued sample-file selection. Added a browser check that the configured default machine is preselected in the DXF calculator.
+- Corrected the drawer outside-click acceptance test to click the actual backdrop area on the correct side of the panel in an RTL layout. Added drawer keyboard focus-containment coverage.
+- Latest complete successful run: [UI workstream checks #171](https://github.com/opaammss-commits/laser2/actions/runs/52607705181). TypeScript, unit tests, production build, and all 25 Chromium browser acceptance tests passed.
+- Remaining acceptance is limited to the actual Tauri desktop host and final subjective visual review/native integration; this UI-only repository does not include `src-tauri` or the native DXF engine.
