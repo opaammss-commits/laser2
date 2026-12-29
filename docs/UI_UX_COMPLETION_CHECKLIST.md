@@ -114,3 +114,5 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - Added accessible keyboard behavior to the mobile navigation drawer and `aria-current="page"` to the active navigation item. CI verification for this change is pending.
 
 - Added a global keyboard focus indicator so buttons, links, inputs, and selects without custom focus styling remain visibly focused. Visual contrast still needs manual verification in both themes.
+
+- Connected help tooltip text to its trigger using `aria-describedby`, so assistive technology can associate the explanation with the help control.
