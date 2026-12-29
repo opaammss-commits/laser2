@@ -96,6 +96,7 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 - [ ] Standardize loading, empty, error, disabled, and success states.
 - [ ] Review responsive desktop layouts and prevent horizontal overflow at practical window sizes.
 - [x] Add Escape handling, focus trapping/restoration, and background scroll locking to the mobile navigation drawer.
+- [x] Keep keyboard focus inside open dialogs and the mobile navigation drawer, including when focus is moved outside programmatically.
 - [ ] Verify page transition behavior and mobile-menu close behavior on a real narrow viewport.
 
 ## E. Quality assurance
