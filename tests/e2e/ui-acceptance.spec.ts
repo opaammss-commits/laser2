@@ -18,6 +18,9 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const pageErrors: string[] = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error') pageErrors.push(message.text());
+    });
     await page.goto('/');
 
     const sections = [
@@ -32,6 +35,7 @@ test.describe('LaserCalc UI browser acceptance', () => {
     for (const [navigationLabel, heading] of sections) {
       await page.getByRole('button', { name: new RegExp(navigationLabel) }).click();
       await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     }
     expect(pageErrors).toEqual([]);
   });
@@ -62,6 +66,23 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await page.getByRole('button', { name: /حالت روشن/ }).click();
     const lightSurface = await appSurface.evaluate((element) => getComputedStyle(element).backgroundColor);
     expect(lightSurface).not.toBe(darkSurface);
+
+    const contrastRatio = async () => appSurface.locator('h1').evaluate((element) => {
+      const parse = (value: string) => value.match(/[\\d.]+/g)!.slice(0, 3).map(Number);
+      const luminance = (value: string) => {
+        const [r, g, b] = parse(value).map((channel) => {
+          const normalized = channel / 255;
+          return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const foreground = luminance(getComputedStyle(element).color);
+      const background = luminance(getComputedStyle(element.parentElement!).backgroundColor);
+      return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+    });
+    expect(await contrastRatio()).toBeGreaterThanOrEqual(4.5);
+    await page.getByRole('button', { name: /حالت تیره/ }).click();
+    expect(await contrastRatio()).toBeGreaterThanOrEqual(4.5);
   });
 
   test('switches between dark and light themes', async ({ page }) => {
@@ -266,6 +287,40 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await filters.getByRole('button', { name: /کم‌موجودی/ }).click();
     await expect(page.getByText('پلکسی‌گلاس مشکی براق ۳ میل')).toBeVisible();
     await expect(page.getByText('MDF خام ۳ میل')).toHaveCount(0);
+  });
+
+  test('traps modal keyboard focus, closes with Escape, and restores the trigger focus', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت مشتریان/ }).click();
+    const trigger = page.getByRole('button', { name: 'افزودن مشتری' });
+    await trigger.click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Tab');
+    const focusInsideDialog = await dialog.evaluate((element) => element.contains(document.activeElement));
+    expect(focusInsideDialog).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
+
+  test('creates a long-named material without introducing horizontal overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /مدیریت مواد و انبار/ }).click();
+    await page.getByRole('button', { name: /افزودن متریال جدید/ }).click();
+    const dialog = page.getByRole('dialog');
+    const longName = 'ورق MDF روکش‌دار بسیار بلند برای آزمایش چیدمان جدول انبار و جلوگیری از بیرون‌زدگی محتوا';
+    await dialog.getByLabel('نام متریال').fill(longName);
+    await dialog.getByRole('button', { name: 'ذخیره متریال' }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.getByText(longName, { exact: true })).toBeVisible();
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+    }));
+    expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
   });
 
   test('shows a useful empty state when a customer search has no matches', async ({ page }) => {
