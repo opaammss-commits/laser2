@@ -134,7 +134,7 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await page.getByRole('button', { name: /مدیریت مشتریان/ }).click();
     await page.getByRole('button', { name: 'مهدی رضایی', exact: true }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
-    await page.mouse.click(10, 300);
+    await page.mouse.click(400, 300);
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 
