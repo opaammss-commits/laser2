@@ -178,3 +178,6 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 
 
 - Loading/error-state audit (2026-12-29): reviewed Dashboard, DXF, Orders, Customers, Inventory, Finance, Machines, and App-level notifications. The current UI has no asynchronous data-loading contract, so no artificial loading state was added. Shared Toast now supports success/info/error, with assertive announcement for errors. Runtime verification remains pending.
+
+
+- Responsive/RTL static audit (2026-12-29): confirmed the app shell uses min-width-safe flex content, the main tables are wrapped in horizontal scroll containers, and numeric/identifier fields explicitly set LTR direction. Narrow modal layouts exposed fixed multi-column groups in inventory forms/details and the finance transaction form; these now collapse to one column below the small-screen breakpoint. Full viewport-by-viewport visual verification remains pending.
