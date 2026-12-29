@@ -39,6 +39,7 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
   const dragStartRef = useRef<{ x: number; y: number; originX: number; originY: number } | null>(
     null,
   );
+  const activePointerIdRef = useRef<number | null>(null);
 
   const fitToScreen = useCallback(() => {
     setZoom(1);
@@ -90,14 +91,16 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
   };
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (e.deltaY === 0) return;
     e.preventDefault();
     const factor = e.deltaY < 0 ? 1.12 : 0.89;
     setZoom((z) => Math.min(6, Math.max(0.35, Number((z * factor).toFixed(2)))));
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || !e.isPrimary || activePointerIdRef.current !== null) return;
     e.currentTarget.setPointerCapture(e.pointerId);
+    activePointerIdRef.current = e.pointerId;
     setIsDragging(true);
     dragStartRef.current = {
       x: e.clientX,
@@ -117,14 +120,21 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
     });
   };
 
-  const handlePointerUp = () => {
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (activePointerIdRef.current !== null && activePointerIdRef.current !== e.pointerId) return;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    activePointerIdRef.current = null;
     setIsDragging(false);
     dragStartRef.current = null;
   };
 
   // Pointer capture can be lost when the window loses focus or the host
   // interrupts an interaction. Always leave the canvas in a usable state.
-  const handleLostPointerCapture = () => {
+  const handleLostPointerCapture = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (activePointerIdRef.current !== null && activePointerIdRef.current !== e.pointerId) return;
+    activePointerIdRef.current = null;
     setIsDragging(false);
     dragStartRef.current = null;
   };
