@@ -26,11 +26,11 @@ export function MachinesView({
   const [deleteTarget, setDeleteTarget] = useState<Machine | null>(null);
 
   const [name, setName] = useState('');
-  const [workWidthCm, setWorkWidthCm] = useState(130);
-  const [workHeightCm, setWorkHeightCm] = useState(90);
-  const [powerWatts, setPowerWatts] = useState(100);
-  const [cutSpeedMmPerSec, setCutSpeedMmPerSec] = useState(18);
-  const [engraveSpeedMmPerSec, setEngraveSpeedMmPerSec] = useState(280);
+  const [workWidthCm, setWorkWidthCm] = useState<number | ''>(130);
+  const [workHeightCm, setWorkHeightCm] = useState<number | ''>(90);
+  const [powerWatts, setPowerWatts] = useState<number | ''>(100);
+  const [cutSpeedMmPerSec, setCutSpeedMmPerSec] = useState<number | ''>(18);
+  const [engraveSpeedMmPerSec, setEngraveSpeedMmPerSec] = useState<number | ''>(280);
   const [isDefault, setIsDefault] = useState(false);
   const [notes, setNotes] = useState('');
 
@@ -72,11 +72,11 @@ export function MachinesView({
     onSaveMachine({
       id: editing?.id,
       name: trimmedName,
-      workWidthCm: Math.max(10, workWidthCm),
-      workHeightCm: Math.max(10, workHeightCm),
-      powerWatts: Math.max(10, powerWatts),
-      cutSpeedMmPerSec: Math.max(1, cutSpeedMmPerSec),
-      engraveSpeedMmPerSec: Math.max(10, engraveSpeedMmPerSec),
+      workWidthCm: Math.max(10, Number(workWidthCm)),
+      workHeightCm: Math.max(10, Number(workHeightCm)),
+      powerWatts: Math.max(10, Number(powerWatts)),
+      cutSpeedMmPerSec: Math.max(1, Number(cutSpeedMmPerSec)),
+      engraveSpeedMmPerSec: Math.max(10, Number(engraveSpeedMmPerSec)),
       isDefault,
       notes: notes.trim() || undefined,
     });
@@ -249,10 +249,11 @@ export function MachinesView({
               <input
                 id={`${fieldId}-width`}
                 type="number"
+                required
                 min={10}
                 step={1}
                 value={workWidthCm}
-                onChange={(e) => setWorkWidthCm(Number(e.target.value) || 10)}
+                onChange={(e) => setWorkWidthCm(e.target.value === '' ? '' : Number(e.target.value))}
                 dir="ltr"
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm font-mono tabular-nums text-slate-900 dark:text-[#edf0f5]"
               />
@@ -262,10 +263,11 @@ export function MachinesView({
               <input
                 id={`${fieldId}-height`}
                 type="number"
+                required
                 min={10}
                 step={1}
                 value={workHeightCm}
-                onChange={(e) => setWorkHeightCm(Number(e.target.value) || 10)}
+                onChange={(e) => setWorkHeightCm(e.target.value === '' ? '' : Number(e.target.value))}
                 dir="ltr"
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm font-mono tabular-nums text-slate-900 dark:text-[#edf0f5]"
               />
@@ -278,10 +280,11 @@ export function MachinesView({
               <input
                 id={`${fieldId}-power`}
                 type="number"
+                required
                 min={10}
                 step={1}
                 value={powerWatts}
-                onChange={(e) => setPowerWatts(Number(e.target.value) || 10)}
+                onChange={(e) => setPowerWatts(e.target.value === '' ? '' : Number(e.target.value))}
                 dir="ltr"
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm font-mono tabular-nums text-slate-900 dark:text-[#edf0f5]"
               />
@@ -297,10 +300,11 @@ export function MachinesView({
               <input
                 id={`${fieldId}-cut-speed`}
                 type="number"
+                required
                 min={1}
                 step="any"
                 value={cutSpeedMmPerSec}
-                onChange={(e) => setCutSpeedMmPerSec(Number(e.target.value) || 1)}
+                onChange={(e) => setCutSpeedMmPerSec(e.target.value === '' ? '' : Number(e.target.value))}
                 dir="ltr"
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm font-mono tabular-nums text-slate-900 dark:text-[#edf0f5]"
               />
@@ -313,10 +317,11 @@ export function MachinesView({
               <input
                 id={`${fieldId}-engrave-speed`}
                 type="number"
+                required
                 min={10}
                 step="any"
                 value={engraveSpeedMmPerSec}
-                onChange={(e) => setEngraveSpeedMmPerSec(Number(e.target.value) || 10)}
+                onChange={(e) => setEngraveSpeedMmPerSec(e.target.value === '' ? '' : Number(e.target.value))}
                 dir="ltr"
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-[#2b3342] bg-slate-50 dark:bg-[#0f131a] text-sm font-mono tabular-nums text-slate-900 dark:text-[#edf0f5]"
               />
