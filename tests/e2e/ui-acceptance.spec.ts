@@ -37,6 +37,13 @@ test.describe('LaserCalc UI browser acceptance', () => {
       await expect(page.getByRole('heading', { name: heading })).toBeVisible();
       await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     }
+
+    await page.getByRole('button', { name: /حالت روشن/ }).click();
+    for (const [navigationLabel, heading] of sections) {
+      await page.getByRole('button', { name: new RegExp(navigationLabel) }).click();
+      await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    }
     expect(pageErrors).toEqual([]);
   });
 
@@ -265,6 +272,19 @@ test.describe('LaserCalc UI browser acceptance', () => {
     const transactionTitle = financeDialog.getByLabel('عنوان تراکنش');
     await transactionTitle.fill('   ');
     expect(await transactionTitle.evaluate((element) => (element as HTMLInputElement).checkValidity())).toBe(false);
+    const amount = financeDialog.getByLabel('مبلغ (تومان)');
+    await amount.fill('0');
+    expect(await amount.evaluate((element) => (element as HTMLInputElement).checkValidity())).toBe(false);
+    await amount.fill('999999999990000');
+    expect(await amount.evaluate((element) => (element as HTMLInputElement).checkValidity())).toBe(true);
+
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: /مدیریت دستگاه‌ها/ }).click();
+    await page.getByRole('button', { name: /افزودن دستگاه جدید/ }).click();
+    const machineDialog = page.getByRole('dialog');
+    const machineWidth = machineDialog.getByLabel('عرض میز کار (cm)');
+    await machineWidth.fill('0');
+    expect(await machineWidth.evaluate((element) => (element as HTMLInputElement).checkValidity())).toBe(false);
   });
 
   test('shows the no-orders empty state after all mock orders are deleted', async ({ page }) => {
