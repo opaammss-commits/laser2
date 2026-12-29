@@ -440,7 +440,10 @@ export default function App() {
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           theme={theme}
           onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-          onQuickDxf={() => setActiveSection('dxf')}
+          onQuickDxf={() => {
+            setActiveSection('dxf');
+            setMobileMenuOpen(false);
+          }}
         />
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
