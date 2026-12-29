@@ -164,6 +164,12 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await customerButton.click();
     const drawer = page.getByRole('dialog');
     await expect(drawer).toBeVisible();
+    const overlay = page.locator('div.fixed.inset-0.z-50.flex.justify-end').filter({ has: drawer });
+    await overlay.click({ position: { x: 400, y: 300 }, force: true });
+    await expect(drawer).toHaveCount(0);
+
+    await customerButton.click();
+    await expect(drawer).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(drawer).toHaveCount(0);
     await expect(customerButton).toBeFocused();
