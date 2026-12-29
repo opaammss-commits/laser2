@@ -128,14 +128,16 @@ test.describe('LaserCalc UI browser acceptance', () => {
     await expect(page.getByText('سفارشی مطابق فیلتر پیدا نشد')).toBeVisible();
   });
 
-  test('opens the customer history drawer and closes it from outside', async ({ page }) => {
+  test('opens and closes the customer history drawer with Escape and restores focus', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await page.getByRole('button', { name: /مدیریت مشتریان/ }).click();
-    await page.getByRole('button', { name: 'مهدی رضایی', exact: true }).click();
+    const customerButton = page.getByRole('button', { name: 'مهدی رضایی', exact: true });
+    await customerButton.click();
     await expect(page.getByRole('dialog')).toBeVisible();
-    await page.mouse.click(400, 300);
+    await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(customerButton).toBeFocused();
   });
 
   test('shows a useful empty state when a customer search has no matches', async ({ page }) => {
