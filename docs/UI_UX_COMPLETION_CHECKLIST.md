@@ -73,7 +73,11 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 
 ### Machines
 - [x] Machine profiles, add/edit, default selection, and delete confirmation exist.
-- [ ] Verify validation, no-machine state, default-state clarity, and DXF selector integration.
+- [x] All seven machine form fields have associated labels and stable control IDs.
+- [x] Machine edit/delete actions expose contextual accessible names including the machine name.
+- [x] Machine form field grids adapt to narrow modal widths.
+- [x] Static review confirms the existing no-machine state and default-machine indicator remain present.
+- [ ] Manually verify validation, no-machine flow, default-state clarity, and DXF selector integration at runtime.
 
 ## D. Navigation, shared UI, and themes
 - [x] Sidebar and header navigation exist.
@@ -149,3 +153,6 @@ Legend: [x] exists in the current source; [ ] requires completion, verification,
 
 
 - Finance UI review: added accessible group names and selected states for section navigation, reporting period, and transaction filters; named search/category controls; associated all transaction form labels with fields; added contextual delete labels and distinct empty states for transactions and order profitability. No financial calculations, accounting rules, or persistence logic were changed. Manual runtime QA remains pending.
+
+
+- Machines UI review: added stable IDs and explicit label associations for all seven profile fields, contextual accessible names for edit/delete actions, and responsive single-column form layouts at narrow widths. Existing no-machine and default-machine states are preserved. No machine-selection or calculation logic was changed. Manual runtime QA remains pending.
