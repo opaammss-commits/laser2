@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import {
   ClipboardList,
   Cpu,
@@ -47,6 +48,62 @@ export function Sidebar({
   openOrdersCount,
   lowStockCount,
 }: SidebarProps) {
+  const mobileMenuRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusFrame = window.requestAnimationFrame(() => {
+      const first = mobileMenuRef.current?.querySelector<HTMLElement>(
+        'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      (first ?? mobileMenuRef.current)?.focus();
+    });
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onCloseMobile();
+        return;
+      }
+      if (event.key !== 'Tab' || !mobileMenuRef.current) return;
+
+      const focusable = Array.from(
+        mobileMenuRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.getClientRects().length > 0);
+
+      if (focusable.length === 0) {
+        event.preventDefault();
+        mobileMenuRef.current.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
+  }, [mobileOpen, onCloseMobile]);
+
   const handleSelect = (section: NavSection) => {
     onSelect(section);
     onCloseMobile();
@@ -102,6 +159,7 @@ export function Sidebar({
         <button
           type="button"
           onClick={() => handleSelect('dashboard')}
+          aria-current={activeSection === 'dashboard' ? 'page' : undefined}
           className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
             activeSection === 'dashboard'
               ? 'bg-amber-600/12 text-amber-700 dark:text-amber-400'
@@ -135,6 +193,7 @@ export function Sidebar({
               key={item.id}
               type="button"
               onClick={() => handleSelect(item.id)}
+              aria-current={isActive ? 'page' : undefined}
               className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 isActive
                   ? 'bg-amber-600/12 text-amber-700 dark:text-amber-400'
@@ -198,6 +257,11 @@ export function Sidebar({
           onClick={onCloseMobile}
         >
           <aside
+            ref={mobileMenuRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="منوی اصلی"
+            tabIndex={-1}
             className="w-64 max-w-[82vw] h-full shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
