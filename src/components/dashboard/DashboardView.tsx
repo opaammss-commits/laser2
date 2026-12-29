@@ -173,7 +173,7 @@ export function DashboardView({
                     className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-[#191f2a] transition-colors"
                   >
                     <div className="min-w-0">
-                      <div className="text-sm font-medium text-slate-900 dark:text-[#edf0f5] truncate">
+                      <div className="text-sm font-medium text-slate-900 dark:text-[#edf0f5] truncate" title={order.description}>
                         {order.description}
                       </div>
                       <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-[#8b96aa]">
