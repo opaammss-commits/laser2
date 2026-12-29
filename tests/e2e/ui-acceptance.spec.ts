@@ -68,7 +68,7 @@ test.describe('LaserCalc UI browser acceptance', () => {
     expect(lightSurface).not.toBe(darkSurface);
 
     const contrastRatio = async () => appSurface.locator('h1').evaluate((element) => {
-      const parse = (value: string) => value.match(/[\\d.]+/g)!.slice(0, 3).map(Number);
+      const parse = (value: string) => value.match(/[\d.]+/g)!.slice(0, 3).map(Number);
       const luminance = (value: string) => {
         const [r, g, b] = parse(value).map((channel) => {
           const normalized = channel / 255;
@@ -77,7 +77,7 @@ test.describe('LaserCalc UI browser acceptance', () => {
         return 0.2126 * r + 0.7152 * g + 0.0722 * b;
       };
       const foreground = luminance(getComputedStyle(element).color);
-      const background = luminance(getComputedStyle(element.parentElement!).backgroundColor);
+      const background = luminance(getComputedStyle(element.closest('#root > div')!).backgroundColor);
       return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
     });
     expect(await contrastRatio()).toBeGreaterThanOrEqual(4.5);
