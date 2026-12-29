@@ -765,7 +765,7 @@ export function InventoryView({
       >
         {detailTarget && (
           <div className="space-y-6">
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3.5 rounded-xl border border-slate-200 dark:border-[#252c38] bg-slate-50 dark:bg-[#0f131a]">
                 <div className="text-[11px] text-slate-500 dark:text-[#8b96aa]">ورق کامل</div>
                 <div className="mt-1 text-base font-bold tabular-nums text-slate-900 dark:text-[#edf0f5]">
