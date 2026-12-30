@@ -1,5 +1,6 @@
 import {
   ClipboardList,
+  Cloud,
   Cpu,
   FileCode2,
   Home,
@@ -22,6 +23,7 @@ interface SidebarProps {
   onCloseMobile: () => void;
   openOrdersCount: number;
   lowStockCount: number;
+  denavandErrorCount?: number;
 }
 
 const MANAGEMENT_ITEMS: {
@@ -46,6 +48,7 @@ export function Sidebar({
   onCloseMobile,
   openOrdersCount,
   lowStockCount,
+  denavandErrorCount = 0,
 }: SidebarProps) {
   const handleSelect = (section: NavSection) => {
     onSelect(section);
@@ -159,6 +162,32 @@ export function Sidebar({
             </button>
           );
         })}
+
+        <div className="my-2.5 mx-2 h-px bg-slate-200 dark:bg-[#222834]" />
+
+        <div className="px-3 pb-1 text-[11px] font-medium text-slate-400 dark:text-[#6e7a90]">
+          یکپارچه‌سازی
+        </div>
+
+        <button
+          type="button"
+          onClick={() => handleSelect('denavand')}
+          className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
+            activeSection === 'denavand'
+              ? 'bg-amber-600/12 text-amber-700 dark:text-amber-400'
+              : 'text-slate-600 dark:text-[#a5b0c2] hover:bg-slate-100 dark:hover:bg-[#1a202b] hover:text-slate-900 dark:hover:text-[#edf0f5]'
+          }`}
+        >
+          <span className="flex items-center gap-2.5 min-w-0">
+            <Cloud className="w-4 h-4 shrink-0" />
+            <span className="truncate">اتصال به DENAVAND</span>
+          </span>
+          {denavandErrorCount > 0 && (
+            <span className="text-xs tabular-nums text-rose-600 dark:text-rose-400 shrink-0">
+              {toPersianDigits(denavandErrorCount)}
+            </span>
+          )}
+        </button>
       </nav>
 
       {/* Theme Footer */}

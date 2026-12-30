@@ -55,8 +55,13 @@ export function InventoryView({
   const [editing, setEditing] = useState<MaterialItem | null>(null);
   const [stockTarget, setStockTarget] = useState<MaterialItem | null>(null);
   const [consumeTarget, setConsumeTarget] = useState<MaterialItem | null>(null);
-  const [detailTarget, setDetailTarget] = useState<MaterialItem | null>(null);
+  const [detailTargetId, setDetailTargetId] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<MaterialItem | null>(null);
+
+  const detailTarget = useMemo(
+    () => (detailTargetId ? materials.find((m) => m.id === detailTargetId) ?? null : null),
+    [materials, detailTargetId],
+  );
 
   // Material form state
   const [name, setName] = useState('');
@@ -316,7 +321,7 @@ export function InventoryView({
                   return (
                     <tr
                       key={item.id}
-                      onClick={() => setDetailTarget(item)}
+                      onClick={() => setDetailTargetId(item.id)}
                       className="hover:bg-slate-50/80 dark:hover:bg-[#181e28] transition-colors cursor-pointer"
                     >
                       <td className="py-3.5 px-4">
@@ -627,6 +632,12 @@ export function InventoryView({
       >
         {consumeTarget && (
           <form onSubmit={handleConfirmConsume} className="space-y-4">
+            {consumeTarget.fullSheets === 0 && (
+              <div className="p-3 rounded-lg border border-amber-500/35 bg-amber-500/8 text-xs leading-5 text-amber-800 dark:text-amber-300">
+                موجودی ورق کامل این متریال صفر است. این مصرف تنها به‌عنوان سابقه مصرف از تکه‌های باقی‌مانده ثبت می‌شود و تعداد ورق کامل تغییر نمی‌کند.
+              </div>
+            )}
+
             {/* Visual Proportional Sheet Preview */}
             <div className="p-4 rounded-xl border border-slate-200 dark:border-[#252c38] bg-slate-50 dark:bg-[#0f131a]">
               <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-[#8b96aa] mb-2">
@@ -728,7 +739,7 @@ export function InventoryView({
       {/* Material Remnants & Logs Drawer */}
       <Drawer
         open={Boolean(detailTarget)}
-        onClose={() => setDetailTarget(null)}
+        onClose={() => setDetailTargetId(null)}
         title={detailTarget?.name ?? ''}
         subtitle={
           detailTarget
@@ -827,7 +838,10 @@ export function InventoryView({
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
         onConfirm={() => {
-          if (deleteTarget) onDeleteMaterial(deleteTarget.id);
+          if (deleteTarget) {
+            if (detailTargetId === deleteTarget.id) setDetailTargetId(null);
+            onDeleteMaterial(deleteTarget.id);
+          }
         }}
         title="حذف متریال"
         message={

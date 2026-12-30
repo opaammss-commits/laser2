@@ -29,8 +29,13 @@ export function CustomersView({
   const [searchQuery, setSearchQuery] = useState('');
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Customer | null>(null);
-  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
+  const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Customer | null>(null);
+
+  const selectedCustomer = useMemo(
+    () => (selectedCustomerId ? customers.find((c) => c.id === selectedCustomerId) ?? null : null),
+    [customers, selectedCustomerId],
+  );
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -155,7 +160,7 @@ export function CustomersView({
                   ({ customer, ordersCount, totalPurchases, outstandingBalance }) => (
                     <tr
                       key={customer.id}
-                      onClick={() => setSelectedCustomer(customer)}
+                      onClick={() => setSelectedCustomerId(customer.id)}
                       className="hover:bg-slate-50/80 dark:hover:bg-[#181e28] transition-colors cursor-pointer"
                     >
                       <td className="py-3.5 px-4">
@@ -193,7 +198,7 @@ export function CustomersView({
                         <div className="flex items-center justify-end gap-1">
                           <button
                             type="button"
-                            onClick={() => setSelectedCustomer(customer)}
+                            onClick={() => setSelectedCustomerId(customer.id)}
                             className="p-1.5 rounded-md text-slate-500 hover:text-sky-600 hover:bg-sky-500/10 dark:text-[#8b96aa] dark:hover:text-sky-400 cursor-pointer"
                             title="مشاهده تاریخچه سفارش‌ها"
                             aria-label="مشاهده تاریخچه سفارش‌ها"
@@ -297,7 +302,7 @@ export function CustomersView({
       {/* Customer Order History Drawer */}
       <Drawer
         open={Boolean(selectedCustomer)}
-        onClose={() => setSelectedCustomer(null)}
+        onClose={() => setSelectedCustomerId(null)}
         title={selectedCustomer?.name ?? ''}
         subtitle={selectedCustomer ? `شماره تماس: ${selectedCustomer.phone}` : undefined}
       >
@@ -377,12 +382,20 @@ export function CustomersView({
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
         onConfirm={() => {
-          if (deleteTarget) onDeleteCustomer(deleteTarget.id);
+          if (deleteTarget) {
+            if (selectedCustomerId === deleteTarget.id) setSelectedCustomerId(null);
+            onDeleteCustomer(deleteTarget.id);
+          }
         }}
         title="حذف مشتری"
         message={
           deleteTarget
-            ? `آیا از حذف «${deleteTarget.name}» از فهرست مشتریان اطمینان دارید؟`
+            ? (() => {
+                const linkedCount = orders.filter((o) => o.customerId === deleteTarget.id).length;
+                return linkedCount > 0
+                  ? `آیا از حذف «${deleteTarget.name}» اطمینان دارید؟ این مشتری دارای ${toPersianDigits(linkedCount)} سفارش ثبت‌شده است و پس از حذف، نام مشتری در آن‌ها «نامشخص» نمایش داده می‌شود.`
+                  : `آیا از حذف «${deleteTarget.name}» از فهرست مشتریان اطمینان دارید؟`;
+              })()
             : ''
         }
       />

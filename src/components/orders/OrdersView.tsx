@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   ArrowDownUp,
   ClipboardList,
-  Globe,
+  Cloud,
   Pencil,
   Plus,
   Search,
@@ -35,6 +35,7 @@ interface OrdersViewProps {
     laserServiceCost: number;
   } | null;
   onClearPrefill?: () => void;
+  onOpenDenavand?: () => void;
 }
 
 const STATUS_FILTER_OPTIONS: { value: OrderStatus | 'all'; label: string }[] = [
@@ -55,6 +56,7 @@ export function OrdersView({
   onDeleteOrder,
   prefillOrder,
   onClearPrefill,
+  onOpenDenavand,
 }: OrdersViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<OrderStatus | 'all'>('all');
@@ -63,7 +65,6 @@ export function OrdersView({
 
   const [formOpen, setFormOpen] = useState(Boolean(prefillOrder));
   const [editingOrder, setEditingOrder] = useState<Order | null>(null);
-  const [denavandModalOpen, setDenavandModalOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Order | null>(null);
   const [paymentTarget, setPaymentTarget] = useState<Order | null>(null);
   const [paymentAmount, setPaymentAmount] = useState<number>(0);
@@ -192,14 +193,16 @@ export function OrdersView({
             <span>ثبت سفارش جدید</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => setDenavandModalOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-slate-300 dark:border-[#323c4e] bg-white dark:bg-[#141820] text-slate-800 dark:text-[#e2e7f0] hover:bg-slate-50 dark:hover:bg-[#1c2330] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            <Globe className="w-4 h-4 text-sky-600 dark:text-sky-400" />
-            <span>دریافت سفارش‌های سایت DENAVAND</span>
-          </button>
+          {onOpenDenavand && (
+            <button
+              type="button"
+              onClick={onOpenDenavand}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-slate-300 dark:border-[#323c4e] bg-white dark:bg-[#141820] text-slate-800 dark:text-[#e2e7f0] hover:bg-slate-50 dark:hover:bg-[#1c2330] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Cloud className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+              <span>مدیریت اتصال DENAVAND</span>
+            </button>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -488,11 +491,18 @@ export function OrdersView({
             </div>
           </div>
 
-          <div className="px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-[#0f131a] border border-slate-200 dark:border-[#222834] flex items-center justify-between text-xs">
-            <span className="text-slate-500 dark:text-[#8b96aa]">مانده حساب مشتری:</span>
-            <span className="font-semibold tabular-nums text-amber-600 dark:text-amber-400">
-              {formatToman(remainingPreview)}
-            </span>
+          <div className="px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-[#0f131a] border border-slate-200 dark:border-[#222834] space-y-1 text-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-slate-500 dark:text-[#8b96aa]">مانده حساب مشتری:</span>
+              <span className="font-semibold tabular-nums text-amber-600 dark:text-amber-400">
+                {formatToman(remainingPreview)}
+              </span>
+            </div>
+            {editingOrder && (
+              <p className="text-[11px] text-slate-500 dark:text-[#768298]">
+                برای ثبت پرداخت جدید یا تسویه کامل و ثبت خودکار در تراکنش‌های مالی، از دکمه پرداخت در جدول سفارش‌ها استفاده کنید.
+              </p>
+            )}
           </div>
 
           {/* Optional direct costs for order profitability */}
@@ -564,34 +574,6 @@ export function OrdersView({
         </form>
       </Modal>
 
-      {/* DENAVAND Integration Placeholder Modal */}
-      <Modal
-        open={denavandModalOpen}
-        onClose={() => setDenavandModalOpen(false)}
-        title="دریافت سفارش‌های سایت DENAVAND"
-        maxWidthClass="max-w-md"
-      >
-        <div className="space-y-4">
-          <div className="flex items-start gap-3">
-            <div className="p-2.5 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0">
-              <Globe className="w-5 h-5" />
-            </div>
-            <p className="text-sm leading-6 text-slate-600 dark:text-[#b4bece]">
-              این دکمه برای اتصال مستقیم به فروشگاه اینترنتی <strong dir="ltr">DENAVAND</strong> در نسخه بعدی آماده شده است. در حال حاضر فقط پیش‌نمایش رابط کاربری فعال است و ارتباطی با سرور سایت برقرار نمی‌شود.
-            </p>
-          </div>
-          <div className="flex justify-end pt-3 border-t border-slate-200 dark:border-[#252c38]">
-            <button
-              type="button"
-              onClick={() => setDenavandModalOpen(false)}
-              className="px-4 py-2 rounded-lg text-sm font-medium bg-slate-900 dark:bg-[#242c3b] text-white hover:bg-slate-800 dark:hover:bg-[#2e384b] cursor-pointer"
-            >
-              متوجه شدم
-            </button>
-          </div>
-        </div>
-      </Modal>
-
       {/* Record Payment Modal */}
       <Modal
         open={Boolean(paymentTarget)}
@@ -658,7 +640,9 @@ export function OrdersView({
         title="حذف سفارش"
         message={
           deleteTarget
-            ? `آیا از حذف سفارش «${deleteTarget.description}» اطمینان دارید؟ این عملیات قابل بازگشت نیست.`
+            ? deleteTarget.paidAmount > 0
+              ? `آیا از حذف سفارش «${deleteTarget.description}» اطمینان دارید؟ برای این سفارش مبلغ ${formatToman(deleteTarget.paidAmount)} پرداختی ثبت شده است و حذف سفارش، تراکنش‌های مالی قبلی را حذف نمی‌کند.`
+              : `آیا از حذف سفارش «${deleteTarget.description}» اطمینان دارید؟ این عملیات قابل بازگشت نیست.`
             : ''
         }
       />

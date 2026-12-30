@@ -52,11 +52,23 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
   const handleZoomIn = () => setZoom((z) => Math.min(6, Number((z * 1.25).toFixed(2))));
   const handleZoomOut = () => setZoom((z) => Math.max(0.35, Number((z / 1.25).toFixed(2))));
 
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    const factor = e.deltaY < 0 ? 1.12 : 0.89;
-    setZoom((z) => Math.min(6, Math.max(0.35, Number((z * factor).toFixed(2)))));
-  };
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.deltaY === 0) return;
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      setZoom((z) => Math.min(6, Math.max(0.35, Number((z * factor).toFixed(2)))));
+    };
+
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => {
+      el.removeEventListener('wheel', onWheel);
+    };
+  }, []);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
@@ -102,7 +114,7 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
                 key={layer}
                 type="button"
                 onClick={() => onToggleLayer(layer)}
-                className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
+                className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
                   active
                     ? 'bg-[#1a212e] border-[#313b4e] text-slate-100'
                     : 'bg-transparent border-transparent text-slate-500 hover:text-slate-300'
@@ -126,7 +138,7 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
           <button
             type="button"
             onClick={handleZoomOut}
-            className="p-1.5 rounded-md text-slate-300 hover:bg-[#1e2633] hover:text-white transition-colors cursor-pointer"
+            className="p-1.5 rounded-md text-slate-300 hover:bg-[#1e2633] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 transition-colors cursor-pointer"
             aria-label="کوچک‌نمایی"
             title="کوچک‌نمایی"
           >
@@ -141,7 +153,7 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
           <button
             type="button"
             onClick={handleZoomIn}
-            className="p-1.5 rounded-md text-slate-300 hover:bg-[#1e2633] hover:text-white transition-colors cursor-pointer"
+            className="p-1.5 rounded-md text-slate-300 hover:bg-[#1e2633] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 transition-colors cursor-pointer"
             aria-label="بزرگ‌نمایی"
             title="بزرگ‌نمایی"
           >
@@ -151,7 +163,7 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
           <button
             type="button"
             onClick={fitToScreen}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:bg-[#1e2633] hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:bg-[#1e2633] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             title="تطبیق با کادر نمایش"
           >
             <Maximize2 className="w-3.5 h-3.5" />
@@ -163,12 +175,11 @@ export function DxfCanvas({ file, visibleLayers, onToggleLayer }: DxfCanvasProps
       {/* Central Read-Only CAD Canvas */}
       <div
         ref={containerRef}
-        onWheel={handleWheel}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className={`relative flex-1 overflow-hidden select-none touch-none ${
+        className={`relative flex-1 overflow-hidden overscroll-contain select-none touch-none ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
         style={{

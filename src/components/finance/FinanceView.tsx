@@ -22,6 +22,7 @@ import {
   formatToman,
   getOrderRemaining,
   getTodayIso,
+  toPersianDigits,
 } from '../../utils/formatters';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
 import { EmptyState } from '../ui/EmptyState';
@@ -279,6 +280,9 @@ export function FinanceView({
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-[#edf0f5]">
                   مقایسه درآمد و هزینه کارگاه
                 </h3>
+                <p className="mt-0.5 text-[11px] text-slate-400 dark:text-[#6e7a90]">
+                  داده‌های این نمودار نمونه گزارشی دوره‌ای هستند و از مجموع تراکنش‌های بالا مستقل‌اند.
+                </p>
                 <div className="mt-1 flex items-center gap-4 text-xs text-slate-500 dark:text-[#8b96aa]">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-sm bg-sky-500" />
@@ -419,7 +423,10 @@ export function FinanceView({
                   <button
                     key={opt.id}
                     type="button"
-                    onClick={() => setTxFilterType(opt.id)}
+                    onClick={() => {
+                      setTxFilterType(opt.id);
+                      if (opt.id !== 'expense') setTxCategoryFilter('all');
+                    }}
                     className={`px-3 py-1 rounded-md text-xs font-medium cursor-pointer ${
                       txFilterType === opt.id
                         ? 'bg-white dark:bg-[#1e2633] text-slate-900 dark:text-white shadow-sm'
@@ -598,7 +605,7 @@ export function FinanceView({
                         {formatToman(profit)}
                       </div>
                       <div className="text-[11px] text-slate-400 dark:text-[#768298] tabular-nums">
-                        حاشیه سود: {marginPct}٪
+                        حاشیه سود: {toPersianDigits(marginPct)}٪
                       </div>
                     </td>
                   </tr>
@@ -736,6 +743,19 @@ export function FinanceView({
                       </option>
                     ))}
                 </select>
+                {(() => {
+                  const selectedOrder = orders.find((o) => o.id === orderId);
+                  if (!selectedOrder) return null;
+                  const rem = getOrderRemaining(selectedOrder.totalAmount, selectedOrder.paidAmount);
+                  if (amount > rem) {
+                    return (
+                      <p className="mt-1.5 text-[11px] text-amber-700 dark:text-amber-400">
+                        مبلغ واردشده از مانده حساب این سفارش ({formatToman(rem)}) بیشتر است.
+                      </p>
+                    );
+                  }
+                  return null;
+                })()}
               </div>
             </div>
           )}
@@ -783,7 +803,9 @@ export function FinanceView({
         title="حذف تراکنش"
         message={
           deleteTarget
-            ? `آیا از حذف تراکنش «${deleteTarget.title}» اطمینان دارید؟`
+            ? deleteTarget.orderId
+              ? `آیا از حذف تراکنش «${deleteTarget.title}» اطمینان دارید؟ توجه: حذف این تراکنش، مبلغ پرداخت‌شده ثبت‌شده در سفارش مرتبط را به‌طور خودکار تغییر نمی‌دهد.`
+              : `آیا از حذف تراکنش «${deleteTarget.title}» اطمینان دارید؟`
             : ''
         }
       />

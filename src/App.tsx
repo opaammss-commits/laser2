@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CustomersView } from './components/customers/CustomersView';
 import { DashboardView } from './components/dashboard/DashboardView';
+import { DenavandView } from './components/denavand/DenavandView';
 import { DxfCalculatorView } from './components/dxf/DxfCalculatorView';
 import { FinanceView } from './components/finance/FinanceView';
 import { InventoryView } from './components/inventory/InventoryView';
@@ -9,6 +10,7 @@ import { Sidebar } from './components/layout/Sidebar';
 import { MachinesView } from './components/machines/MachinesView';
 import { OrdersView } from './components/orders/OrdersView';
 import { Toast, type ToastMessage } from './components/ui/Toast';
+import { useDenavandModule } from './hooks/useDenavandModule';
 import {
   INITIAL_ACTIVITIES,
   INITIAL_CONSUMPTION_LOGS,
@@ -98,6 +100,12 @@ export default function App() {
       ...prev.slice(0, 11),
     ]);
   }, []);
+
+  const denavand = useDenavandModule({ onNotify: notify });
+  const denavandErrorCount = useMemo(
+    () => denavand.errors.filter((e) => !e.resolved).length,
+    [denavand.errors],
+  );
 
   // Derived summaries
   const openOrdersCount = useMemo(
@@ -427,6 +435,7 @@ export default function App() {
         onCloseMobile={() => setMobileMenuOpen(false)}
         openOrdersCount={openOrdersCount}
         lowStockCount={lowStockCount}
+        denavandErrorCount={denavandErrorCount}
       />
 
       <div className="flex-1 flex flex-col min-w-0">
@@ -472,6 +481,7 @@ export default function App() {
               onDeleteOrder={handleDeleteOrder}
               prefillOrder={orderPrefill}
               onClearPrefill={() => setOrderPrefill(null)}
+              onOpenDenavand={() => setActiveSection('denavand')}
             />
           )}
 
@@ -511,6 +521,33 @@ export default function App() {
               customers={customers}
               onAddTransaction={handleAddTransaction}
               onDeleteTransaction={handleDeleteTransaction}
+            />
+          )}
+
+          {activeSection === 'denavand' && (
+            <DenavandView
+              connectionState={denavand.connectionState}
+              settings={denavand.settings}
+              devices={denavand.devices}
+              categories={denavand.categories}
+              history={denavand.history}
+              errors={denavand.errors}
+              isBusy={denavand.isBusy}
+              onConnect={denavand.handleConnect}
+              onDisconnect={denavand.handleDisconnect}
+              onTestConnection={denavand.handleTestConnection}
+              onSyncNow={denavand.handleSyncNow}
+              onSyncCategory={denavand.handleSyncCategory}
+              onToggleCategoryAuto={denavand.handleToggleCategoryAuto}
+              onPauseSync={denavand.handlePauseSync}
+              onResumeSync={denavand.handleResumeSync}
+              onSaveSettings={denavand.handleSaveSettings}
+              onSubmitPairingCode={denavand.handleSubmitPairingCode}
+              onRetryError={denavand.handleRetryError}
+              onRetryAllErrors={denavand.handleRetryAllErrors}
+              onRenameDevice={denavand.handleRenameDevice}
+              onDisconnectDevice={denavand.handleDisconnectDevice}
+              onRevokeDevice={denavand.handleRevokeDevice}
             />
           )}
         </main>

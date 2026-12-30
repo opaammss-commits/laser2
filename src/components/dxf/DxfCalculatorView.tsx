@@ -18,6 +18,7 @@ import {
   formatDurationFromSeconds,
   formatNumber,
   formatToman,
+  toPersianDigits,
 } from '../../utils/formatters';
 import { Modal } from '../ui/Modal';
 import { Tooltip } from '../ui/Tooltip';
@@ -278,7 +279,7 @@ export function DxfCalculatorView({
           />
           {!fitsOnMachine && selectedMachine && (
             <p className="mt-2.5 text-xs text-amber-700 dark:text-amber-400">
-              توجه: ابعاد این فایل ({selectedFile.widthMm}×{selectedFile.heightMm} میلی‌متر) از میز کار دستگاه انتخاب‌شده ({selectedMachine.workWidthCm}×{selectedMachine.workHeightCm} سانتی‌متر) بزرگ‌تر است.
+              توجه: ابعاد این فایل ({toPersianDigits(selectedFile.widthMm)}×{toPersianDigits(selectedFile.heightMm)} میلی‌متر) از میز کار دستگاه انتخاب‌شده ({toPersianDigits(selectedMachine.workWidthCm)}×{toPersianDigits(selectedMachine.workHeightCm)} سانتی‌متر) بزرگ‌تر است.
             </p>
           )}
         </div>
@@ -311,7 +312,7 @@ export function DxfCalculatorView({
               >
                 {machines.map((m) => (
                   <option key={m.id} value={m.id}>
-                    {m.name} ({m.powerWatts}W)
+                    {m.name} ({toPersianDigits(m.powerWatts)} وات)
                   </option>
                 ))}
               </select>
@@ -333,7 +334,7 @@ export function DxfCalculatorView({
               >
                 {materials.map((mat) => (
                   <option key={mat.id} value={mat.id}>
-                    {mat.name} — موجودی: {mat.fullSheets} ورق
+                    {mat.name} — موجودی: {toPersianDigits(mat.fullSheets)} ورق
                   </option>
                 ))}
               </select>
@@ -470,11 +471,25 @@ export function DxfCalculatorView({
         title="ثبت مصرف مواد در انبار"
         description={
           selectedMaterial
-            ? `کسر قطعه مصرفی از موجودی ${selectedMaterial.name} (ابعاد ورق: ${selectedMaterial.sheetWidthCm}×${selectedMaterial.sheetHeightCm} سانتی‌متر)`
+            ? `کسر قطعه مصرفی از موجودی ${selectedMaterial.name} (ابعاد ورق: ${toPersianDigits(selectedMaterial.sheetWidthCm)}×${toPersianDigits(selectedMaterial.sheetHeightCm)} سانتی‌متر)`
             : undefined
         }
       >
         <form onSubmit={handleConfirmConsumption} className="space-y-4">
+          {selectedMaterial && selectedMaterial.fullSheets === 0 && (
+            <div className="p-3 rounded-lg border border-amber-500/35 bg-amber-500/8 text-xs leading-5 text-amber-800 dark:text-amber-300">
+              موجودی ورق کامل این متریال صفر است و این مورد فقط به‌عنوان سابقه مصرف ثبت می‌شود.
+            </div>
+          )}
+
+          {selectedMaterial &&
+            (consumeWidthCm > selectedMaterial.sheetWidthCm ||
+              consumeHeightCm > selectedMaterial.sheetHeightCm) && (
+              <div className="p-3 rounded-lg border border-rose-500/35 bg-rose-500/8 text-xs leading-5 text-rose-700 dark:text-rose-300">
+                ابعاد واردشده بزرگ‌تر از ابعاد یک ورق کامل ({toPersianDigits(selectedMaterial.sheetWidthCm)}×{toPersianDigits(selectedMaterial.sheetHeightCm)} سانتی‌متر) است. لطفاً ابعاد را اصلاح کنید.
+              </div>
+            )}
+
           <div>
             <label className="block text-xs font-medium text-slate-700 dark:text-[#c5cede] mb-1.5">
               متریال
@@ -486,7 +501,7 @@ export function DxfCalculatorView({
             >
               {materials.map((mat) => (
                 <option key={mat.id} value={mat.id}>
-                  {mat.name} ({mat.fullSheets} ورق کامل)
+                  {mat.name} ({toPersianDigits(mat.fullSheets)} ورق کامل)
                 </option>
               ))}
             </select>
@@ -500,6 +515,7 @@ export function DxfCalculatorView({
               <input
                 type="number"
                 min={1}
+                max={selectedMaterial?.sheetWidthCm}
                 value={consumeWidthCm}
                 onChange={(e) => setConsumeWidthCm(Number(e.target.value) || 0)}
                 dir="ltr"
@@ -513,6 +529,7 @@ export function DxfCalculatorView({
               <input
                 type="number"
                 min={1}
+                max={selectedMaterial?.sheetHeightCm}
                 value={consumeHeightCm}
                 onChange={(e) => setConsumeHeightCm(Number(e.target.value) || 0)}
                 dir="ltr"
